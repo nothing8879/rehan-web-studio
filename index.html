@@ -1,0 +1,4533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0F19" />
+  <title>REHAN WEB STUDIO — Rehan | Web Developer & AI Digital Designer in Wazirabad, Delhi</title>
+  <meta name="description" content="Hi, I'm Rehan from REHAN WEB STUDIO (Wazirabad, Delhi). Web Developer & AI Digital Designer building high-converting, mobile-friendly websites for local businesses & brands in 2–3 days." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --bg-elevated: #111827;
+      --glass: rgba(255, 255, 255, 0.04);
+      --glass-strong: rgba(255, 255, 255, 0.07);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-bright: rgba(255, 255, 255, 0.22);
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-soft: #CBD5E1;
+      --indigo: #3B82F6;
+      --cyan: #06B6D4;
+      --amber: #F59E0B;
+      --green: #10B981;
+      --grad-primary: linear-gradient(135deg, #3B82F6 0%, #06B6D4 100%);
+      --grad-warm: linear-gradient(135deg, #3B82F6 0%, #06B6D4 55%, #F59E0B 100%);
+      --shadow-glow: 0 18px 50px -12px rgba(59, 130, 246, 0.35);
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --nav-height: 76px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 18px);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    img, svg {
+      display: block;
+    }
+
+    /* Ambient Background Mesh */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.28;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      top: -160px;
+      left: -120px;
+      background: radial-gradient(circle, var(--indigo), transparent 70%);
+    }
+
+    .orb-2 {
+      width: 480px;
+      height: 480px;
+      top: 22%;
+      right: -140px;
+      background: radial-gradient(circle, var(--cyan), transparent 70%);
+      opacity: 0.22;
+    }
+
+    .orb-3 {
+      width: 420px;
+      height: 420px;
+      bottom: -120px;
+      left: 25%;
+      background: radial-gradient(circle, var(--amber), transparent 70%);
+      opacity: 0.12;
+    }
+
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 35%, transparent 100%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 76px 0;
+      position: relative;
+    }
+
+    /* Reusable Glass Card */
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, background 0.32s ease;
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-bright);
+    }
+
+    /* Gradient Text & Badges */
+    .text-gradient {
+      background: var(--grad-warm);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-header {
+      max-width: 720px;
+      margin-bottom: 46px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      color: #93C5FD;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .section-subtitle {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.22s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--grad-primary);
+      color: #FFFFFF;
+      box-shadow: 0 10px 30px -6px rgba(6, 182, 212, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px -6px rgba(59, 130, 246, 0.6);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #10B981 0%, #06B6D4 100%);
+      color: #041310;
+      font-weight: 700;
+      box-shadow: 0 10px 30px -6px rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px -6px rgba(16, 185, 129, 0.65);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-bright);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.09);
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+
+    /* 1. Sticky Glassmorphic Navigation Bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--nav-height);
+      background: rgba(11, 15, 25, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(11, 15, 25, 0.9);
+      border-bottom-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.45));
+    }
+
+    .brand-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .brand-text span {
+      background: var(--grad-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--grad-primary);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-cta {
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      background: var(--grad-primary);
+      color: #FFFFFF;
+      box-shadow: 0 0 24px rgba(59, 130, 246, 0.45);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 30px rgba(6, 182, 212, 0.65);
+    }
+
+    .nav-cta-label-short {
+      display: inline;
+    }
+    .nav-cta-label-full {
+      display: none;
+    }
+
+    .hamburger {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .hamburger:hover {
+      border-color: var(--border-bright);
+      background: var(--glass-strong);
+    }
+
+    .hamburger span {
+      width: 19px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--text);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .hamburger[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .hamburger[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 990;
+      background: rgba(11, 15, 25, 0.96);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      padding: 28px 22px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mobile-nav-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .mobile-nav-list a:hover {
+      border-color: var(--cyan);
+      background: rgba(6, 182, 212, 0.08);
+    }
+
+    .mobile-drawer-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* 2. Hero Section */
+    .hero {
+      padding: 46px 0 72px;
+      min-height: calc(100vh - var(--nav-height));
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #6EE7B7;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      max-width: 100%;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulseRing 2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 5vw, 3.75rem);
+      font-weight: 700;
+      line-height: 1.09;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      color: var(--text-soft);
+      max-width: 600px;
+      margin-bottom: 14px;
+      line-height: 1.65;
+    }
+
+    .hero-role {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hero-role strong {
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .hero-ctas .btn {
+      flex: 1 1 auto;
+      min-width: 175px;
+    }
+
+    .tech-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tech-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-soft);
+    }
+
+    /* Interactive 3D-Tilt Studio Stats Card */
+    .tilt-stage {
+      perspective: 1100px;
+    }
+
+    .studio-card {
+      position: relative;
+      padding: 26px;
+      border-radius: 24px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.025) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, border-color 0.25s ease;
+      overflow: hidden;
+    }
+
+    .studio-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), rgba(6, 182, 212, 0.18), transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .studio-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .studio-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .studio-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--grad-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(59, 130, 246, 0.4);
+    }
+
+    .studio-id h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+    }
+
+    .studio-id p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .verified-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #FCD34D;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .stat-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: rgba(11, 15, 25, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stat-icon.blue { background: rgba(59, 130, 246, 0.16); color: #60A5FA; }
+    .stat-icon.cyan { background: rgba(6, 182, 212, 0.16); color: #22D3EE; }
+    .stat-icon.amber { background: rgba(245, 158, 11, 0.16); color: #FBBF24; }
+
+    .stat-item strong {
+      display: block;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .stat-item span {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    .phone-badge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(6, 182, 212, 0.14));
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .phone-badge:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+
+    .phone-badge-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .phone-badge-label {
+      font-size: 0.72rem;
+      color: #93C5FD;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+    }
+
+    .phone-badge-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .phone-badge-cta {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    /* 3. Featured Live Projects Showcase */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Browser Window Mockup */
+    .browser-mockup {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0F172A;
+      margin-bottom: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .browser-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .browser-dots span:nth-child(1) { background: #EF4444; }
+    .browser-dots span:nth-child(2) { background: #F59E0B; }
+    .browser-dots span:nth-child(3) { background: #10B981; }
+
+    .browser-url {
+      flex: 1;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mockup-viewport {
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Custom Preview 1: Imran Stationery & Travels */
+    .preview-imran {
+      background: linear-gradient(135deg, #1E3A8A 0%, #0EA5E9 52%, #F59E0B 100%);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .mock-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .mock-nav-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mock-nav-pills span {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      font-size: 0.62rem;
+    }
+
+    .imran-hero-box {
+      background: rgba(11, 15, 25, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #fff;
+    }
+
+    .imran-hero-box h4 {
+      font-size: 0.94rem;
+      margin-bottom: 4px;
+    }
+
+    .imran-hero-box p {
+      font-size: 0.68rem;
+      color: #CBD5E1;
+      margin-bottom: 10px;
+    }
+
+    .imran-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .imran-mini {
+      padding: 7px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 0.63rem;
+      font-weight: 600;
+      text-align: center;
+      color: #fff;
+    }
+
+    /* Custom Preview 2: Iron Pulse Gym */
+    .preview-gym {
+      background: radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.28), transparent 50%),
+                  linear-gradient(145deg, #09090B 0%, #18181B 60%, #1E1B4B 100%);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .gym-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .gym-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: #F59E0B;
+      letter-spacing: 0.05em;
+    }
+
+    .gym-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #FCD34D;
+      font-size: 0.62rem;
+      font-weight: 700;
+    }
+
+    .gym-bmi-widget {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .gym-bmi-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #F8FAFC;
+    }
+
+    .gym-bars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .gym-input-sim {
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.65rem;
+      color: #94A3B8;
+    }
+
+    .gym-meter {
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #06B6D4 0%, #10B981 45%, #F59E0B 80%, #EF4444 100%);
+      position: relative;
+    }
+
+    .gym-meter::after {
+      content: '';
+      position: absolute;
+      left: 44%;
+      top: -3px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #0B0F19;
+    }
+
+    .gym-footer-pills {
+      display: flex;
+      gap: 8px;
+    }
+
+    .gym-footer-pills span {
+      flex: 1;
+      text-align: center;
+      padding: 6px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.15);
+      color: #FDE68A;
+      font-size: 0.64rem;
+      font-weight: 600;
+    }
+
+    .project-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 0 4px 4px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .project-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      color: #93C5FD;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .project-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .project-desc {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .project-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      color: #6EE7B7;
+      font-weight: 600;
+    }
+
+    .project-status::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    /* 4. Services Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .service-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .service-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(6, 182, 212, 0.16));
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #38BDF8;
+    }
+
+    .service-card.accent-amber .service-icon-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(249, 115, 22, 0.12));
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #FBBF24;
+    }
+
+    .service-card.accent-green .service-icon-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(6, 182, 212, 0.14));
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #34D399;
+    }
+
+    .service-card h3 {
+      font-size: 1.24rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* 5. Pricing Plans */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .pricing-card.popular {
+      background: linear-gradient(160deg, rgba(59, 130, 246, 0.14) 0%, rgba(6, 182, 212, 0.06) 55%, rgba(255, 255, 255, 0.04) 100%);
+      border-color: rgba(6, 182, 212, 0.48);
+      box-shadow: 0 24px 60px rgba(6, 182, 212, 0.18);
+    }
+
+    .popular-ribbon {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #F59E0B, #F97316);
+      color: #111827;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .plan-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .plan-tagline {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .plan-amount {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.55rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .plan-period {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .plan-features {
+      list-style: none;
+      display: grid;
+      gap: 13px;
+      margin-bottom: 28px;
+      flex: 1;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 0.95rem;
+      color: var(--text-soft);
+    }
+
+    .check-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34D399;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* 6. Interactive Quote Generator & Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .quote-card, .direct-card {
+      padding: 30px 26px;
+    }
+
+    .quote-card h3, .direct-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .quote-card > p, .direct-card > p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-group label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: rgba(11, 15, 25, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      outline: none;
+    }
+
+    .form-control::placeholder {
+      color: #64748B;
+    }
+
+    .form-control:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.18);
+    }
+
+    select.form-control option {
+      background: #0F172A;
+      color: #F8FAFC;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 104px;
+    }
+
+    .form-feedback {
+      font-size: 0.84rem;
+      min-height: 20px;
+      color: #FBBF24;
+      margin-top: 2px;
+    }
+
+    .form-feedback.success {
+      color: #34D399;
+    }
+
+    .direct-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(160deg, rgba(59, 130, 246, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+    }
+
+    .contact-highlight-box {
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(11, 15, 25, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .contact-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .contact-phone-big {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.45rem, 3vw, 1.85rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .contact-meta {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .contact-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: var(--text-soft);
+    }
+
+    .contact-meta-row svg {
+      color: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .direct-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 36px 0 92px;
+      background: rgba(6, 9, 15, 0.65);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .footer-note {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan);
+    }
+
+    /* Floating WhatsApp Quick Button */
+    .floating-wa {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 950;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 12px 32px rgba(16, 185, 129, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .floating-wa:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 18px 40px rgba(16, 185, 129, 0.6);
+    }
+
+    .floating-wa-text {
+      display: none;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .pulse-dot { animation: none; }
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .nav-cta-label-short { display: none; }
+      .nav-cta-label-full { display: inline; }
+      .floating-wa-text { display: inline; }
+      .hero-ctas .btn { flex: 0 0 auto; }
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .form-group.full { grid-column: 1 / -1; }
+      .direct-actions { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 768px) {
+      section { padding: 92px 0; }
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .bento-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { flex-direction: row; align-items: center; }
+      footer { padding: 38px 0; }
+    }
+
+    @media (min-width: 992px) {
+      .nav-links { display: flex; }
+      .hamburger { display: none; }
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+      }
+      .bento-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .bento-grid .service-card:nth-child(1),
+      .bento-grid .service-card:nth-child(4) {
+        grid-column: span 2;
+      }
+      .bento-grid .service-card:nth-child(2),
+      .bento-grid .service-card:nth-child(3) {
+        grid-column: span 2;
+      }
+      .contact-grid {
+        grid-template-columns: 1.25fr 0.85fr;
+      }
+    }
+
+    @media (min-width: 1120px) {
+      .bento-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+      .bento-grid .service-card:nth-child(1) { grid-column: span 3; }
+      .bento-grid .service-card:nth-child(2) { grid-column: span 3; }
+      .bento-grid .service-card:nth-child(3) { grid-column: span 3; }
+      .bento-grid .service-card:nth-child(4) { grid-column: span 3; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- 1. Sticky Glassmorphic Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="REHAN WEB STUDIO Home">
+        <svg class="brand-logo" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#3B82F6" />
+              <stop offset="55%" stop-color="#06B6D4" />
+              <stop offset="100%" stop-color="#F59E0B" />
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="#0F172A" stroke="url(#logoGrad)" stroke-width="2" />
+          <path d="M13 29V11H21.2C24.7 11 27 12.9 27 16C27 18.4 25.4 20.1 22.8 20.7L27.5 29H23.2L19 21.1H16.6V29H13ZM16.6 18.1H20.8C22.4 18.1 23.4 17.3 23.4 16C23.4 14.7 22.4 14 20.8 14H16.6V18.1Z" fill="url(#logoGrad)" />
+        </svg>
+        <span class="brand-text">REHAN <span>WEB STUDIO</span></span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#live-work" class="nav-link">Live Work</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#pricing" class="nav-link">Pricing</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/918744863871" target="_blank" rel="noopener noreferrer" class="btn nav-cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.75 16.12C17.51 16.8 16.36 17.42 15.81 17.5C15.31 17.58 14.68 17.61 13.99 17.39C13.57 17.25 13.03 17.07 12.34 16.77C9.44 15.52 7.55 12.6 7.4 12.41C7.26 12.22 6.22 10.84 6.22 9.42C6.22 8 6.96 7.3 7.22 7.01C7.49 6.72 7.8 6.65 8 6.65C8.19 6.65 8.39 6.65 8.56 6.66C8.74 6.67 8.98 6.59 9.22 7.16C9.46 7.75 10.05 9.18 10.12 9.33C10.19 9.48 10.24 9.65 10.15 9.84C10.05 10.03 10.01 10.15 9.86 10.32C9.72 10.49 9.56 10.7 9.43 10.83C9.29 10.97 9.14 11.12 9.3 11.41C9.47 11.7 10.05 12.65 10.91 13.41C12.01 14.4 12.94 14.7 13.23 14.85C13.52 15 13.69 14.97 13.86 14.78C14.03 14.59 14.59 13.93 14.79 13.64C14.98 13.35 15.18 13.4 15.44 13.49C15.71 13.59 17.13 14.29 17.42 14.44C17.71 14.58 17.9 14.66 17.97 14.78C18.04 14.91 18.04 15.44 17.75 16.12Z"/>
+          </svg>
+          <span class="nav-cta-label-full">WhatsApp Me</span>
+          <span class="nav-cta-label-short">WhatsApp</span>
+        </a>
+        <button class="hamburger" id="menuToggle" type="button" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <ul class="mobile-nav-list">
+      <li><a href="#home" class="mobile-link">Home <span>&rarr;</span></a></li>
+      <li><a href="#live-work" class="mobile-link">Live Work <span>&rarr;</span></a></li>
+      <li><a href="#services" class="mobile-link">Services <span>&rarr;</span></a></li>
+      <li><a href="#pricing" class="mobile-link">Pricing <span>&rarr;</span></a></li>
+      <li><a href="#contact" class="mobile-link">Contact <span>&rarr;</span></a></li>
+    </ul>
+
+    <div class="mobile-drawer-footer">
+      <a href="tel:+918744863871" class="btn btn-outline" style="width:100%;">Call +91 8744863871</a>
+      <a href="https://wa.me/918744863871?text=Hi%20Rehan,%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width:100%;">Chat on WhatsApp</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- 2. High-Impact Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal visible">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>AVAILABLE FOR FREELANCE PROJECTS // WAZIRABAD, DELHI</span>
+          </div>
+
+          <h1 class="hero-title">
+            I Build Fast, Modern Websites That Bring You <span class="text-gradient">More Customers.</span>
+          </h1>
+
+          <p class="hero-sub">
+            Hi, I'm Rehan. I design and launch custom, mobile-friendly websites for shops, clinics, gyms, and professionals — delivered in just 2–3 days.
+          </p>
+
+          <p class="hero-role">
+            <strong>Rehan</strong> &bull; Web Developer &amp; AI Digital Designer — Building High-Converting Websites for Local Businesses &amp; Brands
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#live-work" class="btn btn-primary">
+              <span>View Live Work</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="https://wa.me/918744863871?text=Hi%20Rehan,%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.75 16.12C17.51 16.8 16.36 17.42 15.81 17.5C15.31 17.58 14.68 17.61 13.99 17.39C13.57 17.25 13.03 17.07 12.34 16.77C9.44 15.52 7.55 12.6 7.4 12.41C7.26 12.22 6.22 10.84 6.22 9.42C6.22 8 6.96 7.3 7.22 7.01C7.49 6.72 7.8 6.65 8 6.65C8.19 6.65 8.39 6.65 8.56 6.66C8.74 6.67 8.98 6.59 9.22 7.16C9.46 7.75 10.05 9.18 10.12 9.33C10.19 9.48 10.24 9.65 10.15 9.84C10.05 10.03 10.01 10.15 9.86 10.32C9.72 10.49 9.56 10.7 9.43 10.83C9.29 10.97 9.14 11.12 9.3 11.41C9.47 11.7 10.05 12.65 10.91 13.41C12.01 14.4 12.94 14.7 13.23 14.85C13.52 15 13.69 14.97 13.86 14.78C14.03 14.59 14.59 13.93 14.79 13.64C14.98 13.35 15.18 13.4 15.44 13.49C15.71 13.59 17.13 14.29 17.42 14.44C17.71 14.58 17.9 14.66 17.97 14.78C18.04 14.91 18.04 15.44 17.75 16.12Z"/>
+              </svg>
+              <span>Chat on WhatsApp</span>
+            </a>
+          </div>
+
+          <div class="tech-strip" aria-label="Core Skills and Tech Stack">
+            <span class="tech-pill">HTML5</span>
+            <span class="tech-pill">CSS3</span>
+            <span class="tech-pill">JavaScript</span>
+            <span class="tech-pill">Responsive Web Design</span>
+            <span class="tech-pill">AI-Powered UI/UX</span>
+            <span class="tech-pill">GitHub &amp; Vercel Deployment</span>
+            <span class="tech-pill">Canva Poster &amp; Brand Design</span>
+          </div>
+        </div>
+
+        <!-- Interactive 3D-Tilt Studio Stats Card -->
+        <div class="tilt-stage reveal visible">
+          <div class="studio-card" id="tiltCard">
+            <div class="studio-card-top">
+              <div class="studio-id">
+                <div class="avatar-badge">R</div>
+                <div>
+                  <h3>REHAN WEB STUDIO</h3>
+                  <p>Wazirabad, Delhi, India</p>
+                </div>
+              </div>
+              <span class="verified-chip">STUDIO STATS</span>
+            </div>
+
+            <div class="stat-list">
+              <div class="stat-item">
+                <div class="stat-icon blue">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="3" width="20" height="14" rx="2"/>
+                    <path d="M8 21h8M12 17v4"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>100% Mobile + Desktop Responsive</strong>
+                  <span>Pixel-perfect on every phone, tablet &amp; monitor</span>
+                </div>
+              </div>
+
+              <div class="stat-item">
+                <div class="stat-icon amber">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Fast 3-Day Delivery</strong>
+                  <span>Rapid design, launch &amp; WhatsApp integration</span>
+                </div>
+              </div>
+
+              <div class="stat-item">
+                <div class="stat-icon cyan">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="M9 12l2 2 4-4"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Free SSL &amp; Cloud Hosting Setup</strong>
+                  <span>GitHub Pages &amp; Vercel HTTPS deployment included</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="tel:+918744863871" class="phone-badge" aria-label="Call Rehan at +91 8744863871">
+              <div class="phone-badge-left">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <div>
+                  <div class="phone-badge-label">Direct Phone &amp; WhatsApp</div>
+                  <div class="phone-badge-number">+91 8744863871</div>
+                </div>
+              </div>
+              <span class="phone-badge-cta">Tap to Call</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Featured Live Projects Showcase -->
+    <section id="live-work">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow">Real Proof of Work</div>
+          <h2 class="section-title">Featured Live <span class="text-gradient">Client Websites</span></h2>
+          <p class="section-subtitle">
+            Explore live, deployed business websites crafted for real speed, mobile usability, and instant WhatsApp customer conversion.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="glass-card project-card reveal">
+            <div class="browser-mockup">
+              <div class="browser-bar">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <div class="browser-url">nothing8879.github.io/imran-stationery-travels/</div>
+              </div>
+              <div class="mockup-viewport">
+                <div class="preview-imran">
+                  <div class="mock-nav">
+                    <span>IMRAN HUB &bull; WAZIRABAD</span>
+                    <div class="mock-nav-pills">
+                      <span>Stationery</span>
+                      <span>Tickets</span>
+                      <span>Gallery</span>
+                    </div>
+                  </div>
+                  <div class="imran-hero-box">
+                    <h4>Imran Stationery, Tour &amp; Travels</h4>
+                    <p>Train/Flight Booking, Tour Packages &amp; School/Office Stationery in One Place</p>
+                    <div class="imran-cards">
+                      <div class="imran-mini">Rail &amp; Air Tickets</div>
+                      <div class="imran-mini">Bulk Stationery</div>
+                      <div class="imran-mini">WhatsApp Order</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="project-tag">HTML5 &amp; CSS3</span>
+                <span class="project-tag">Multi-Page Business</span>
+                <span class="project-tag">WhatsApp Booking</span>
+                <span class="project-tag">GitHub Pages</span>
+              </div>
+              <h3 class="project-title">Imran Stationery, Tour &amp; Travels Shop</h3>
+              <p class="project-desc">
+                Multi-page colorful business website built for a Wazirabad travel &amp; stationery hub with instant WhatsApp ticket/order booking and store gallery.
+              </p>
+              <div class="project-footer">
+                <span class="project-status">Live &amp; Deployed</span>
+                <a href="https://nothing8879.github.io/imran-stationery-travels/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 10px 18px; font-size: 0.88rem;">
+                  <span>Visit Live Site</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="glass-card project-card reveal">
+            <div class="browser-mockup">
+              <div class="browser-bar">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <div class="browser-url">iron-pulse-gym.vercel.app</div>
+              </div>
+              <div class="mockup-viewport">
+                <div class="preview-gym">
+                  <div class="gym-top">
+                    <span class="gym-logo">IRON PULSE FITNESS</span>
+                    <span class="gym-badge">DARK MODE + BMI APP</span>
+                  </div>
+                  <div class="gym-bmi-widget">
+                    <div class="gym-bmi-header">
+                      <span>Interactive JS BMI Calculator</span>
+                      <span style="color:#34D399;">22.4 &bull; Fit</span>
+                    </div>
+                    <div class="gym-bars">
+                      <div class="gym-input-sim">Weight: 70 kg</div>
+                      <div class="gym-input-sim">Height: 176 cm</div>
+                    </div>
+                    <div class="gym-meter"></div>
+                  </div>
+                  <div class="gym-footer-pills">
+                    <span>Strength Arena</span>
+                    <span>Cardio Zone</span>
+                    <span>Plans &amp; Pricing</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="project-tag">Dark-Mode UI</span>
+                <span class="project-tag">JS BMI Calculator</span>
+                <span class="project-tag">Responsive Design</span>
+                <span class="project-tag">Vercel Cloud</span>
+              </div>
+              <h3 class="project-title">Iron Pulse Gym &amp; Fitness Arena</h3>
+              <p class="project-desc">
+                High-energy dark-mode fitness website featuring an interactive JavaScript BMI Calculator, workout programs, and membership pricing.
+              </p>
+              <div class="project-footer">
+                <span class="project-status">Live &amp; Deployed</span>
+                <a href="https://iron-pulse-gym.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 10px 18px; font-size: 0.88rem;">
+                  <span>Visit Live Site</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Services & Capabilities Bento Grid -->
+    <section id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow">What I Deliver</div>
+          <h2 class="section-title">Services &amp; <span class="text-gradient">Capabilities</span></h2>
+          <p class="section-subtitle">
+            Everything a local shop, clinic, fitness studio, or growing brand needs to look trustworthy online and turn visitors into WhatsApp enquiries.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="glass-card service-card reveal">
+            <div>
+              <div class="service-icon-box">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="14" rx="2"/>
+                  <path d="M3 9h18M9 14h6M8 21h8"/>
+                </svg>
+              </div>
+              <h3>Business &amp; Shop Websites</h3>
+              <p>Multi-page or high-converting landing pages tailored for clinics, gyms, retail shops, travel agencies &amp; coaching institutes — fast-loading and mobile-first.</p>
+            </div>
+          </div>
+
+          <div class="glass-card service-card accent-green reveal">
+            <div>
+              <div class="service-icon-box">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+              </div>
+              <h3>Direct WhatsApp Booking Integration</h3>
+              <p>Zero friction for your customers: custom enquiry forms, product orders, and appointment requests sent straight to your WhatsApp with complete details.</p>
+            </div>
+          </div>
+
+          <div class="glass-card service-card reveal">
+            <div>
+              <div class="service-icon-box">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <h3>Google Maps &amp; Domain Setup</h3>
+              <p>Connecting custom <code>.in</code> / <code>.com</code> domains, free SSL security certificates, cloud hosting on Vercel or GitHub, and Google Maps local SEO setup.</p>
+            </div>
+          </div>
+
+          <div class="glass-card service-card accent-amber reveal">
+            <div>
+              <div class="service-icon-box">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/>
+                </svg>
+              </div>
+              <h3>AI Poster &amp; Social Media Graphics</h3>
+              <p>Eye-catching promotional banners, festive offers, business posters, and brand identity graphics crafted using AI-powered UI/UX workflows and Canva.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Transparent Freelance Pricing Plans (INR) -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-header reveal" style="text-align: center; margin-left: auto; margin-right: auto;">
+          <div class="section-eyebrow">Honest &amp; Clear Pricing</div>
+          <h2 class="section-title">Transparent Freelance <span class="text-gradient">Pricing Plans</span></h2>
+          <p class="section-subtitle">
+            Affordable one-time packages designed for Indian businesses, shops, and professionals — no hidden fees.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Starter Plan -->
+          <div class="glass-card pricing-card reveal">
+            <h3 class="plan-name">Starter Business Site</h3>
+            <p class="plan-tagline">Ideal for local shops, clinics &amp; personal profiles getting online fast.</p>
+            <div class="plan-price">
+              <span class="plan-amount">&#8377;2,999</span>
+              <span class="plan-period">/ one-time build</span>
+            </div>
+            <ul class="plan-features">
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Single-Page Responsive Website</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Direct WhatsApp &amp; Call Buttons</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Google Maps Location</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Fast 2-Day Delivery</span>
+              </li>
+            </ul>
+            <a href="https://wa.me/918744863871?text=Hi%20Rehan,%20I%20want%20to%20select%20the%20Starter%20Business%20Site%20Plan%20(%E2%82%B92,999)." target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width:100%;">
+              Select Plan — &#8377;2,999
+            </a>
+          </div>
+
+          <!-- Pro Plan -->
+          <div class="glass-card pricing-card popular reveal">
+            <span class="popular-ribbon">Most Popular</span>
+            <h3 class="plan-name">Pro Multi-Page Website</h3>
+            <p class="plan-tagline">Complete brand presence with interactive forms, gallery &amp; custom domain.</p>
+            <div class="plan-price">
+              <span class="plan-amount text-gradient">&#8377;5,999</span>
+              <span class="plan-period">/ one-time build</span>
+            </div>
+            <ul class="plan-features">
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Up to 5 Dedicated Pages</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Interactive Enquiry/Booking Forms</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Photo Gallery</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Custom Domain Connection</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>1 Month Free Support</span>
+              </li>
+            </ul>
+            <a href="https://wa.me/918744863871?text=Hi%20Rehan,%20I%20want%20to%20select%20the%20Pro%20Multi-Page%20Website%20Plan%20(%E2%82%B95,999)." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
+              Select Plan — &#8377;5,999
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Interactive "Get Your Website Quote" & Direct Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow">Start Your Project</div>
+          <h2 class="section-title">Get Your <span class="text-gradient">Website Quote</span></h2>
+          <p class="section-subtitle">
+            Fill in your business details below and send your enquiry directly to my WhatsApp in one tap — I usually reply within minutes.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Interactive Project Enquiry Generator -->
+          <div class="glass-card quote-card reveal">
+            <h3>Project Enquiry Generator</h3>
+            <p>Generate a complete website brief and launch WhatsApp directly to +91 8744863871.</p>
+
+            <form id="quoteForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="clientName">Your Name *</label>
+                  <input type="text" id="clientName" class="form-control" placeholder="e.g. Amit Sharma" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="businessType">Business Type *</label>
+                  <select id="businessType" class="form-control" required>
+                    <option value="Shop/Store">Shop/Store</option>
+                    <option value="Clinic/Doctor">Clinic/Doctor</option>
+                    <option value="Gym/Fitness">Gym/Fitness</option>
+                    <option value="Coaching/Institute">Coaching/Institute</option>
+                    <option value="Advocate/CA">Advocate/CA</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div class="form-group full">
+                  <label for="selectedPlan">Selected Plan *</label>
+                  <select id="selectedPlan" class="form-control" required>
+                    <option value="Starter Business Site (₹2,999)">Starter (₹2,999) — Single-Page Business Site</option>
+                    <option value="Pro Multi-Page Website (₹5,999)" selected>Pro (₹5,999) — Up to 5 Pages + Forms + Gallery</option>
+                  </select>
+                </div>
+
+                <div class="form-group full">
+                  <label for="projectDetails">Project Details</label>
+                  <textarea id="projectDetails" class="form-control" placeholder="Tell me your shop/business name, location, or any features you want (e.g., booking form, gallery, Google Maps)..."></textarea>
+                </div>
+
+                <div class="form-group full">
+                  <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+                  <button type="submit" class="btn btn-whatsapp" style="width:100%; padding: 15px 24px; font-size: 1rem;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.75 16.12C17.51 16.8 16.36 17.42 15.81 17.5C15.31 17.58 14.68 17.61 13.99 17.39C13.57 17.25 13.03 17.07 12.34 16.77C9.44 15.52 7.55 12.6 7.4 12.41C7.26 12.22 6.22 10.84 6.22 9.42C6.22 8 6.96 7.3 7.22 7.01C7.49 6.72 7.8 6.65 8 6.65C8.19 6.65 8.39 6.65 8.56 6.66C8.74 6.67 8.98 6.59 9.22 7.16C9.46 7.75 10.05 9.18 10.12 9.33C10.19 9.48 10.24 9.65 10.15 9.84C10.05 10.03 10.01 10.15 9.86 10.32C9.72 10.49 9.56 10.7 9.43 10.83C9.29 10.97 9.14 11.12 9.3 11.41C9.47 11.7 10.05 12.65 10.91 13.41C12.01 14.4 12.94 14.7 13.23 14.85C13.52 15 13.69 14.97 13.86 14.78C14.03 14.59 14.59 13.93 14.79 13.64C14.98 13.35 15.18 13.4 15.44 13.49C15.71 13.59 17.13 14.29 17.42 14.44C17.71 14.58 17.9 14.66 17.97 14.78C18.04 14.91 18.04 15.44 17.75 16.12Z"/>
+                    </svg>
+                    <span>Send Enquiry on WhatsApp</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Direct Contact Card -->
+          <div class="glass-card direct-card reveal">
+            <div>
+              <h3>Direct Contact</h3>
+              <p>Prefer talking directly? Call or message Rehan for a free 10-minute consultation for your business website.</p>
+
+              <div class="contact-highlight-box">
+                <div class="contact-label">Phone &amp; WhatsApp</div>
+                <a href="tel:+918744863871" class="contact-phone-big">+91 8744863871</a>
+                <p style="font-size: 0.84rem; color: var(--text-muted);">Available 9:00 AM – 9:30 PM IST (Mon–Sun)</p>
+              </div>
+
+              <div class="contact-meta">
+                <div class="contact-meta-row">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                  </svg>
+                  <span><strong>Rehan</strong> — REHAN WEB STUDIO</span>
+                </div>
+                <div class="contact-meta-row">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                  </svg>
+                  <span>Wazirabad, Delhi, India</span>
+                </div>
+                <div class="contact-meta-row">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                  <span>Typical Website Delivery: <strong>2–3 Days</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="direct-actions">
+              <a href="tel:+918744863871" class="btn btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <span>Call Now</span>
+              </a>
+              <a href="https://wa.me/918744863871" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.75 16.12C17.51 16.8 16.36 17.42 15.81 17.5C15.31 17.58 14.68 17.61 13.99 17.39C13.57 17.25 13.03 17.07 12.34 16.77C9.44 15.52 7.55 12.6 7.4 12.41C7.26 12.22 6.22 10.84 6.22 9.42C6.22 8 6.96 7.3 7.22 7.01C7.49 6.72 7.8 6.65 8 6.65C8.19 6.65 8.39 6.65 8.56 6.66C8.74 6.67 8.98 6.59 9.22 7.16C9.46 7.75 10.05 9.18 10.12 9.33C10.19 9.48 10.24 9.65 10.15 9.84C10.05 10.03 10.01 10.15 9.86 10.32C9.72 10.49 9.56 10.7 9.43 10.83C9.29 10.97 9.14 11.12 9.3 11.41C9.47 11.7 10.05 12.65 10.91 13.41C12.01 14.4 12.94 14.7 13.23 14.85C13.52 15 13.69 14.97 13.86 14.78C14.03 14.59 14.59 13.93 14.79 13.64C14.98 13.35 15.18 13.4 15.44 13.49C15.71 13.59 17.13 14.29 17.42 14.44C17.71 14.58 17.9 14.66 17.97 14.78C18.04 14.91 18.04 15.44 17.75 16.12Z"/>
+                </svg>
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-text" style="margin-bottom: 6px;">REHAN <span>WEB STUDIO</span></div>
+        <p class="footer-note">
+          &copy; <span id="year"></span> Rehan &bull; Web Developer &amp; AI Digital Designer &bull; Wazirabad, Delhi, India
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#live-work">Live Work</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="tel:+918744863871">+91 8744863871</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Bottom-Right WhatsApp Quick Button -->
+  <a href="https://wa.me/918744863871?text=Hi%20Rehan,%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20website." target="_blank" rel="noopener noreferrer" class="floating-wa" aria-label="Chat with Rehan on WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.75 16.12C17.51 16.8 16.36 17.42 15.81 17.5C15.31 17.58 14.68 17.61 13.99 17.39C13.57 17.25 13.03 17.07 12.34 16.77C9.44 15.52 7.55 12.6 7.4 12.41C7.26 12.22 6.22 10.84 6.22 9.42C6.22 8 6.96 7.3 7.22 7.01C7.49 6.72 7.8 6.65 8 6.65C8.19 6.65 8.39 6.65 8.56 6.66C8.74 6.67 8.98 6.59 9.22 7.16C9.46 7.75 10.05 9.18 10.12 9.33C10.19 9.48 10.24 9.65 10.15 9.84C10.05 10.03 10.01 10.15 9.86 10.32C9.72 10.49 9.56 10.7 9.43 10.83C9.29 10.97 9.14 11.12 9.3 11.41C9.47 11.7 10.05 12.65 10.91 13.41C12.01 14.4 12.94 14.7 13.23 14.85C13.52 15 13.69 14.97 13.86 14.78C14.03 14.59 14.59 13.93 14.79 13.64C14.98 13.35 15.18 13.4 15.44 13.49C15.71 13.59 17.13 14.29 17.42 14.44C17.71 14.58 17.9 14.66 17.97 14.78C18.04 14.91 18.04 15.44 17.75 16.12Z"/>
+    </svg>
+    <span class="floating-wa-text">WhatsApp Rehan</span>
+  </a>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // Dynamic Copyright Year
+      const yearEl = document.getElementById('year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // Navbar scroll state & active section highlight
+      const navbar = document.getElementById('navbar');
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const sections = Array.from(document.querySelectorAll('main section[id]'));
+
+      const updateNavOnScroll = () => {
+        if (navbar) {
+          navbar.classList.toggle('scrolled', window.scrollY > 20);
+        }
+
+        const scrollPos = window.scrollY + 130;
+        let currentId = 'home';
+        for (const section of sections) {
+          if (scrollPos >= section.offsetTop) {
+            currentId = section.id;
+          }
+        }
+        for (const link of navLinks) {
+          const href = link.getAttribute('href');
+          link.classList.toggle('active', href === `#${currentId}`);
+        }
+      };
+
+      window.addEventListener('scroll', updateNavOnScroll, { passive: true });
+      updateNavOnScroll();
+
+      // Mobile Drawer Menu
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const mobileLinks = Array.from(document.querySelectorAll('.mobile-link'));
+
+      const setDrawerOpen = (isOpen) => {
+        if (!menuToggle || !mobileDrawer) return;
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+        mobileDrawer.classList.toggle('open', isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      };
+
+      if (menuToggle && mobileDrawer) {
+        menuToggle.addEventListener('click', () => {
+          const isCurrentlyOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+          setDrawerOpen(!isCurrentlyOpen);
+        });
+
+        mobileLinks.forEach((link) => {
+          link.addEventListener('click', () => setDrawerOpen(false));
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+            setDrawerOpen(false);
+          }
+        });
+      }
+
+      // 3D-Tilt Hero Studio Stats Card (Desktop Pointer Devices)
+      const tiltCard = document.getElementById('tiltCard');
+      const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      if (tiltCard && supportsHover) {
+        tiltCard.addEventListener('mousemove', (e) => {
+          const rect = tiltCard.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateY = ((x / rect.width) - 0.5) * 12;
+          const rotateX = (0.5 - (y / rect.height)) * 12;
+
+          tiltCard.style.setProperty('--mx', `${(x / rect.width) * 100}%`);
+          tiltCard.style.setProperty('--my', `${(y / rect.height) * 100}%`);
+          tiltCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+        });
+
+        tiltCard.addEventListener('mouseleave', () => {
+          tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      // Intersection Observer Scroll Reveal
+      const revealItems = document.querySelectorAll('.reveal:not(.visible)');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+        revealItems.forEach((el) => observer.observe(el));
+      } else {
+        revealItems.forEach((el) => el.classList.add('visible'));
+      }
+
+      // Interactive Project Enquiry Generator -> WhatsApp
+      const quoteForm = document.getElementById('quoteForm');
+      const formFeedback = document.getElementById('formFeedback');
+
+      if (quoteForm) {
+        quoteForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+
+          const nameInput = document.getElementById('clientName');
+          const businessInput = document.getElementById('businessType');
+          const planInput = document.getElementById('selectedPlan');
+          const detailsInput = document.getElementById('projectDetails');
+
+          const clientName = nameInput.value.trim();
+          const businessType = businessInput.value;
+          const selectedPlan = planInput.value;
+          const projectDetails = detailsInput.value.trim() || 'Looking to launch a modern responsive website.';
+
+          if (!clientName) {
+            formFeedback.classList.remove('success');
+            formFeedback.textContent = 'Please enter your name before sending the WhatsApp enquiry.';
+            nameInput.focus();
+            return;
+          }
+
+          const message =
+            `Hi Rehan (REHAN WEB STUDIO),\n\n` +
+            `I want a new website for my business. Here are my details:\n` +
+            `• Name: ${clientName}\n` +
+            `• Business Type: ${businessType}\n` +
+            `• Selected Plan: ${selectedPlan}\n` +
+            `• Project Details: ${projectDetails}\n\n` +
+            `Please share the next steps!`;
+
+          const waUrl = `https://wa.me/918744863871?text=${encodeURIComponent(message)}`;
+
+          formFeedback.classList.add('success');
+          formFeedback.textContent = 'Opening WhatsApp with your project brief...';
+
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+``` -> Wait! Make sure there are NO trailing backticks! Remember the strict rule: "strictly output ONLY the code from <!DOCTYPE html> to </html>". Let's check my actual output carefully: it starts with `<!DOCTYPE html>` and ends with `</html>` with zero markdown fences or extra text. Everything looks solid! Let's review all verified details one last time:
+- Rehan / REHAN WEB STUDIO
+- Wazirabad, Delhi, India
+- `+91 8744863871` / `tel:+918744863871` / `https://wa.me/918744863871`
+- Project 1: `https://nothing8879.github.io/imran-stationery-travels/`
+- Project 2: `https://iron-pulse-gym.vercel.app/`
+- Starter ₹2,999 & Pro ₹5,999
+- Enquiry Generator with Name, Business Type, Selected Plan, Project Details encoding to `https://wa.me/918744863871?text=...`
+
+Wait — I shouldn't output any thought or trailing text, just the pure HTML from `<!DOCTYPE html>` to `</html>`. Wait: I already wrote the HTML inside my thought? No, my actual response text hasn't been sent yet! Let me output ONLY the clean HTML code now.<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0F19" />
+  <title>REHAN WEB STUDIO — Rehan | Web Developer &amp; AI Digital Designer in Wazirabad, Delhi</title>
+  <meta name="description" content="Hi, I'm Rehan from REHAN WEB STUDIO (Wazirabad, Delhi). Web Developer &amp; AI Digital Designer building high-converting, mobile-friendly websites for local businesses &amp; brands in 2–3 days." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --bg-elevated: #111827;
+      --glass: rgba(255, 255, 255, 0.04);
+      --glass-strong: rgba(255, 255, 255, 0.07);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-bright: rgba(255, 255, 255, 0.22);
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-soft: #CBD5E1;
+      --indigo: #3B82F6;
+      --cyan: #06B6D4;
+      --amber: #F59E0B;
+      --green: #10B981;
+      --grad-primary: linear-gradient(135deg, #3B82F6 0%, #06B6D4 100%);
+      --grad-warm: linear-gradient(135deg, #3B82F6 0%, #06B6D4 55%, #F59E0B 100%);
+      --shadow-glow: 0 18px 50px -12px rgba(59, 130, 246, 0.35);
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --nav-height: 76px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 18px);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    img, svg {
+      display: block;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.28;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      top: -160px;
+      left: -120px;
+      background: radial-gradient(circle, var(--indigo), transparent 70%);
+    }
+
+    .orb-2 {
+      width: 480px;
+      height: 480px;
+      top: 22%;
+      right: -140px;
+      background: radial-gradient(circle, var(--cyan), transparent 70%);
+      opacity: 0.22;
+    }
+
+    .orb-3 {
+      width: 420px;
+      height: 420px;
+      bottom: -120px;
+      left: 25%;
+      background: radial-gradient(circle, var(--amber), transparent 70%);
+      opacity: 0.12;
+    }
+
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 35%, transparent 100%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 76px 0;
+      position: relative;
+    }
+
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, background 0.32s ease;
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-bright);
+    }
+
+    .text-gradient {
+      background: var(--grad-warm);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-header {
+      max-width: 720px;
+      margin-bottom: 46px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      color: #93C5FD;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .section-subtitle {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.22s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--grad-primary);
+      color: #FFFFFF;
+      box-shadow: 0 10px 30px -6px rgba(6, 182, 212, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px -6px rgba(59, 130, 246, 0.6);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #10B981 0%, #06B6D4 100%);
+      color: #041310;
+      font-weight: 700;
+      box-shadow: 0 10px 30px -6px rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px -6px rgba(16, 185, 129, 0.65);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-bright);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.09);
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+
+    /* Sticky Glassmorphic Navigation Bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--nav-height);
+      background: rgba(11, 15, 25, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(11, 15, 25, 0.9);
+      border-bottom-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.45));
+    }
+
+    .brand-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .brand-text span {
+      background: var(--grad-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--grad-primary);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-cta {
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      background: var(--grad-primary);
+      color: #FFFFFF;
+      box-shadow: 0 0 24px rgba(59, 130, 246, 0.45);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 30px rgba(6, 182, 212, 0.65);
+    }
+
+    .nav-cta-label-short {
+      display: inline;
+    }
+    .nav-cta-label-full {
+      display: none;
+    }
+
+    .hamburger {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .hamburger:hover {
+      border-color: var(--border-bright);
+      background: var(--glass-strong);
+    }
+
+    .hamburger span {
+      width: 19px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--text);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .hamburger[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .hamburger[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 990;
+      background: rgba(11, 15, 25, 0.96);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      padding: 28px 22px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mobile-nav-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .mobile-nav-list a:hover {
+      border-color: var(--cyan);
+      background: rgba(6, 182, 212, 0.08);
+    }
+
+    .mobile-drawer-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 46px 0 72px;
+      min-height: calc(100vh - var(--nav-height));
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #6EE7B7;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      max-width: 100%;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulseRing 2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 5vw, 3.75rem);
+      font-weight: 700;
+      line-height: 1.09;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      color: var(--text-soft);
+      max-width: 600px;
+      margin-bottom: 14px;
+      line-height: 1.65;
+    }
+
+    .hero-role {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hero-role strong {
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .hero-ctas .btn {
+      flex: 1 1 auto;
+      min-width: 175px;
+    }
+
+    .tech-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tech-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-soft);
+    }
+
+    /* Interactive 3D-Tilt Studio Stats Card */
+    .tilt-stage {
+      perspective: 1100px;
+    }
+
+    .studio-card {
+      position: relative;
+      padding: 26px;
+      border-radius: 24px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.025) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, border-color 0.25s ease;
+      overflow: hidden;
+    }
+
+    .studio-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), rgba(6, 182, 212, 0.18), transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .studio-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .studio-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .studio-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--grad-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(59, 130, 246, 0.4);
+    }
+
+    .studio-id h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+    }
+
+    .studio-id p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .verified-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #FCD34D;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .stat-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: rgba(11, 15, 25, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stat-icon.blue { background: rgba(59, 130, 246, 0.16); color: #60A5FA; }
+    .stat-icon.cyan { background: rgba(6, 182, 212, 0.16); color: #22D3EE; }
+    .stat-icon.amber { background: rgba(245, 158, 11, 0.16); color: #FBBF24; }
+
+    .stat-item strong {
+      display: block;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .stat-item span {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    .phone-badge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(6, 182, 212, 0.14));
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .phone-badge:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+
+    .phone-badge-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .phone-badge-label {
+      font-size: 0.72rem;
+      color: #93C5FD;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+    }
+
+    .phone-badge-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .phone-badge-cta {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    /* Featured Live Projects Showcase */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .browser-mockup {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0F172A;
+      margin-bottom: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .browser-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .browser-dots span:nth-child(1) { background: #EF4444; }
+    .browser-dots span:nth-child(2) { background: #F59E0B; }
+    .browser-dots span:nth-child(3) { background: #10B981; }
+
+    .browser-url {
+      flex: 1;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mockup-viewport {
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .preview-imran {
+      background: linear-gradient(135deg, #1E3A8A 0%, #0EA5E9 52%, #F59E0B 100%);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .mock-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .mock-nav-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mock-nav-pills span {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      font-size: 0.62rem;
+    }
+
+    .imran-hero-box {
+      background: rgba(11, 15, 25, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #fff;
+    }
+
+    .imran-hero-box h4 {
+      font-size: 0.94rem;
+      margin-bottom: 4px;
+    }
+
+    .imran-hero-box p {
+      font-size: 0.68rem;
+      color: #CBD5E1;
+      margin-bottom: 10px;
+    }
+
+    .imran-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .imran-mini {
+      padding: 7px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 0.63rem;
+      font-weight: 600;
+      text-align: center;
+      color: #fff;
+    }
+
+    .preview-gym {
+      background: radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.28), transparent 50%),
+                  linear-gradient(145deg, #09090B 0%, #18181B 60%, #1E1B4B 100%);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .gym-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .gym-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: #F59E0B;
+      letter-spacing: 0.05em;
+    }
+
+    .gym-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #FCD34D;
+      font-size: 0.62rem;
+      font-weight: 700;
+    }
+
+    .gym-bmi-widget {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .gym-bmi-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #F8FAFC;
+    }
+
+    .gym-bars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .gym-input-sim {
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.65rem;
+      color: #94A3B8;
+    }
+
+    .gym-meter {
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #06B6D4 0%, #10B981 45%, #F59E0B 80%, #EF4444 100%);
+      position: relative;
+    }
+
+    .gym-meter::after {
+      content: '';
+      position: absolute;
+      left: 44%;
+      top: -3px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #0B0F19;
+    }
+
+    .gym-footer-pills {
+      display: flex;
+      gap: 8px;
+    }
+
+    .gym-footer-pills span {
+      flex: 1;
+      text-align: center;
+      padding: 6px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.15);
+      color: #FDE68A;
+      font-size: 0.64rem;
+      font-weight: 600;
+    }
+
+    .project-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 0 4px 4px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .project-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      color: #93C5FD;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .project-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .project-desc {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .project-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      color: #6EE7B7;
+      font-weight: 600;
+    }
+
+    .project-status::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    /* Services Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .service-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .service-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(6, 182, 212, 0.16));
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #38BDF8;
+    }
+
+    .service-card.accent-amber .service-icon-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(249, 115, 22, 0.12));
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #FBBF24;
+    }
+
+    .service-card.accent-green .service-icon-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(6, 182, 212, 0.14));
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #34D399;
+    }
+
+    .service-card h3 {
+      font-size: 1.24rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* Pricing Plans */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .pricing-card.popular {
+      background: linear-gradient(160deg, rgba(59, 130, 246, 0.14) 0%, rgba(6, 182, 212, 0.06) 55%, rgba(255, 255, 255, 0.04) 100%);
+      border-color: rgba(6, 182, 212, 0.48);
+      box-shadow: 0 24px 60px rgba(6, 182, 212, 0.18);
+    }
+
+    .popular-ribbon {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #F59E0B, #F97316);
+      color: #111827;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .plan-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .plan-tagline {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .plan-amount {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.55rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .plan-period {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .plan-features {
+      list-style: none;
+      display: grid;
+      gap: 13px;
+      margin-bottom: 28px;
+      flex: 1;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 0.95rem;
+      color: var(--text-soft);
+    }
+
+    .check-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34D399;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Interactive Quote Generator & Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .quote-card, .direct-card {
+      padding: 30px 26px;
+    }
+
+    .quote-card h3, .direct-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .quote-card > p, .direct-card > p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-group label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: rgba(11, 15, 25, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      outline: none;
+    }
+
+    .form-control::placeholder {
+      color: #64748B;
+    }
+
+    .form-control:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.18);
+    }
+
+    select.form-control option {
+      background: #0F172A;
+      color: #F8FAFC;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 104px;
+    }
+
+    .form-feedback {
+      font-size: 0.84rem;
+      min-height: 20px;
+      color: #FBBF24;
+      margin-top: 2px;
+    }
+
+    .form-feedback.success {
+      color: #34D399;
+    }
+
+    .direct-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(160deg, rgba(59, 130, 246, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+    }
+
+    .contact-highlight-box {
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(11, 15, 25, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .contact-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .contact-phone-big {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.45rem, 3vw, 1.85rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .contact-meta {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .contact-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: var(--text-soft);
+    }
+
+    .contact-meta-row svg {
+      color: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .direct-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 36px 0 92px;
+      background: rgba(6, 9, 15, 0.65);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .footer-note {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan);
+    }
+
+    /* Floating WhatsApp Quick Button */
+    .floating-wa {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 950;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 12px 32px rgba(16, 185, 129, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .floating-wa:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 18px 40px rgba(16, 185, 129, 0.6);
+    }
+
+    .floating-wa-text {
+      display: none;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .pulse-dot { animation: none; }
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .nav-cta-label-short { display: none; }
+      .nav-cta-label-full { display: inline; }
+      .floating-wa-text { display: inline; }
+      .hero-ctas .btn { flex: 0 0 auto; }
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .form-group.full { grid-column: 1 / -1; }
+      .direct-actions { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 768px) {
+      section { padding: 92px 0; }
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .bento-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { flex-direction: row; align-items: center; }
+      footer { padding: 38px 0; }
+    }
+
+    @media (min-width: 992px) {
+      .nav-links { display: flex; }
+      .hamburger { display: none; }
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+      }
+      .bento-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .bento-grid .service-card:nth-child(1),
+      .bento-grid .service-card:nth-child(2),
+      .bento-grid .service-card:nth-child(3),
+      .bento-grid .service-card:nth-child(4) {
+        grid-column: span 2;
+      }
+      .contact-grid {
+        grid-template-columns: 1.25fr 0.85fr;
+      }
+    }
+
+    @media (min-width: 1120px) {
+      .bento-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+      .bento-grid .service-card:nth-child(1),
+      .bento-grid .service-card:nth-child(2),
+      .bento-grid .service-card:nth-child(3),
+      .bento-grid .service-card:nth-child(4) {
+        grid-column: span 3;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- 1. Sticky Glassmorphic Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="REHAN WEB STUDIO Home">
+        <svg class="brand-logo" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#3B82F6" />
+              <stop offset="55%" stop-color="#06B6D4" />
+              <stop offset="100%" stop-color="#F59E0B" />
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="#0F172A" stroke="url(#logoGrad)" stroke-width="2" />
+          <path d="M13 29V11H21.2C24.7 11 27 12.9 27 16C27 18.4 25.4 20.1 22.8 20.7L27.5 29H23.2L19 21.1H16.6V29H13ZM16.6 18.1H20.8C22.4 18.1 23.4 17.3 23.4 16C23.4 14.7 22.4 14 20.8 14H16.6V18.1Z" fill="url(#logoGrad)" />
+        </svg>
+        <span class="brand-text">REHAN <span>WEB STUDIO</span></span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#live-work" class="nav-link">Live Work</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#pricing" class="nav-link">Pricing</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/918744863871" target="_blank" rel="noopener noreferrer" class="btn nav-cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.75 16.12C17.51 16.8 16.36 17.42 15.81 17.5C15.31 17.58 14.68 17.61 13.99 17.39C13.57 17.25 13.03 17.07 12.34 16.77C9.44 15.52 7.55 12.6 7.4 12.41C7.26 12.22 6.22 10.84 6.22 9.42C6.22 8 6.96 7.3 7.22 7.01C7.49 6.72 7.8 6.65 8 6.65C8.19 6.65 8.39 6.65 8.56 6.66C8.74 6.67 8.98 6.59 9.22 7.16C9.46 7.75 10.05 9.18 10.12 9.33C10.19 9.48 10.24 9.65 10.15 9.84C10.05 10.03 10.01 10.15 9.86 10.32C9.72 10.49 9.56 10.7 9.43 10.83C9.29 10.97 9.14 11.12 9.3 11.41C9.47 11.7 10.05 12.65 10.91 13.41C12.01 14.4 12.94 14.7 13.23 14.85C13.52 15 13.69 14.97 13.86 14.78C14.03 14.59 14.59 13.93 14.79 13.64C14.98 13.35 15.18 13.4 15.44 13.49C15.71 13.59 17.13 14.29 17.42 14.44C17.71 14.58 17.9 14.66 17.97 14.78C18.04 14.91 18.04 15.44 17.75 16.12Z"/>
+          </svg>
+          <span class="nav-cta-label-full">WhatsApp Me</span>
+          <span class="nav-cta-label-short">WhatsApp</span>
+        </a>
+        <button class="hamburger" id="menuToggle" type="button" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <ul class="mobile-nav-list">
+      <li><a href="#home" class="mobile-link">Home <span>&rarr;</span></a></li>
+      <li><a href="#live-work" class="mobile-link">Live Work <span>&rarr;</span></a></li>
+      <li><a href="#services" class="mobile-link">Services <span>&rarr;</span></a></li>
+      <li><a href="#pricing" class="mobile-link">Pricing <span>&rarr;</span></a></li>
+      <li><a href="#contact" class="mobile-link">Contact <span>&rarr;</span></a></li>
+    </ul>
+
+    <div class="mobile-drawer-footer">
+      <a href="tel:+918744863871" class="btn btn-outline" style="width:100%;">Call +91 8744863871</a>
+      <a href="https://wa.me/918744863871?text=Hi%20Rehan,%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width:100%;">Chat on WhatsApp</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- 2. High-Impact Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal visible">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>AVAILABLE FOR FREELANCE PROJECTS // WAZIRABAD, DELHI</span>
+          </div>
+
+          <h1 class="hero-title">
+            I Build Fast, Modern Websites That Bring You <span class="text-gradient">More Customers.</span>
+          </h1>
+
+          <p class="hero-sub">
+            Hi, I'm Rehan. I design and launch custom, mobile-friendly websites for shops, clinics, gyms, and professionals — delivered in just 2–3 days.
+          </p>
+
+          <p class="hero-role">
+            <strong>Rehan</strong> &bull; Web Developer &amp; AI Digital Designer — Building High-Converting Websites for Local Businesses &amp; Brands
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#live-work" class="btn btn-primary">
+              <span>View Live Work</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="https://wa.me/918744863871?text=Hi%20Rehan,%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.75 16.12C17.51 16.8 16.36 17.42 15.81 17.5C15.31 17.58 14.68 17.61 13.99 17.39C13.57 17.25 13.03 17.07 12.34 16.77C9.44 15.52 7.55 12.6 7.4 12.41C7.26 12.22 6.22 10.84 6.22 9.42C6.22 8 6.96 7.3 7.22 7.01C7.49 6.72 7.8 6.65 8 6.65C8.19 6.65 8.39 6.65 8.56 6.66C8.74 6.67 8.98 6.59 9.22 7.16C9.46 7.75 10.05 9.18 10.12 9.33C10.19 9.48 10.24 9.65 10.15 9.84C10.05 10.03 10.01 10.15 9.86 10.32C9.72 10.49 9.56 10.7 9.43 10.83C9.29 10.97 9.14 11.12 9.3 11.41C9.47 11.7 10.05 12.65 10.91 13.41C12.01 14.4 12.94 14.7 13.23 14.85C13.52 15 13.69 14.97 13.86 14.78C14.03 14.59 14.59 13.93 14.79 13.64C14.98 13.35 15.18 13.4 15.44 13.49C15.71 13.59 17.13 14.29 17.42 14.44C17.71 14.58 17.9 14.66 17.97 14.78C18.04 14.91 18.04 15.44 17.75 16.12Z"/>
+              </svg>
+              <span>Chat on WhatsApp</span>
+            </a>
+          </div>
+
+          <div class="tech-strip" aria-label="Core Skills and Tech Stack">
+            <span class="tech-pill">HTML5</span>
+            <span class="tech-pill">CSS3</span>
+            <span class="tech-pill">JavaScript</span>
+            <span class="tech-pill">Responsive Web Design</span>
+            <span class="tech-pill">AI-Powered UI/UX</span>
+            <span class="tech-pill">GitHub &amp; Vercel Deployment</span>
+            <span class="tech-pill">Canva Poster &amp; Brand Design</span>
+          </div>
+        </div>
+
+        <!-- Interactive 3D-Tilt Studio Stats Card -->
+        <div class="tilt-stage reveal visible">
+          <div class="studio-card" id="tiltCard">
+            <div class="studio-card-top">
+              <div class="studio-id">
+                <div class="avatar-badge">R</div>
+                <div>
+                  <h3>REHAN WEB STUDIO</h3>
+                  <p>Wazirabad, Delhi, India</p>
+                </div>
+              </div>
+              <span class="verified-chip">STUDIO STATS</span>
+            </div>
+
+            <div class="stat-list">
+              <div class="stat-item">
+                <div class="stat-icon blue">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="3" width="20" height="14" rx="2"/>
+                    <path d="M8 21h8M12 17v4"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>100% Mobile + Desktop Responsive</strong>
+                  <span>Pixel-perfect on every phone, tablet &amp; monitor</span>
+                </div>
+              </div>
+
+              <div class="stat-item">
+                <div class="stat-icon amber">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Fast 3-Day Delivery</strong>
+                  <span>Rapid design, launch &amp; WhatsApp integration</span>
+                </div>
+              </div>
+
+              <div class="stat-item">
+                <div class="stat-icon cyan">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="M9 12l2 2 4-4"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Free SSL &amp; Cloud Hosting Setup</strong>
+                  <span>GitHub Pages &amp; Vercel HTTPS deployment included</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="tel:+918744863871" class="phone-badge" aria-label="Call Rehan at +91 8744863871">
+              <div class="phone-badge-left">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <div>
+                  <div class="phone-badge-label">Direct Phone &amp; WhatsApp</div>
+                  <div class="phone-badge-number">+91 8744863871</div>
+                </div>
+              </div>
+              <span class="phone-badge-cta">Tap to Call</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Featured Live Projects Showcase -->
+    <section id="live-work">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow">Real Proof of Work</div>
+          <h2 class="section-title">Featured Live <span class="text-gradient">Client Websites</span></h2>
+          <p class="section-subtitle">
+            Explore live, deployed business websites crafted for real speed, mobile usability, and instant WhatsApp customer conversion.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="glass-card project-card reveal">
+            <div class="browser-mockup">
+              <div class="browser-bar">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <div class="browser-url">nothing8879.github.io/imran-stationery-travels/</div>
+              </div>
+              <div class="mockup-viewport">
+                <div class="preview-imran">
+                  <div class="mock-nav">
+                    <span>IMRAN HUB &bull; WAZIRABAD</span>
+                    <div class="mock-nav-pills">
+                      <span>Stationery</span>
+                      <span>Tickets</span>
+                      <span>Gallery</span>
+                    </div>
+                  </div>
+                  <div class="imran-hero-box">
+                    <h4>Imran Stationery, Tour &amp; Travels</h4>
+                    <p>Train/Flight Booking, Tour Packages &amp; School/Office Stationery in One Place</p>
+                    <div class="imran-cards">
+                      <div class="imran-mini">Rail &amp; Air Tickets</div>
+                      <div class="imran-mini">Bulk Stationery</div>
+                      <div class="imran-mini">WhatsApp Order</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="project-tag">HTML5 &amp; CSS3</span>
+                <span class="project-tag">Multi-Page Business</span>
+                <span class="project-tag">WhatsApp Booking</span>
+                <span class="project-tag">GitHub Pages</span>
+              </div>
+              <h3 class="project-title">Imran Stationery, Tour &amp; Travels Shop</h3>
+              <p class="project-desc">
+                Multi-page colorful business website built for a Wazirabad travel &amp; stationery hub with instant WhatsApp ticket/order booking and store gallery.
+              </p>
+              <div class="project-footer">
+                <span class="project-status">Live &amp; Deployed</span>
+                <a href="https://nothing8879.github.io/imran-stationery-travels/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 10px 18px; font-size: 0.88rem;">
+                  <span>Visit Live Site</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="glass-card project-card reveal">
+            <div class="browser-mockup">
+              <div class="browser-bar">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <div class="browser-url">iron-pulse-gym.vercel.app</div>
+              </div>
+              <div class="mockup-viewport">
+                <div class="preview-gym">
+                  <div class="gym-top">
+                    <span class="gym-logo">IRON PULSE FITNESS</span>
+                    <span class="gym-badge">DARK MODE + BMI APP</span>
+                  </div>
+                  <div class="gym-bmi-widget">
+                    <div class="gym-bmi-header">
+                      <span>Interactive JS BMI Calculator</span>
+                      <span style="color:#34D399;">22.4 &bull; Fit</span>
+                    </div>
+                    <div class="gym-bars">
+                      <div class="gym-input-sim">Weight: 70 kg</div>
+                      <div class="gym-input-sim">Height: 176 cm</div>
+                    </div>
+                    <div class="gym-meter"></div>
+                  </div>
+                  <div class="gym-footer-pills">
+                    <span>Strength Arena</span>
+                    <span>Cardio Zone</span>
+                    <span>Plans &amp; Pricing</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="project-tag">Dark-Mode UI</span>
+                <span class="project-tag">JS BMI Calculator</span>
+                <span class="project-tag">Responsive Design</span>
+                <span class="project-tag">Vercel Cloud</span>
+              </div>
+              <h3 class="project-title">Iron Pulse Gym &amp; Fitness Arena</h3>
+              <p class="project-desc">
+                High-energy dark-mode fitness website featuring an interactive JavaScript BMI Calculator, workout programs, and membership pricing.
+              </p>
+              <div class="project-footer">
+                <span class="project-status">Live &amp; Deployed</span>
+                <a href="https://iron-pulse-gym.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 10px 18px; font-size: 0.88rem;">
+                  <span>Visit Live Site</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Services & Capabilities Bento Grid -->
+    <section id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow">What I Deliver</div>
+          <h2 class="section-title">Services &amp; <span class="text-gradient">Capabilities</span></h2>
+          <p class="section-subtitle">
+            Everything a local shop, clinic, fitness studio, or growing brand needs to look trustworthy online and turn visitors into WhatsApp enquiries.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="glass-card service-card reveal">
+            <div>
+              <div class="service-icon-box">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="14" rx="2"/>
+                  <path d="M3 9h18M9 14h6M8 21h8"/>
+                </svg>
+              </div>
+              <h3>Business &amp; Shop Websites</h3>
+              <p>Multi-page or high-converting landing pages tailored for clinics, gyms, retail shops, travel agencies &amp; coaching institutes — fast-loading and mobile-first.</p>
+            </div>
+          </div>
+
+          <div class="glass-card service-card accent-green reveal">
+            <div>
+              <div class="service-icon-box">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+              </div>
+              <h3>Direct WhatsApp Booking Integration</h3>
+              <p>Zero friction for your customers: custom enquiry forms, product orders, and appointment requests sent straight to your WhatsApp with complete details.</p>
+            </div>
+          </div>
+
+          <div class="glass-card service-card reveal">
+            <div>
+              <div class="service-icon-box">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <h3>Google Maps &amp; Domain Setup</h3>
+              <p>Connecting custom <code>.in</code> / <code>.com</code> domains, free SSL security certificates, cloud hosting on Vercel or GitHub, and Google Maps local SEO setup.</p>
+            </div>
+          </div>
+
+          <div class="glass-card service-card accent-amber reveal">
+            <div>
+              <div class="service-icon-box">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/>
+                </svg>
+              </div>
+              <h3>AI Poster &amp; Social Media Graphics</h3>
+              <p>Eye-catching promotional banners, festive offers, business posters, and brand identity graphics crafted using AI-powered UI/UX workflows and Canva.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Transparent Freelance Pricing Plans (INR) -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-header reveal" style="text-align: center; margin-left: auto; margin-right: auto;">
+          <div class="section-eyebrow">Honest &amp; Clear Pricing</div>
+          <h2 class="section-title">Transparent Freelance <span class="text-gradient">Pricing Plans</span></h2>
+          <p class="section-subtitle">
+            Affordable one-time packages designed for Indian businesses, shops, and professionals — no hidden fees.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Starter Plan -->
+          <div class="glass-card pricing-card reveal">
+            <h3 class="plan-name">Starter Business Site</h3>
+            <p class="plan-tagline">Ideal for local shops, clinics &amp; personal profiles getting online fast.</p>
+            <div class="plan-price">
+              <span class="plan-amount">&#8377;2,999</span>
+              <span class="plan-period">/ one-time build</span>
+            </div>
+            <ul class="plan-features">
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Single-Page Responsive Website</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Direct WhatsApp &amp; Call Buttons</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Google Maps Location</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Fast 2-Day Delivery</span>
+              </li>
+            </ul>
+            <a href="https://wa.me/918744863871?text=Hi%20Rehan,%20I%20want%20to%20select%20the%20Starter%20Business%20Site%20Plan%20(%E2%82%B92,999)." target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width:100%;">
+              Select Plan — &#8377;2,999
+            </a>
+          </div>
+
+          <!-- Pro Plan -->
+          <div class="glass-card pricing-card popular reveal">
+            <span class="popular-ribbon">Most Popular</span>
+            <h3 class="plan-name">Pro Multi-Page Website</h3>
+            <p class="plan-tagline">Complete brand presence with interactive forms, gallery &amp; custom domain.</p>
+            <div class="plan-price">
+              <span class="plan-amount text-gradient">&#8377;5,999</span>
+              <span class="plan-period">/ one-time build</span>
+            </div>
+            <ul class="plan-features">
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Up to 5 Dedicated Pages</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Interactive Enquiry/Booking Forms</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Photo Gallery</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Custom Domain Connection</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>1 Month Free Support</span>
+              </li>
+            </ul>
+            <a href="https://wa.me/918744863871?text=Hi%20Rehan,%20I%20want%20to%20select%20the%20Pro%20Multi-Page%20Website%20Plan%20(%E2%82%B95,999)." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
+              Select Plan — &#8377;5,999
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Interactive "Get Your Website Quote" & Direct Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow">Start Your Project</div>
+          <h2 class="section-title">Get Your <span class="text-gradient">Website Quote</span></h2>
+          <p class="section-subtitle">
+            Fill in your business details below and send your enquiry directly to my WhatsApp in one tap — I usually reply within minutes.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Interactive Project Enquiry Generator -->
+          <div class="glass-card quote-card reveal">
+            <h3>Project Enquiry Generator</h3>
+            <p>Generate a complete website brief and launch WhatsApp directly to +91 8744863871.</p>
+
+            <form id="quoteForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="clientName">Your Name *</label>
+                  <input type="text" id="clientName" class="form-control" placeholder="e.g. Amit Sharma" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="businessType">Business Type *</label>
+                  <select id="businessType" class="form-control" required>
+                    <option value="Shop/Store">Shop/Store</option>
+                    <option value="Clinic/Doctor">Clinic/Doctor</option>
+                    <option value="Gym/Fitness">Gym/Fitness</option>
+                    <option value="Coaching/Institute">Coaching/Institute</option>
+                    <option value="Advocate/CA">Advocate/CA</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div class="form-group full">
+                  <label for="selectedPlan">Selected Plan *</label>
+                  <select id="selectedPlan" class="form-control" required>
+                    <option value="Starter Business Site (₹2,999)">Starter (₹2,999) — Single-Page Business Site</option>
+                    <option value="Pro Multi-Page Website (₹5,999)" selected>Pro (₹5,999) — Up to 5 Pages + Forms + Gallery</option>
+                  </select>
+                </div>
+
+                <div class="form-group full">
+                  <label for="projectDetails">Project Details</label>
+                  <textarea id="projectDetails" class="form-control" placeholder="Tell me your shop/business name, location, or any features you want (e.g., booking form, gallery, Google Maps)..."></textarea>
+                </div>
+
+                <div class="form-group full">
+                  <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+                  <button type="submit" class="btn btn-whatsapp" style="width:100%; padding: 15px 24px; font-size: 1rem;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.75 16.12C17.51 16.8 16.36 17.42 15.81 17.5C15.31 17.58 14.68 17.61 13.99 17.39C13.57 17.25 13.03 17.07 12.34 16.77C9.44 15.52 7.55 12.6 7.4 12.41C7.26 12.22 6.22 10.84 6.22 9.42C6.22 8 6.96 7.3 7.22 7.01C7.49 6.72 7.8 6.65 8 6.65C8.19 6.65 8.39 6.65 8.56 6.66C8.74 6.67 8.98 6.59 9.22 7.16C9.46 7.75 10.05 9.18 10.12 9.33C10.19 9.48 10.24 9.65 10.15 9.84C10.05 10.03 10.01 10.15 9.86 10.32C9.72 10.49 9.56 10.7 9.43 10.83C9.29 10.97 9.14 11.12 9.3 11.41C9.47 11.7 10.05 12.65 10.91 13.41C12.01 14.4 12.94 14.7 13.23 14.85C13.52 15 13.69 14.97 13.86 14.78C14.03 14.59 14.59 13.93 14.79 13.64C14.98 13.35 15.18 13.4 15.44 13.49C15.71 13.59 17.13 14.29 17.42 14.44C17.71 14.58 17.9 14.66 17.97 14.78C18.04 14.91 18.04 15.44 17.75 16.12Z"/>
+                    </svg>
+                    <span>Send Enquiry on WhatsApp</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Direct Contact Card -->
+          <div class="glass-card direct-card reveal">
+            <div>
+              <h3>Direct Contact</h3>
+              <p>Prefer talking directly? Call or message Rehan for a free 10-minute consultation for your business website.</p>
+
+              <div class="contact-highlight-box">
+                <div class="contact-label">Phone &amp; WhatsApp</div>
+                <a href="tel:+918744863871" class="contact-phone-big">+91 8744863871</a>
+                <p style="font-size: 0.84rem; color: var(--text-muted);">Available 9:00 AM – 9:30 PM IST (Mon–Sun)</p>
+              </div>
+
+              <div class="contact-meta">
+                <div class="contact-meta-row">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                  </svg>
+                  <span><strong>Rehan</strong> — REHAN WEB STUDIO</span>
+                </div>
+                <div class="contact-meta-row">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                  </svg>
+                  <span>Wazirabad, Delhi, India</span>
+                </div>
+                <div class="contact-meta-row">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                  <span>Typical Website Delivery: <strong>2–3 Days</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="direct-actions">
+              <a href="tel:+918744863871" class="btn btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <span>Call Now</span>
+              </a>
+              <a href="https://wa.me/918744863871" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.75 16.12C17.51 16.8 16.36 17.42 15.81 17.5C15.31 17.58 14.68 17.61 13.99 17.39C13.57 17.25 13.03 17.07 12.34 16.77C9.44 15.52 7.55 12.6 7.4 12.41C7.26 12.22 6.22 10.84 6.22 9.42C6.22 8 6.96 7.3 7.22 7.01C7.49 6.72 7.8 6.65 8 6.65C8.19 6.65 8.39 6.65 8.56 6.66C8.74 6.67 8.98 6.59 9.22 7.16C9.46 7.75 10.05 9.18 10.12 9.33C10.19 9.48 10.24 9.65 10.15 9.84C10.05 10.03 10.01 10.15 9.86 10.32C9.72 10.49 9.56 10.7 9.43 10.83C9.29 10.97 9.14 11.12 9.3 11.41C9.47 11.7 10.05 12.65 10.91 13.41C12.01 14.4 12.94 14.7 13.23 14.85C13.52 15 13.69 14.97 13.86 14.78C14.03 14.59 14.59 13.93 14.79 13.64C14.98 13.35 15.18 13.4 15.44 13.49C15.71 13.59 17.13 14.29 17.42 14.44C17.71 14.58 17.9 14.66 17.97 14.78C18.04 14.91 18.04 15.44 17.75 16.12Z"/>
+                </svg>
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-text" style="margin-bottom: 6px;">REHAN <span>WEB STUDIO</span></div>
+        <p class="footer-note">
+          &copy; <span id="year"></span> Rehan &bull; Web Developer &amp; AI Digital Designer &bull; Wazirabad, Delhi, India
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#live-work">Live Work</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="tel:+918744863871">+91 8744863871</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Bottom-Right WhatsApp Quick Button -->
+  <a href="https://wa.me/918744863871?text=Hi%20Rehan,%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20website." target="_blank" rel="noopener noreferrer" class="floating-wa" aria-label="Chat with Rehan on WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.75 16.12C17.51 16.8 16.36 17.42 15.81 17.5C15.31 17.58 14.68 17.61 13.99 17.39C13.57 17.25 13.03 17.07 12.34 16.77C9.44 15.52 7.55 12.6 7.4 12.41C7.26 12.22 6.22 10.84 6.22 9.42C6.22 8 6.96 7.3 7.22 7.01C7.49 6.72 7.8 6.65 8 6.65C8.19 6.65 8.39 6.65 8.56 6.66C8.74 6.67 8.98 6.59 9.22 7.16C9.46 7.75 10.05 9.18 10.12 9.33C10.19 9.48 10.24 9.65 10.15 9.84C10.05 10.03 10.01 10.15 9.86 10.32C9.72 10.49 9.56 10.7 9.43 10.83C9.29 10.97 9.14 11.12 9.3 11.41C9.47 11.7 10.05 12.65 10.91 13.41C12.01 14.4 12.94 14.7 13.23 14.85C13.52 15 13.69 14.97 13.86 14.78C14.03 14.59 14.59 13.93 14.79 13.64C14.98 13.35 15.18 13.4 15.44 13.49C15.71 13.59 17.13 14.29 17.42 14.44C17.71 14.58 17.9 14.66 17.97 14.78C18.04 14.91 18.04 15.44 17.75 16.12Z"/>
+    </svg>
+    <span class="floating-wa-text">WhatsApp Rehan</span>
+  </a>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const yearEl = document.getElementById('year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      const navbar = document.getElementById('navbar');
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const sections = Array.from(document.querySelectorAll('main section[id]'));
+
+      const updateNavOnScroll = () => {
+        if (navbar) {
+          navbar.classList.toggle('scrolled', window.scrollY > 20);
+        }
+
+        const scrollPos = window.scrollY + 130;
+        let currentId = 'home';
+        for (const section of sections) {
+          if (scrollPos >= section.offsetTop) {
+            currentId = section.id;
+          }
+        }
+        for (const link of navLinks) {
+          const href = link.getAttribute('href');
+          link.classList.toggle('active', href === `#${currentId}`);
+        }
+      };
+
+      window.addEventListener('scroll', updateNavOnScroll, { passive: true });
+      updateNavOnScroll();
+
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const mobileLinks = Array.from(document.querySelectorAll('.mobile-link'));
+
+      const setDrawerOpen = (isOpen) => {
+        if (!menuToggle || !mobileDrawer) return;
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+        mobileDrawer.classList.toggle('open', isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      };
+
+      if (menuToggle && mobileDrawer) {
+        menuToggle.addEventListener('click', () => {
+          const isCurrentlyOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+          setDrawerOpen(!isCurrentlyOpen);
+        });
+
+        mobileLinks.forEach((link) => {
+          link.addEventListener('click', () => setDrawerOpen(false));
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+            setDrawerOpen(false);
+          }
+        });
+      }
+
+      const tiltCard = document.getElementById('tiltCard');
+      const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      if (tiltCard && supportsHover) {
+        tiltCard.addEventListener('mousemove', (e) => {
+          const rect = tiltCard.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateY = ((x / rect.width) - 0.5) * 12;
+          const rotateX = (0.5 - (y / rect.height)) * 12;
+
+          tiltCard.style.setProperty('--mx', `${(x / rect.width) * 100}%`);
+          tiltCard.style.setProperty('--my', `${(y / rect.height) * 100}%`);
+          tiltCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+        });
+
+        tiltCard.addEventListener('mouseleave', () => {
+          tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      const revealItems = document.querySelectorAll('.reveal:not(.visible)');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+        revealItems.forEach((el) => observer.observe(el));
+      } else {
+        revealItems.forEach((el) => el.classList.add('visible'));
+      }
+
+      const quoteForm = document.getElementById('quoteForm');
+      const formFeedback = document.getElementById('formFeedback');
+
+      if (quoteForm) {
+        quoteForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+
+          const nameInput = document.getElementById('clientName');
+          const businessInput = document.getElementById('businessType');
+          const planInput = document.getElementById('selectedPlan');
+          const detailsInput = document.getElementById('projectDetails');
+
+          const clientName = nameInput.value.trim();
+          const businessType = businessInput.value;
+          const selectedPlan = planInput.value;
+          const projectDetails = detailsInput.value.trim() || 'Looking to launch a modern responsive website.';
+
+          if (!clientName) {
+            formFeedback.classList.remove('success');
+            formFeedback.textContent = 'Please enter your name before sending the WhatsApp enquiry.';
+            nameInput.focus();
+            return;
+          }
+
+          const message =
+            `Hi Rehan (REHAN WEB STUDIO),\n\n` +
+            `I want a new website for my business. Here are my details:\n` +
+            `• Name: ${clientName}\n` +
+            `• Business Type: ${businessType}\n` +
+            `• Selected Plan: ${selectedPlan}\n` +
+            `• Project Details: ${projectDetails}\n\n` +
+            `Please share the next steps!`;
+
+          const waUrl = `https://wa.me/918744863871?text=${encodeURIComponent(message)}`;
+
+          formFeedback.classList.add('success');
+          formFeedback.textContent = 'Opening WhatsApp with your project brief...';
+
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
