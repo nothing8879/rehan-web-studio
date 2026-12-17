@@ -3,39 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>REHAN STUDIO — Digital Atelier &amp; Bespoke Web Architecture</title>
+  <title>REHAN STUDIO — Digital Atelier • New Delhi</title>
+  <meta name="description" content="REHAN STUDIO is a luxury web design agency in New Delhi crafting bespoke, 60 FPS digital flagships with cinematic 3D depth and editorial typography." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-obsidian: #040d0b;
       --bg-emerald: #071713;
-      --bg-card: #091c17;
-      --bg-nav: rgba(4, 13, 11, 0.96);
+      --bg-card: #081a15;
+      --bg-card-elevated: #0b221c;
       --gold: #dfc28d;
-      --gold-bright: #ecd5a7;
-      --gold-dim: rgba(223, 194, 141, 0.65);
-      --gold-line: rgba(223, 194, 141, 0.2);
-      --gold-line-strong: rgba(223, 194, 141, 0.45);
+      --gold-bright: #ebd4a7;
+      --gold-dim: rgba(223, 194, 141, 0.22);
+      --gold-border: rgba(223, 194, 141, 0.28);
       --ivory: #f5f2eb;
       --sage: #8fa39d;
-      --ease-atelier: cubic-bezier(0.22, 1, 0.36, 1);
-      --t-fast: 0.25s;
-      --t-med: 0.33s;
-      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --emerald-glow: rgba(16, 86, 67, 0.36);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --container: 1220px;
+      --nav-height: 76px;
     }
 
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
     html {
+      scroll-behavior: smooth;
       background-color: var(--bg-obsidian);
       color: var(--ivory);
       font-family: var(--font-sans);
@@ -44,521 +46,457 @@
     }
 
     body {
-      background:
-        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(223, 194, 141, 0.06) 0%, rgba(7, 23, 19, 0.6) 45%, var(--bg-obsidian) 85%),
-        var(--bg-obsidian);
-      color: var(--ivory);
       min-height: 100vh;
-      overflow-x: hidden;
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(15, 76, 58, 0.34), transparent 70%),
+        radial-gradient(circle at 90% 25%, rgba(223, 194, 141, 0.06), transparent 45%),
+        radial-gradient(circle at 10% 80%, rgba(14, 66, 51, 0.22), transparent 50%);
+      color: var(--ivory);
       line-height: 1.6;
-      position: relative;
-    }
-
-    button {
-      font-family: inherit;
-      color: inherit;
-      background: none;
-      border: none;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
     a {
       color: inherit;
       text-decoration: none;
-      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Lightweight 60 FPS Ambient Dust Canvas */
-    #atelier-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-      display: block;
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
     }
 
-    /* Sticky Top Navbar — Solid rgba(4, 13, 11, 0.96), NO backdrop-filter */
+    /* Sticky Top Navbar (Zero backdrop-filter for 60 FPS) */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: var(--bg-nav);
-      border-bottom: 1px solid var(--gold-line);
+      height: var(--nav-height);
+      background-color: rgba(4, 13, 11, 0.96);
+      border-bottom: 1px solid rgba(223, 194, 141, 0.16);
       transform: translate3d(0, 0, 0);
     }
 
-    .navbar-inner {
-      max-width: 1320px;
+    .nav-inner {
+      max-width: var(--container);
+      height: 100%;
       margin: 0 auto;
-      padding: 15px 22px;
+      padding: 0 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      gap: 20px;
     }
 
     .brand-logo {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       font-family: var(--font-serif);
-      font-size: 1.48rem;
-      font-weight: 500;
-      letter-spacing: 0.24em;
-      color: var(--gold);
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--ivory);
       text-transform: uppercase;
-      transition: opacity var(--t-fast) var(--ease-atelier);
+      white-space: nowrap;
+      padding: 8px 0;
     }
 
-    .brand-logo:hover {
-      opacity: 0.85;
-    }
-
-    .brand-dot {
-      width: 7px;
-      height: 7px;
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--gold-border);
       border-radius: 50%;
-      background: var(--gold);
-      display: inline-block;
+      background: radial-gradient(circle at center, rgba(223, 194, 141, 0.18), transparent 72%);
+      flex-shrink: 0;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .nav-btn {
-      font-size: 0.74rem;
+    .nav-link {
+      position: relative;
+      padding: 10px 16px;
+      font-size: 0.86rem;
       font-weight: 500;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--sage);
-      padding: 9px 13px;
-      border: 1px solid transparent;
-      border-radius: 3px;
-      transform: translate3d(0, 0, 0);
-      transition:
-        color var(--t-fast) var(--ease-atelier),
-        border-color var(--t-fast) var(--ease-atelier),
-        background-color var(--t-fast) var(--ease-atelier),
-        transform var(--t-fast) var(--ease-atelier);
+      border-radius: var(--radius-pill);
+      transition: color 0.2s ease, background-color 0.2s ease;
     }
 
-    .nav-btn:hover {
-      color: var(--gold);
-      transform: translate3d(0, -1px, 0);
-    }
-
-    .nav-btn.is-active {
-      color: var(--gold);
-      border-color: var(--gold-line-strong);
-      background-color: rgba(223, 194, 141, 0.08);
-    }
-
-    .nav-btn-cta {
-      border-color: var(--gold-line);
+    .nav-link:hover {
       color: var(--ivory);
+      background-color: rgba(223, 194, 141, 0.07);
     }
 
-    .nav-btn-cta.is-active {
-      background-color: var(--gold);
-      color: var(--bg-obsidian);
-      border-color: var(--gold);
-    }
-
-    @media (max-width: 680px) {
-      .navbar-inner {
-        padding: 12px 16px;
-        gap: 10px;
-      }
-
-      .brand-logo {
-        font-size: 1.24rem;
-        letter-spacing: 0.2em;
-      }
-
-      .nav-links {
-        width: 100%;
-        justify-content: space-between;
-        gap: 2px;
-        border-top: 1px solid rgba(223, 194, 141, 0.12);
-        padding-top: 8px;
-      }
-
-      .nav-btn {
-        font-size: 0.65rem;
-        letter-spacing: 0.09em;
-        padding: 8px 7px;
-      }
-    }
-
-    /* Main Views — Immediate Visibility (opacity: 1, no reveal delays) */
-    main {
-      position: relative;
-      z-index: 2;
-    }
-
-    .view {
-      display: none;
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-
-    .view.is-active {
-      display: block;
-      opacity: 1;
-    }
-
-    .section-wrap {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 58px 22px 88px;
-    }
-
-    .eyebrow {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
+    .nav-link.active {
       color: var(--gold);
-      display: inline-block;
-      margin-bottom: 14px;
+      background-color: rgba(223, 194, 141, 0.11);
+      box-shadow: inset 0 0 0 1px rgba(223, 194, 141, 0.26);
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      background-color: var(--bg-emerald);
+      color: var(--gold);
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      background-color: rgba(4, 13, 11, 0.98);
+      border-bottom: 1px solid var(--gold-border);
+      padding: 16px 24px 24px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mobile-nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sage);
+      border-radius: 10px;
+      border: 1px solid transparent;
+    }
+
+    .mobile-nav-btn.active {
+      color: var(--gold);
+      background-color: var(--bg-emerald);
+      border-color: var(--gold-border);
+    }
+
+    /* Main Layout & Pages (100% visible immediately, no opacity:0 scroll reveals) */
+    main {
+      flex: 1;
+    }
+
+    .page-view {
+      display: none;
+      padding: 56px 24px 88px;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+    }
+
+    /* Shared Typography & Eyebrow */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--gold-border);
+      background-color: rgba(7, 23, 19, 0.9);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--gold);
+    }
+
+    .display-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.65rem, 6vw, 4.9rem);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      color: var(--ivory);
+      margin-bottom: 22px;
+    }
+
+    .display-title em {
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 500;
     }
 
     .section-title {
       font-family: var(--font-serif);
-      font-size: clamp(2.3rem, 5vw, 3.9rem);
-      font-weight: 300;
-      line-height: 1.06;
-      letter-spacing: 0.01em;
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      font-weight: 500;
+      line-height: 1.1;
       color: var(--ivory);
+      margin-bottom: 16px;
     }
 
-    .section-title em {
-      font-style: italic;
-      color: var(--gold);
-      font-weight: 400;
-    }
-
-    .section-sub {
-      font-size: 0.98rem;
+    .lead-copy {
+      font-size: clamp(1rem, 1.8vw, 1.16rem);
       color: var(--sage);
-      max-width: 600px;
-      margin-top: 14px;
-      font-weight: 300;
+      max-width: 660px;
+      line-height: 1.7;
     }
 
     /* Buttons */
-    .btn-gold {
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      min-height: 48px;
-      padding: 14px 28px;
-      background: var(--gold);
-      color: var(--bg-obsidian);
-      font-size: 0.76rem;
+      gap: 10px;
+      min-height: 50px;
+      padding: 13px 26px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
       font-weight: 600;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      border: 1px solid var(--gold);
-      border-radius: 3px;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
       transform: translate3d(0, 0, 0);
-      transition:
-        transform var(--t-fast) var(--ease-atelier),
-        background-color var(--t-fast) var(--ease-atelier);
+    }
+
+    .btn:active {
+      transform: translate3d(0, 1px, 0) scale(0.99);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e7cca0 0%, #c8a464 100%);
+      color: #040d0b;
+      box-shadow: 0 10px 28px rgba(223, 194, 141, 0.16);
     }
 
     .btn-gold:hover {
-      background: var(--gold-bright);
+      background: linear-gradient(135deg, #f0dab1 0%, #d4b172 100%);
       transform: translate3d(0, -2px, 0);
     }
 
-    .btn-gold:active {
-      transform: translate3d(0, 0, 0) scale3d(0.98, 0.98, 1);
-    }
-
     .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      min-height: 48px;
-      padding: 14px 28px;
-      background: rgba(7, 23, 19, 0.92);
-      color: var(--gold);
-      font-size: 0.76rem;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      border: 1px solid var(--gold-line-strong);
-      border-radius: 3px;
-      transform: translate3d(0, 0, 0);
-      transition:
-        transform var(--t-fast) var(--ease-atelier),
-        border-color var(--t-fast) var(--ease-atelier),
-        background-color var(--t-fast) var(--ease-atelier);
+      background-color: rgba(7, 23, 19, 0.85);
+      border: 1px solid var(--gold-border);
+      color: var(--ivory);
     }
 
     .btn-outline:hover {
       border-color: var(--gold);
-      background-color: rgba(223, 194, 141, 0.09);
+      color: var(--gold);
+      background-color: rgba(11, 34, 28, 0.95);
       transform: translate3d(0, -2px, 0);
     }
 
-    /* ========================
-       HOME HERO & 3D PREVIEW CARD
-    ======================== */
-    .hero {
-      padding: 64px 22px 84px;
-      background:
-        radial-gradient(ellipse 68% 48% at 50% 24%, rgba(223, 194, 141, 0.12) 0%, rgba(12, 43, 34, 0.32) 45%, transparent 74%);
+    .btn-sm {
+      min-height: 44px;
+      padding: 10px 18px;
+      font-size: 0.8rem;
     }
 
-    .hero-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .hero-headline {
-      font-family: var(--font-serif);
-      font-size: clamp(2.7rem, 6.6vw, 5.2rem);
-      font-weight: 300;
-      line-height: 1.03;
-      letter-spacing: -0.01em;
-      color: var(--ivory);
-      max-width: 15ch;
-      margin: 0 auto 22px;
-    }
-
-    .hero-headline em {
-      font-style: italic;
-      color: var(--gold);
-      font-weight: 400;
-    }
-
-    .hero-sub {
-      font-size: clamp(0.96rem, 1.5vw, 1.12rem);
-      color: var(--sage);
-      max-width: 620px;
-      margin: 0 auto 36px;
-      font-weight: 300;
+    /* HOME PAGE */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 44px;
+      align-items: center;
+      padding: 18px 0 56px;
     }
 
     .hero-actions {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 54px;
+      margin-top: 34px;
     }
 
-    @keyframes floatCard {
-      0%,
-      100% {
-        transform: translate3d(0, 0, 0);
-      }
-      50% {
-        transform: translate3d(0, -7px, 0);
-      }
-    }
-
-    .hero-float-wrap {
-      max-width: 920px;
-      margin: 0 auto;
-      animation: floatCard 5s ease-in-out infinite;
-      will-change: transform;
-    }
-
-    .hero-3d-card {
+    .hero-crest-card {
       position: relative;
-      padding: 34px 30px;
-      border-radius: 10px;
-      border: 1px solid var(--gold-line-strong);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gold-border);
       background:
-        radial-gradient(ellipse 70% 60% at 50% 0%, rgba(223, 194, 141, 0.14) 0%, rgba(7, 23, 19, 0.96) 60%),
-        var(--bg-nav);
-      box-shadow:
-        inset 0 1px 0 rgba(223, 194, 141, 0.18),
-        0 24px 48px rgba(0, 0, 0, 0.65);
-      transform: perspective(1000px) translate3d(0, 0, 0);
+        radial-gradient(circle at 50% 25%, rgba(223, 194, 141, 0.14), transparent 62%),
+        linear-gradient(165deg, #09201a 0%, #040d0b 100%);
+      padding: 32px;
+      overflow: hidden;
       transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform var(--t-med) var(--ease-atelier), border-color var(--t-fast) var(--ease-atelier);
-      touch-action: pan-y;
+      transform: perspective(1100px) translate3d(0, 0, 0);
     }
 
-    .hero-3d-card.is-tilting {
-      transition: border-color var(--t-fast) var(--ease-atelier);
-      border-color: var(--gold);
-    }
-
-    .preview-top {
+    .hero-crest-meta {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(223, 194, 141, 0.16);
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 22px;
-      margin-bottom: 26px;
-      border-bottom: 1px solid rgba(223, 194, 141, 0.15);
-      transform: translate3d(0, 0, 14px);
-      flex-wrap: wrap;
-    }
-
-    .preview-status {
-      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .status-pulse {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #4cd495;
-    }
-
-    .preview-loc {
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--sage);
     }
 
-    .stats-grid {
+    .hero-crest-meta strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .highlights-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      text-align: left;
-      transform: translate3d(0, 0, 22px);
+      gap: 22px;
+      margin-top: 16px;
     }
 
-    .stat-box {
-      padding: 18px 20px;
-      background: rgba(4, 13, 11, 0.92);
-      border: 1px solid rgba(223, 194, 141, 0.14);
-      border-radius: 6px;
+    .highlight-card {
+      position: relative;
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(223, 194, 141, 0.18);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(223, 194, 141, 0.08), transparent 55%),
+        linear-gradient(180deg, var(--bg-card) 0%, var(--bg-obsidian) 100%);
+      transition: border-color 0.2s ease;
     }
 
-    .stat-val {
+    .highlight-card:hover {
+      border-color: var(--gold-border);
+    }
+
+    .highlight-num {
       font-family: var(--font-serif);
-      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
-      font-weight: 500;
+      font-size: 1.9rem;
+      font-style: italic;
       color: var(--gold);
-      line-height: 1.15;
-      margin-bottom: 6px;
+      margin-bottom: 10px;
+      line-height: 1;
     }
 
-    .stat-lbl {
-      font-size: 0.78rem;
+    .highlight-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--ivory);
+      margin-bottom: 8px;
+    }
+
+    .highlight-desc {
+      font-size: 0.93rem;
       color: var(--sage);
-      font-weight: 400;
+      line-height: 1.65;
     }
 
-    @media (max-width: 720px) {
-      .hero {
-        padding: 40px 16px 64px;
-      }
-
-      .hero-3d-card {
-        padding: 24px 18px;
-      }
-
-      .stats-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-        text-align: center;
-      }
+    /* WORKS PAGE & 3D TILT CARDS */
+    .page-header {
+      margin-bottom: 44px;
     }
 
-    /* ========================
-       WORKS PAGE (PORTFOLIO SHOWCASE)
-    ======================== */
     .works-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-      margin-top: 40px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
     }
 
-    @media (max-width: 860px) {
-      .works-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-    }
-
-    .work-card {
+    .tilt-card {
+      --mx: 50%;
+      --my: 50%;
       position: relative;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(223, 194, 141, 0.22);
+      background:
+        radial-gradient(circle 340px at var(--mx) var(--my), rgba(223, 194, 141, 0.14), transparent 70%),
+        radial-gradient(circle 420px at 85% 15%, var(--emerald-glow), transparent 72%),
+        linear-gradient(165deg, #081c17 0%, #040d0b 100%);
+      overflow: hidden;
+      transform: perspective(1100px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
+      will-change: transform;
       display: flex;
       flex-direction: column;
-      border-radius: 8px;
-      border: 1px solid var(--gold-line);
-      background:
-        radial-gradient(ellipse 75% 48% at 50% 0%, rgba(223, 194, 141, 0.12) 0%, rgba(7, 23, 19, 0.96) 60%),
-        var(--bg-nav);
-      box-shadow:
-        inset 0 1px 0 rgba(223, 194, 141, 0.1),
-        0 16px 34px rgba(0, 0, 0, 0.55);
-      overflow: hidden;
-      cursor: pointer;
-      opacity: 1;
-      transform: perspective(1000px) translate3d(0, 0, 0);
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition:
-        transform var(--t-med) var(--ease-atelier),
-        border-color var(--t-fast) var(--ease-atelier);
-      touch-action: pan-y;
     }
 
-    .work-card.is-tilting {
-      transition: border-color var(--t-fast) var(--ease-atelier);
-      border-color: var(--gold);
+    .tilt-card:hover {
+      border-color: rgba(223, 194, 141, 0.48);
     }
 
-    .work-art {
+    .work-visual {
       position: relative;
-      height: 230px;
+      height: 250px;
+      padding: 22px;
+      border-bottom: 1px solid rgba(223, 194, 141, 0.14);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(18, 90, 70, 0.28), transparent 75%),
+        #05110e;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      border-bottom: 1px solid rgba(223, 194, 141, 0.12);
-      background: radial-gradient(circle at 50% 45%, rgba(223, 194, 141, 0.14) 0%, rgba(4, 13, 11, 0.96) 72%);
-      transform: translate3d(0, 0, 18px);
+      overflow: hidden;
     }
 
-    .work-art svg {
+    .work-visual svg {
       width: 100%;
-      max-width: 340px;
-      height: 184px;
+      height: 100%;
+      max-height: 205px;
       display: block;
     }
 
+    .work-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(4, 13, 11, 0.92);
+      border: 1px solid rgba(223, 194, 141, 0.26);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
     .work-body {
-      padding: 26px 26px 28px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
       flex: 1;
-      transform: translate3d(0, 0, 14px);
     }
 
-    .work-tag {
-      font-size: 0.67rem;
-      letter-spacing: 0.22em;
+    .work-cat {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gold);
       margin-bottom: 8px;
@@ -566,1213 +504,1114 @@
 
     .work-title {
       font-family: var(--font-serif);
-      font-size: 1.85rem;
-      font-weight: 400;
+      font-size: 1.9rem;
+      font-weight: 600;
       color: var(--ivory);
-      line-height: 1.12;
-      margin-bottom: 8px;
+      line-height: 1.15;
+      margin-bottom: 10px;
     }
 
     .work-desc {
-      font-size: 0.88rem;
+      font-size: 0.94rem;
       color: var(--sage);
-      font-weight: 300;
-      margin-bottom: 20px;
+      line-height: 1.65;
+      margin-bottom: 24px;
       flex: 1;
     }
 
-    .work-footer {
+    .work-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(223, 194, 141, 0.14);
+    }
+
+    /* PROJECT DETAIL VIEW */
+    .detail-back {
+      margin-bottom: 28px;
+    }
+
+    .detail-shell {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gold-border);
+      background:
+        radial-gradient(circle at 80% 0%, rgba(16, 86, 67, 0.3), transparent 55%),
+        linear-gradient(170deg, #081c17 0%, #040d0b 100%);
+      overflow: hidden;
+    }
+
+    .detail-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid rgba(223, 194, 141, 0.18);
+    }
+
+    .detail-visual {
+      padding: 36px;
+      background-color: #05110e;
+      border-right: 1px solid rgba(223, 194, 141, 0.16);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(223, 194, 141, 0.12);
+      justify-content: center;
+      min-height: 320px;
     }
 
-    .work-stack {
-      font-size: 0.72rem;
-      color: var(--sage);
+    .detail-visual svg {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
     }
 
-    .work-link {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    /* WORK DETAIL VIEW */
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 44px;
-      font-size: 0.74rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--sage);
-      margin-bottom: 22px;
-      transition: color var(--t-fast) var(--ease-atelier);
-    }
-
-    .back-btn:hover {
-      color: var(--gold);
+    .detail-intro {
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .detail-grid {
       display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 36px;
-      align-items: center;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding: 36px;
     }
 
-    .detail-stage {
-      padding: 36px 24px;
-      border-radius: 10px;
-      border: 1px solid var(--gold-line-strong);
-      background:
-        radial-gradient(circle at 50% 40%, rgba(223, 194, 141, 0.16) 0%, rgba(7, 23, 19, 0.96) 70%),
-        var(--bg-nav);
+    .detail-block {
+      padding: 24px;
+      border-radius: var(--radius-md);
+      background-color: rgba(4, 13, 11, 0.72);
+      border: 1px solid rgba(223, 194, 141, 0.16);
+    }
+
+    .detail-block h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .detail-block p, .detail-block li {
+      font-size: 0.92rem;
+      color: var(--sage);
+      line-height: 1.65;
+    }
+
+    .detail-block ul {
+      list-style: none;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 380px;
-      transform: perspective(1000px) translate3d(0, 0, 0);
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform var(--t-med) var(--ease-atelier);
-      touch-action: pan-y;
+      gap: 8px;
     }
 
-    .detail-stage svg {
-      width: 100%;
-      max-width: 400px;
-      height: auto;
-      transform: translate3d(0, 0, 24px);
-    }
-
-    .detail-panel {
-      background: var(--bg-nav);
-      border: 1px solid var(--gold-line);
-      border-radius: 8px;
-      padding: 34px 30px;
-    }
-
-    .detail-title {
-      font-family: var(--font-serif);
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 400;
-      line-height: 1.08;
-      margin-bottom: 8px;
-    }
-
-    .detail-lead {
-      font-size: 0.95rem;
-      color: var(--sage);
-      margin-bottom: 22px;
-      font-weight: 300;
-    }
-
-    .detail-specs {
-      display: grid;
-      gap: 10px;
-      margin-bottom: 26px;
-    }
-
-    .spec-item {
-      padding: 12px 14px;
-      background: var(--bg-emerald);
-      border: 1px solid rgba(223, 194, 141, 0.14);
-      border-radius: 4px;
-      font-size: 0.86rem;
-      color: var(--ivory);
-    }
-
-    .spec-item strong {
+    .detail-block li::before {
+      content: "✦ ";
       color: var(--gold);
-      font-weight: 600;
       margin-right: 6px;
     }
 
-    .detail-cta-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    @media (max-width: 880px) {
-      .detail-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-
-      .detail-stage {
-        min-height: 270px;
-        padding: 24px 16px;
-      }
-
-      .detail-panel {
-        padding: 24px 20px;
-      }
-    }
-
-    /* ========================
-       SERVICES & PRICING PAGE
-    ======================== */
+    /* SERVICES & PRICING PAGE */
     .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
-      margin-top: 42px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
       align-items: stretch;
     }
 
-    @media (max-width: 960px) {
-      .pricing-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .price-card {
+    .pricing-card {
       position: relative;
+      padding: 34px 28px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(223, 194, 141, 0.22);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(16, 86, 67, 0.26), transparent 60%),
+        linear-gradient(180deg, var(--bg-card) 0%, var(--bg-obsidian) 100%);
       display: flex;
       flex-direction: column;
-      padding: 34px 28px;
-      border-radius: 8px;
-      border: 1px solid var(--gold-line);
-      background:
-        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(223, 194, 141, 0.1) 0%, rgba(7, 23, 19, 0.96) 58%),
-        var(--bg-nav);
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.52);
-      opacity: 1;
-      transform: perspective(1000px) translate3d(0, 0, 0);
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition:
-        transform var(--t-med) var(--ease-atelier),
-        border-color var(--t-fast) var(--ease-atelier);
-      touch-action: pan-y;
     }
 
-    .price-card.is-popular {
-      border-color: var(--gold-line-strong);
-      background:
-        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(223, 194, 141, 0.18) 0%, rgba(7, 23, 19, 0.98) 60%),
-        var(--bg-nav);
-    }
-
-    .price-card.is-tilting {
-      transition: border-color var(--t-fast) var(--ease-atelier);
+    .pricing-card.featured {
       border-color: var(--gold);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(223, 194, 141, 0.18), transparent 60%),
+        linear-gradient(180deg, #0b241d 0%, #040d0b 100%);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
     }
 
-    .tier-badge {
-      font-size: 0.66rem;
-      letter-spacing: 0.22em;
+    .featured-tag {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(223, 194, 141, 0.16);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .tier-label {
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--gold);
       margin-bottom: 10px;
-      transform: translate3d(0, 0, 12px);
     }
 
     .tier-name {
       font-family: var(--font-serif);
       font-size: 1.85rem;
-      font-weight: 400;
+      font-weight: 600;
       color: var(--ivory);
-      margin-bottom: 8px;
-      transform: translate3d(0, 0, 14px);
+      line-height: 1.15;
+      margin-bottom: 16px;
     }
 
     .tier-price {
       font-family: var(--font-serif);
-      font-size: 2.7rem;
-      font-weight: 500;
-      color: var(--gold);
-      line-height: 1.1;
-      padding-bottom: 20px;
+      font-size: 2.9rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+      line-height: 1;
       margin-bottom: 22px;
+      padding-bottom: 22px;
       border-bottom: 1px solid rgba(223, 194, 141, 0.16);
-      transform: translate3d(0, 0, 16px);
+    }
+
+    .tier-price span {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--sage);
+      margin-left: 6px;
+      letter-spacing: 0.04em;
     }
 
     .tier-features {
       list-style: none;
-      display: grid;
-      gap: 12px;
-      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 30px;
       flex: 1;
-      transform: translate3d(0, 0, 12px);
     }
 
     .tier-features li {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 0.9rem;
+      font-size: 0.94rem;
       color: var(--ivory);
-      font-weight: 300;
+      line-height: 1.5;
     }
 
-    .tier-features li::before {
-      content: '✦';
+    .tier-check {
       color: var(--gold);
-      font-size: 0.75rem;
-      margin-top: 3px;
+      font-size: 0.9rem;
+      margin-top: 2px;
       flex-shrink: 0;
     }
 
-    .price-card .btn-gold,
-    .price-card .btn-outline {
-      width: 100%;
-      transform: translate3d(0, 0, 18px);
-    }
-
-    /* ========================
-       PROCESS PAGE
-    ======================== */
+    /* PROCESS PAGE */
     .process-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 24px;
-      margin-top: 42px;
     }
 
-    @media (max-width: 900px) {
-      .process-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .step-card {
+    .process-card {
+      position: relative;
       padding: 34px 28px;
-      border-radius: 8px;
-      border: 1px solid var(--gold-line);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(223, 194, 141, 0.22);
       background:
-        radial-gradient(circle at 50% 0%, rgba(223, 194, 141, 0.1) 0%, transparent 60%),
-        var(--bg-nav);
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-      transition:
-        transform var(--t-fast) var(--ease-atelier),
-        border-color var(--t-fast) var(--ease-atelier);
+        radial-gradient(circle at 15% 10%, rgba(223, 194, 141, 0.1), transparent 55%),
+        linear-gradient(175deg, var(--bg-card) 0%, var(--bg-obsidian) 100%);
+      display: flex;
+      flex-direction: column;
     }
 
-    .step-card:hover {
-      border-color: var(--gold-line-strong);
-      transform: translate3d(0, -4px, 0);
-    }
-
-    .step-num {
+    .process-step {
       font-family: var(--font-serif);
-      font-size: 2.8rem;
+      font-size: 3.2rem;
+      font-weight: 500;
       font-style: italic;
       color: var(--gold);
       line-height: 1;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
-    .step-title {
+    .process-title {
       font-family: var(--font-serif);
-      font-size: 1.7rem;
-      font-weight: 400;
+      font-size: 1.75rem;
+      font-weight: 600;
       color: var(--ivory);
       margin-bottom: 12px;
+      line-height: 1.2;
     }
 
-    .step-desc {
-      font-size: 0.91rem;
+    .process-desc {
+      font-size: 0.95rem;
       color: var(--sage);
-      font-weight: 300;
-      margin-bottom: 20px;
+      line-height: 1.7;
+      margin-bottom: 22px;
+      flex: 1;
     }
 
-    .step-tag {
-      padding-top: 14px;
-      border-top: 1px solid rgba(223, 194, 141, 0.14);
-      font-size: 0.69rem;
-      letter-spacing: 0.18em;
+    .process-meta {
+      padding-top: 16px;
+      border-top: 1px solid rgba(223, 194, 141, 0.16);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--gold-dim);
+      color: var(--gold);
     }
 
-    .process-banner {
-      margin-top: 38px;
-      padding: 32px 28px;
-      border-radius: 8px;
-      border: 1px solid var(--gold-line);
-      background: var(--bg-emerald);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .process-banner p {
-      font-family: var(--font-serif);
-      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
-      font-style: italic;
-      color: var(--ivory);
-      max-width: 680px;
-    }
-
-    /* ========================
-       CONTACT PAGE
-    ======================== */
-    .contact-grid {
+    /* CONTACT PAGE */
+    .contact-shell {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 26px;
-      margin-top: 38px;
-    }
-
-    @media (max-width: 840px) {
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
+      gap: 28px;
+      align-items: stretch;
     }
 
     .contact-card {
-      padding: 34px 30px;
-      border-radius: 8px;
-      border: 1px solid var(--gold-line);
+      padding: 40px 36px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gold-border);
       background:
-        radial-gradient(circle at 18% 12%, rgba(223, 194, 141, 0.11) 0%, transparent 56%),
-        var(--bg-nav);
-      opacity: 1;
-    }
-
-    .contact-card h3 {
-      font-family: var(--font-serif);
-      font-size: 1.95rem;
-      font-weight: 400;
-      margin-bottom: 12px;
-    }
-
-    .contact-card p {
-      font-size: 0.92rem;
-      color: var(--sage);
-      font-weight: 300;
-      margin-bottom: 24px;
+        radial-gradient(circle at 15% 15%, rgba(223, 194, 141, 0.12), transparent 55%),
+        linear-gradient(165deg, #09201a 0%, #040d0b 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .contact-actions {
       display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 28px;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 28px;
     }
 
-    .contact-actions .btn-gold,
-    .contact-actions .btn-outline {
-      flex: 1 1 210px;
-    }
-
-    .brief-form {
-      display: grid;
-      gap: 12px;
-      padding-top: 22px;
-      border-top: 1px solid rgba(223, 194, 141, 0.14);
-    }
-
-    .brief-label {
-      font-size: 0.7rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .brief-input,
-    .brief-select {
+    .contact-actions .btn {
       width: 100%;
-      min-height: 46px;
-      padding: 11px 14px;
-      background: var(--bg-obsidian);
-      border: 1px solid var(--gold-line);
-      border-radius: 3px;
-      color: var(--ivory);
-      font-family: var(--font-sans);
-      font-size: 0.88rem;
-      outline: none;
-      transition: border-color var(--t-fast) var(--ease-atelier);
+      min-height: 56px;
+      font-size: 0.92rem;
     }
 
-    .brief-input:focus,
-    .brief-select:focus {
-      border-color: var(--gold);
+    .contact-info-card {
+      padding: 36px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(223, 194, 141, 0.2);
+      background-color: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
     }
 
-    .concierge-list {
-      display: grid;
-      gap: 18px;
-    }
-
-    .concierge-row {
-      padding-bottom: 15px;
-      border-bottom: 1px solid rgba(223, 194, 141, 0.12);
-    }
-
-    .concierge-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .c-lbl {
-      font-size: 0.68rem;
-      letter-spacing: 0.2em;
+    .info-item-label {
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--gold);
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .c-val {
-      font-size: 0.96rem;
-      color: var(--ivory);
-    }
-
-    @media (max-width: 640px) {
-      .contact-card {
-        padding: 24px 18px;
-      }
-    }
-
-    /* Footer */
-    .footer {
-      border-top: 1px solid var(--gold-line);
-      background: #030908;
-      padding: 30px 20px;
-      text-align: center;
-      position: relative;
-      z-index: 2;
-    }
-
-    .footer-brand {
-      font-family: var(--font-serif);
-      font-size: 1.2rem;
-      letter-spacing: 0.26em;
       color: var(--gold);
       margin-bottom: 6px;
     }
 
-    .footer-copy {
-      font-size: 0.74rem;
-      letter-spacing: 0.1em;
+    .info-item-value {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      color: var(--ivory);
+    }
+
+    .info-item-sub {
+      font-size: 0.88rem;
       color: var(--sage);
+      margin-top: 4px;
+    }
+
+    /* FOOTER */
+    .footer {
+      border-top: 1px solid rgba(223, 194, 141, 0.14);
+      background-color: rgba(4, 13, 11, 0.96);
+      padding: 28px 24px;
+    }
+
+    .footer-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.84rem;
+      color: var(--sage);
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .detail-hero,
+      .contact-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-visual {
+        border-right: none;
+        border-bottom: 1px solid rgba(223, 194, 141, 0.16);
+      }
+
+      .highlights-grid,
+      .pricing-grid,
+      .process-grid,
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .works-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .page-view {
+        padding: 36px 18px 68px;
+      }
+
+      .contact-card,
+      .contact-info-card,
+      .detail-intro,
+      .detail-visual,
+      .detail-grid {
+        padding: 24px 20px;
+      }
+
+      .btn-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-row .btn {
+        width: 100%;
+      }
+
+      .work-actions {
+        flex-direction: column;
+      }
+
+      .work-actions .btn {
+        width: 100%;
+      }
     }
   </style>
 </head>
 <body>
-  <canvas id="atelier-canvas" aria-hidden="true"></canvas>
 
-  <!-- Sticky Top Navigation -->
+  <!-- STICKY TOP NAVBAR -->
   <header class="navbar">
-    <div class="navbar-inner">
-      <button type="button" class="brand-logo" data-route="home">
-        <span class="brand-dot" aria-hidden="true"></span>
+    <div class="nav-inner">
+      <a href="#home" class="brand-logo" data-route="home" aria-label="REHAN STUDIO Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L20 12L12 22L4 12L12 2Z" stroke="#dfc28d" stroke-width="1.6"/>
+            <circle cx="12" cy="12" r="2.5" fill="#dfc28d"/>
+          </svg>
+        </span>
         REHAN STUDIO
-      </button>
-      <nav class="nav-links" aria-label="Main Navigation">
-        <button type="button" class="nav-btn is-active" data-route="home">Home</button>
-        <button type="button" class="nav-btn" data-route="works">Works</button>
-        <button type="button" class="nav-btn" data-route="services">Services</button>
-        <button type="button" class="nav-btn" data-route="process">Process</button>
-        <button type="button" class="nav-btn nav-btn-cta" data-route="contact">Contact</button>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <button type="button" class="nav-link active" data-route="home">Home</button>
+        <button type="button" class="nav-link" data-route="works">Works</button>
+        <button type="button" class="nav-link" data-route="services">Services</button>
+        <button type="button" class="nav-link" data-route="process">Process</button>
+        <button type="button" class="nav-link" data-route="contact">Contact</button>
       </nav>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle Menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M4 7H20M4 12H20M4 17H20" stroke="#dfc28d" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-nav-list">
+        <button type="button" class="mobile-nav-btn active" data-route="home">Home</button>
+        <button type="button" class="mobile-nav-btn" data-route="works">Works</button>
+        <button type="button" class="mobile-nav-btn" data-route="services">Services</button>
+        <button type="button" class="mobile-nav-btn" data-route="process">Process</button>
+        <button type="button" class="mobile-nav-btn" data-route="contact">Contact</button>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- HOME VIEW -->
-    <section id="view-home" class="view is-active" aria-label="Home">
-      <div class="hero">
-        <div class="hero-inner">
-          <span class="eyebrow">Digital Atelier &bull; New Delhi</span>
-          <h1 class="hero-headline">We Architect <em>Digital Flagships</em> for Modern Brands.</h1>
-          <p class="hero-sub">
-            Bespoke, high-converting websites engineered with cinematic 3D depth, razor-sharp typography, and effortless mobile speed.
-          </p>
-          <div class="hero-actions">
-            <button type="button" class="btn-gold" data-route="works">Explore Selected Works</button>
-            <button type="button" class="btn-outline" data-route="contact">Start a Project</button>
+    <!-- HOME PAGE -->
+    <section id="page-home" class="page-view active" aria-label="Home">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              DIGITAL ATELIER • NEW DELHI
+            </div>
+            <h1 class="display-title">
+              We Architect <em>Digital Flagships</em> for Modern Brands.
+            </h1>
+            <p class="lead-copy">
+              Bespoke, high-converting websites engineered with cinematic 3D depth, razor-sharp typography, and effortless mobile speed.
+            </p>
+            <div class="btn-row hero-actions">
+              <button type="button" class="btn btn-gold" data-route="works">
+                Explore Selected Works
+                <span aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="btn btn-outline" data-route="contact">
+                Start a Project
+              </button>
+            </div>
           </div>
 
-          <div class="hero-float-wrap">
-            <div class="hero-3d-card" id="hero-preview-card">
-              <div class="preview-top">
-                <span class="preview-status">
-                  <span class="status-pulse" aria-hidden="true"></span>
-                  Atelier Open for 2026 Commissions
-                </span>
-                <span class="preview-loc">New Delhi &bull; Worldwide</span>
-              </div>
-              <div class="stats-grid">
-                <div class="stat-box">
-                  <div class="stat-val">48-Hour Turnaround</div>
-                  <div class="stat-lbl">Rapid precision build from concept approval to live flagship URL.</div>
-                </div>
-                <div class="stat-box">
-                  <div class="stat-val">60 FPS Mobile Speed</div>
-                  <div class="stat-lbl">GPU-composited 3D motion tuned for zero-lag phone scrolling.</div>
-                </div>
-                <div class="stat-box">
-                  <div class="stat-val">100% Custom Design</div>
-                  <div class="stat-lbl">Hand-crafted architecture, bespoke SVGs, and zero generic templates.</div>
-                </div>
-              </div>
+          <div class="hero-crest-card tilt-surface">
+            <svg viewBox="0 0 360 320" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Architectural Atelier Crest">
+              <defs>
+                <linearGradient id="archGold" x1="0" y1="0" x2="360" y2="320" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ebd4a7"/>
+                  <stop offset="55%" stop-color="#dfc28d"/>
+                  <stop offset="100%" stop-color="#8b6f3d"/>
+                </linearGradient>
+                <radialGradient id="crestGlow" cx="50%" cy="45%" r="50%">
+                  <stop offset="0%" stop-color="#196b52" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#040d0b" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect x="12" y="12" width="336" height="296" rx="16" fill="url(#crestGlow)" stroke="rgba(223,194,141,0.22)"/>
+              <path d="M80 280V145C80 89.7715 124.772 45 180 45C235.228 45 280 89.7715 280 145V280" stroke="url(#archGold)" stroke-width="1.5"/>
+              <path d="M106 280V148C106 107.131 139.131 74 180 74C220.869 74 254 107.131 254 148V280" stroke="rgba(223,194,141,0.45)" stroke-width="1"/>
+              <circle cx="180" cy="148" r="54" stroke="url(#archGold)" stroke-width="1.3" stroke-dasharray="4 6"/>
+              <path d="M180 84L224 148L180 212L136 148L180 84Z" stroke="url(#archGold)" stroke-width="1.6" fill="rgba(223,194,141,0.06)"/>
+              <path d="M180 112L204 148L180 184L156 148L180 112Z" fill="rgba(223,194,141,0.2)" stroke="#ebd4a7" stroke-width="1.2"/>
+              <line x1="42" y1="280" x2="318" y2="280" stroke="url(#archGold)" stroke-width="1.4"/>
+              <circle cx="180" cy="148" r="5" fill="#ebd4a7"/>
+              <text x="180" y="254" text-anchor="middle" fill="#dfc28d" font-family="Cormorant Garamond, serif" font-size="15" letter-spacing="5">ATELIER • MMXXVI</text>
+            </svg>
+            <div class="hero-crest-meta">
+              <span>Performance Standard</span>
+              <strong>60 FPS Hardware Accelerated</strong>
             </div>
           </div>
         </div>
+
+        <div class="highlights-grid">
+          <article class="highlight-card">
+            <div class="highlight-num">01</div>
+            <h2 class="highlight-title">48-Hour Turnaround</h2>
+            <p class="highlight-desc">
+              Rapid architectural execution from brand discovery to a live, production-ready digital flagship in just two days.
+            </p>
+          </article>
+
+          <article class="highlight-card">
+            <div class="highlight-num">02</div>
+            <h2 class="highlight-title">60 FPS Mobile Speed</h2>
+            <p class="highlight-desc">
+              Zero heavy libraries or lag-inducing blur filters. Pure GPU-accelerated transforms engineered for instant mobile tapping.
+            </p>
+          </article>
+
+          <article class="highlight-card">
+            <div class="highlight-num">03</div>
+            <h2 class="highlight-title">100% Custom Design</h2>
+            <p class="highlight-desc">
+              Tailored editorial typography, custom SVG compositions, and unmistakable luxury positioning crafted from scratch.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- WORKS VIEW -->
-    <section id="view-works" class="view" aria-label="Selected Works">
-      <div class="section-wrap">
-        <span class="eyebrow">Portfolio Showcase</span>
-        <h2 class="section-title">Curated Digital <em>Creations</em></h2>
-        <p class="section-sub">
-          Each flagship is architected from scratch to command authority, elevate brand perception, and turn mobile visitors into direct WhatsApp inquiries.
-        </p>
-        <div id="works-grid" class="works-grid"></div>
+    <!-- WORKS PAGE -->
+    <section id="page-works" class="page-view" aria-label="Selected Works">
+      <div class="container">
+        <div class="page-header">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            PORTFOLIO ARCHIVE
+          </div>
+          <h2 class="section-title">Curated Digital Creations</h2>
+          <p class="lead-copy">
+            Interactive 3D flagships engineered for luxury maisons, athletic clubs, and modern hospitality brands. Move your cursor or tap any card to experience the depth.
+          </p>
+        </div>
+
+        <div class="works-grid" id="worksGrid">
+          <!-- Cards populated cleanly via JS + inline architectural SVG -->
+        </div>
       </div>
     </section>
 
-    <!-- WORK DETAIL VIEW -->
-    <section id="view-work-detail" class="view" aria-label="Project Case Study">
-      <div class="section-wrap">
-        <button type="button" class="back-btn" data-route="works">&#8592; Back to Selected Works</button>
-        <div id="work-detail-container"></div>
+    <!-- PROJECT DETAIL VIEW -->
+    <section id="page-detail" class="page-view" aria-label="Project Details">
+      <div class="container">
+        <div class="detail-back">
+          <button type="button" class="btn btn-outline btn-sm" data-route="works">
+            ← Back to Selected Works
+          </button>
+        </div>
+        <div class="detail-shell" id="detailContainer">
+          <!-- Populated dynamically when View Details is clicked -->
+        </div>
       </div>
     </section>
 
-    <!-- SERVICES & PACKAGES VIEW -->
-    <section id="view-services" class="view" aria-label="Services and Packages">
-      <div class="section-wrap">
-        <span class="eyebrow">Services &amp; Packages</span>
-        <h2 class="section-title">Transparent <em>Investment</em></h2>
-        <p class="section-sub">
-          Clear, milestone-free pricing built for ambitious founders, luxury boutiques, fitness clubs, and hospitality brands.
-        </p>
-        <div id="pricing-grid" class="pricing-grid"></div>
+    <!-- SERVICES & PACKAGES PAGE -->
+    <section id="page-services" class="page-view" aria-label="Services and Packages">
+      <div class="container">
+        <div class="page-header">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            BESPOKE PACKAGES
+          </div>
+          <h2 class="section-title">Transparent Investment</h2>
+          <p class="lead-copy">
+            Clear, fixed-investment tiers built to launch your brand with uncompromised aesthetic authority and mobile conversion speed.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <div class="tier-label">Tier 01 • Launch</div>
+            <h3 class="tier-name">Signature Landing Page</h3>
+            <div class="tier-price">₹2,999 <span>one-time</span></div>
+            <ul class="tier-features">
+              <li><span class="tier-check">✦</span>Single-page luxury design</li>
+              <li><span class="tier-check">✦</span>Mobile responsive architecture</li>
+              <li><span class="tier-check">✦</span>WhatsApp lead integration</li>
+              <li><span class="tier-check">✦</span>48-hour delivery turnaround</li>
+              <li><span class="tier-check">✦</span>Free global hosting setup</li>
+            </ul>
+            <a
+              href="https://wa.me/918744863871?text=Hi%20Rehan%2C%20I%20would%20like%20to%20book%20the%20Signature%20Landing%20Page%20package%20(%E2%82%B92%2C999)."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              Book This Package
+            </a>
+          </article>
+
+          <article class="pricing-card featured">
+            <span class="featured-tag">Most Popular</span>
+            <div class="tier-label">Tier 02 • Flagship</div>
+            <h3 class="tier-name">Brand Flagship Website</h3>
+            <div class="tier-price">₹5,999 <span>one-time</span></div>
+            <ul class="tier-features">
+              <li><span class="tier-check">✦</span>Multi-page bespoke experience</li>
+              <li><span class="tier-check">✦</span>Interactive product showcase</li>
+              <li><span class="tier-check">✦</span>Custom 60 FPS animations</li>
+              <li><span class="tier-check">✦</span>SEO-ready semantic structure</li>
+              <li><span class="tier-check">✦</span>WhatsApp &amp; direct booking flows</li>
+            </ul>
+            <a
+              href="https://wa.me/918744863871?text=Hi%20Rehan%2C%20I%20would%20like%20to%20book%20the%20Brand%20Flagship%20Website%20package%20(%E2%82%B95%2C999)."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-gold"
+            >
+              Book This Package
+            </a>
+          </article>
+
+          <article class="pricing-card">
+            <div class="tier-label">Tier 03 • Atelier</div>
+            <h3 class="tier-name">3D Interactive Atelier</h3>
+            <div class="tier-price">₹9,999 <span>one-time</span></div>
+            <ul class="tier-features">
+              <li><span class="tier-check">✦</span>Custom 3D tilt visuals &amp; depth</li>
+              <li><span class="tier-check">✦</span>Shopping bag / catalog system</li>
+              <li><span class="tier-check">✦</span>Bespoke SVG brand artwork</li>
+              <li><span class="tier-check">✦</span>Priority launch &amp; WhatsApp support</li>
+              <li><span class="tier-check">✦</span>Full speed &amp; conversion tuning</li>
+            </ul>
+            <a
+              href="https://wa.me/918744863871?text=Hi%20Rehan%2C%20I%20would%20like%20to%20book%20the%203D%20Interactive%20Atelier%20package%20(%E2%82%B99%2C999)."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              Book This Package
+            </a>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- PROCESS VIEW -->
-    <section id="view-process" class="view" aria-label="Design Process">
-      <div class="section-wrap">
-        <span class="eyebrow">Atelier Workflow</span>
-        <h2 class="section-title">From Vision to Live URL in <em>3 Steps</em></h2>
-        <p class="section-sub">
-          Streamlined, founder-friendly execution without bloated agency meetings—designed to get your flagship live fast.
-        </p>
+    <!-- PROCESS PAGE -->
+    <section id="page-process" class="page-view" aria-label="Our Process">
+      <div class="container">
+        <div class="page-header">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            THE ATELIER METHOD
+          </div>
+          <h2 class="section-title">Precision From Concept to Launch</h2>
+          <p class="lead-copy">
+            A streamlined three-phase workflow designed to eliminate friction and deliver an iconic digital presence without delays.
+          </p>
+        </div>
 
         <div class="process-grid">
-          <article class="step-card">
-            <div class="step-num">01.</div>
-            <h3 class="step-title">Discovery &amp; Brand Aesthetic</h3>
-            <p class="step-desc">
-              A focused WhatsApp or phone brief where we align on your brand positioning, color palette, typography direction, and conversion goals.
+          <article class="process-card">
+            <div class="process-step">01.</div>
+            <h3 class="process-title">Discovery &amp; Brand Aesthetic</h3>
+            <p class="process-desc">
+              We align on your brand story, audience psychology, visual palette, and conversion goals—distilling your identity into a focused digital blueprint.
             </p>
-            <div class="step-tag">Day 01 &bull; Creative Direction</div>
+            <div class="process-meta">Phase 01 • Strategy &amp; Direction</div>
           </article>
 
-          <article class="step-card">
-            <div class="step-num">02.</div>
-            <h3 class="step-title">3D Visual Architecture</h3>
-            <p class="step-desc">
-              We craft custom vector visuals, responsive mobile grids, and hardware-accelerated 3D interactions running effortlessly at 60 FPS.
+          <article class="process-card">
+            <div class="process-step">02.</div>
+            <h3 class="process-title">3D Visual Architecture</h3>
+            <p class="process-desc">
+              Every layout, serif headline, bespoke SVG illustration, and 60 FPS hardware-accelerated 3D interaction is hand-coded for tactile elegance.
             </p>
-            <div class="step-tag">Day 02 &bull; Interactive Engineering</div>
+            <div class="process-meta">Phase 02 • Craft &amp; Engineering</div>
           </article>
 
-          <article class="step-card">
-            <div class="step-num">03.</div>
-            <h3 class="step-title">Global Launch &amp; Support</h3>
-            <p class="step-desc">
-              Final speed audit, custom domain deployment, WhatsApp order integration, and direct priority concierge support after launch.
+          <article class="process-card">
+            <div class="process-step">03.</div>
+            <h3 class="process-title">Global Launch &amp; Support</h3>
+            <p class="process-desc">
+              After rigorous mobile responsiveness and speed validation, we deploy your flagship to global edge hosting with seamless WhatsApp lead capture.
             </p>
-            <div class="step-tag">48H Delivery &bull; Live Deployment</div>
+            <div class="process-meta">Phase 03 • Deployment &amp; Care</div>
           </article>
-        </div>
-
-        <div class="process-banner">
-          <p>&ldquo;Your website is the digital architecture of your brand—it should feel unmistakable within three seconds.&rdquo;</p>
-          <button type="button" class="btn-gold" data-route="services">View Packages</button>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT VIEW -->
-    <section id="view-contact" class="view" aria-label="Contact Rehan Studio">
-      <div class="section-wrap">
-        <span class="eyebrow">Commission &amp; Inquiries</span>
-        <h2 class="section-title">Let&rsquo;s Build Something <em>Iconic.</em></h2>
-        <p class="section-sub">
-          Reach out directly on WhatsApp or call to lock in your 48-hour build slot with REHAN STUDIO.
-        </p>
+    <!-- CONTACT PAGE -->
+    <section id="page-contact" class="page-view" aria-label="Contact REHAN STUDIO">
+      <div class="container">
+        <div class="page-header">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            DIRECT ATELIER ACCESS
+          </div>
+          <h2 class="section-title">Let's Build Something Iconic.</h2>
+          <p class="lead-copy">
+            Ready to elevate your brand with a custom luxury website? Reach out directly on WhatsApp or call the studio to initiate your build today.
+          </p>
+        </div>
 
-        <div class="contact-grid">
+        <div class="contact-shell">
           <div class="contact-card">
-            <h3>Direct Studio Line</h3>
-            <p>
-              Tap below for an instant conversation with Rehan regarding your brand website, timeline, or custom 3D showcase requirements.
+            <div class="tier-label">Start a Conversation</div>
+            <h3 class="work-title" style="font-size: 2.2rem;">Direct Consultation with Rehan</h3>
+            <p class="lead-copy" style="margin-top: 8px;">
+              Share your brand vision, choose a package, or request a live walkthrough. Expect a swift, personal response.
             </p>
 
             <div class="contact-actions">
-              <a class="btn-gold" href="https://wa.me/918744863871?text=Hi%20Rehan%2C%20I%20visited%20REHAN%20STUDIO%20and%20want%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener noreferrer">
-                Chat on WhatsApp
+              <a
+                href="https://wa.me/918744863871?text=Hi%20Rehan%2C%20I%20visited%20REHAN%20STUDIO%20and%20want%20to%20discuss%20a%20website%20project."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-gold"
+              >
+                Chat on WhatsApp ↗
               </a>
-              <a class="btn-outline" href="tel:+918744863871">
-                Call +91 87448 63871
+              <a
+                href="tel:+918744863871"
+                class="btn btn-outline"
+              >
+                Call Studio: +91 87448 63871
               </a>
             </div>
-
-            <form class="brief-form" id="quick-brief-form">
-              <label class="brief-label" for="brief-brand">Quick WhatsApp Project Brief</label>
-              <input class="brief-input" id="brief-brand" type="text" placeholder="Your Name / Brand Name" required maxlength="80" />
-              <select class="brief-select" id="brief-pkg">
-                <option value="Signature Landing Page (₹2,999)">Signature Landing Page — ₹2,999</option>
-                <option value="Brand Flagship Website (₹5,999)" selected>Brand Flagship Website — ₹5,999</option>
-                <option value="3D Interactive Atelier (₹9,999)">3D Interactive Atelier — ₹9,999</option>
-              </select>
-              <button type="submit" class="btn-gold" style="width: 100%;">Send Brief via WhatsApp</button>
-            </form>
           </div>
 
-          <div class="contact-card">
-            <div class="concierge-list">
-              <div class="concierge-row">
-                <span class="c-lbl">Studio Headquarters</span>
-                <span class="c-val">New Delhi, India &bull; Serving Global Clients</span>
-              </div>
-              <div class="concierge-row">
-                <span class="c-lbl">Direct WhatsApp &amp; Phone</span>
-                <span class="c-val">+91 87448 63871</span>
-              </div>
-              <div class="concierge-row">
-                <span class="c-lbl">Standard Delivery Window</span>
-                <span class="c-val">48 Hours for Signature Builds</span>
-              </div>
-              <div class="concierge-row">
-                <span class="c-lbl">Engineering Standard</span>
-                <span class="c-val">Pure HTML/CSS/JS &bull; 60 FPS Mobile Architecture</span>
-              </div>
-              <div class="concierge-row">
-                <span class="c-lbl">Availability</span>
-                <span class="c-val">Mon &ndash; Sun &bull; 10:00 AM &ndash; 9:00 PM IST</span>
-              </div>
+          <aside class="contact-info-card">
+            <div>
+              <div class="info-item-label">Studio Hotline &amp; WhatsApp</div>
+              <div class="info-item-value">+91 87448 63871</div>
+              <div class="info-item-sub">Available Monday – Sunday for project inquiries</div>
             </div>
-          </div>
+
+            <div>
+              <div class="info-item-label">Atelier Location</div>
+              <div class="info-item-value">New Delhi, India</div>
+              <div class="info-item-sub">Serving luxury &amp; modern brands worldwide</div>
+            </div>
+
+            <div>
+              <div class="info-item-label">Turnaround Guarantee</div>
+              <div class="info-item-value">48-Hour Launch</div>
+              <div class="info-item-sub">For Signature Landing Pages &amp; rapid builds</div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="footer-brand">REHAN STUDIO</div>
-    <p class="footer-copy">&copy; 2026 REHAN STUDIO &bull; Digital Atelier, New Delhi &bull; +91 87448 63871</p>
+    <div class="footer-inner">
+      <div class="footer-brand">REHAN STUDIO</div>
+      <div>Digital Atelier • New Delhi • +91 87448 63871</div>
+      <div>© 2026 REHAN STUDIO. All rights reserved.</div>
+    </div>
   </footer>
 
   <script>
     (function () {
       'use strict';
 
-      const WA_NUMBER = '918744863871';
-
-      const PROJECTS = [
+      var projects = [
         {
           id: 'veloura-parfums',
           title: 'Véloura Parfums',
-          category: '3D Luxury Fragrance House',
-          tagline: 'Interactive Arched Vaults & WhatsApp Store',
-          stack: 'Custom 3D SVG • 60 FPS Tilt • Bag Engine',
-          summary:
-            'An obsidian-and-champagne-gold digital flagship housing five signature extraits inside sculpted 3D stone vaults with zero-lag mobile tilt inspection and direct WhatsApp checkout.',
-          architecture: 'Recessed 3D Arch Vault Grid with GPU Levitation',
-          conversion: 'Itemized INR Bag & Instant WhatsApp Concierge',
-          speed: 'Zero external images — 100% inline shaded SVG vessels',
-          artType: 'veloura'
+          subtitle: '3D Luxury Fragrance House',
+          category: 'Haute Parfumerie • 3D Flagship',
+          liveUrl: 'https://perfume-three-gray.vercel.app/',
+          whatsappText: 'Hi Rehan, I loved the Véloura Parfums 3D website and want to request a similar luxury website.',
+          description: 'An olfactory digital flagship featuring sculptural emerald and gold aesthetics, curated scent notes, and tactile 3D product depth.',
+          challenge: 'Translate the sensory richness of artisanal French perfumery into a weightless, high-converting mobile storefront.',
+          architecture: 'Custom glass-inspired SVG bottle geometry, champagne serif hierarchy, and 60 FPS interactive scent collection cards.',
+          deliverables: [
+            '3D Interactive Product Showcase',
+            'Editorial Scent Storytelling',
+            'Instant WhatsApp Concierge Checkout',
+            'Sub-Second Mobile Load Speed'
+          ],
+          svg:
+            '<svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+            '  <defs>' +
+            '    <linearGradient id="vg1" x1="120" y1="20" x2="280" y2="220" gradientUnits="userSpaceOnUse">' +
+            '      <stop offset="0%" stop-color="#ebd4a7"/>' +
+            '      <stop offset="100%" stop-color="#9e7d43"/>' +
+            '    </linearGradient>' +
+            '  </defs>' +
+            '  <circle cx="200" cy="120" r="92" stroke="rgba(223,194,141,0.22)" stroke-dasharray="3 5"/>' +
+            '  <path d="M115 212V112C115 65.0558 153.056 27 200 27C246.944 27 285 65.0558 285 112V212" stroke="rgba(223,194,141,0.34)" stroke-width="1.2"/>' +
+            '  <rect x="178" y="42" width="44" height="24" rx="3" fill="rgba(223,194,141,0.22)" stroke="url(#vg1)" stroke-width="1.5"/>' +
+            '  <rect x="188" y="66" width="24" height="14" fill="rgba(223,194,141,0.14)" stroke="url(#vg1)" stroke-width="1.3"/>' +
+            '  <rect x="150" y="80" width="100" height="118" rx="14" fill="rgba(13,48,39,0.78)" stroke="url(#vg1)" stroke-width="1.8"/>' +
+            '  <rect x="164" y="106" width="72" height="66" rx="4" fill="rgba(4,13,11,0.88)" stroke="rgba(223,194,141,0.55)" stroke-width="1"/>' +
+            '  <text x="200" y="136" text-anchor="middle" fill="#ebd4a7" font-family="Cormorant Garamond, serif" font-size="14" letter-spacing="3">VÉLOURA</text>' +
+            '  <text x="200" y="154" text-anchor="middle" fill="#8fa39d" font-family="Inter, sans-serif" font-size="7" letter-spacing="2">EXTRAIT DE PARFUM</text>' +
+            '  <line x1="90" y1="212" x2="310" y2="212" stroke="rgba(223,194,141,0.4)" stroke-width="1.2"/>' +
+            '</svg>'
         },
         {
-          id: 'iron-pulse',
+          id: 'iron-pulse-athletics',
           title: 'Iron Pulse Athletics',
-          category: 'High-Energy Gym & Membership Platform',
-          tagline: 'Dark Mode & Class Booking',
-          stack: 'Membership Tiers • Class Scheduler • Mobile UI',
-          summary:
-            'A high-contrast dark athletic portal engineered for strength clubs and private training studios—featuring real-time class slots, trainer profiles, and one-tap trial pass booking.',
-          architecture: 'Kinetic Split Hero with Modular Schedule Matrix',
-          conversion: '1-Tap Trial Pass & Tier Comparison Flow',
-          speed: 'Instant tab switching under 250ms on 4G mobile',
-          artType: 'iron'
+          subtitle: 'High-Energy Gym & Membership Platform',
+          category: 'Performance Club • Membership System',
+          liveUrl: 'https://wa.me/918744863871?text=Hi%20Rehan%2C%20I%20want%20to%20see%20the%20Iron%20Pulse%20Gym%20demo%20website.',
+          whatsappText: 'Hi Rehan, I want to request a similar fitness & membership website like Iron Pulse Athletics.',
+          description: 'A kinetic luxury athletic club platform engineered to drive high-value memberships, trainer bookings, and transformation inquiries.',
+          challenge: 'Stand apart from cluttered template gym websites with dark architectural authority and instant mobile lead capture.',
+          architecture: 'Precision geometric SVG motifs, clear tier comparisons, and frictionless WhatsApp trial pass activation.',
+          deliverables: [
+            'High-Converting Membership Tiers',
+            'Coaching & Facility Showcase',
+            'Instant WhatsApp Trial Booking',
+            '60 FPS Mobile Navigation'
+          ],
+          svg:
+            '<svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+            '  <defs>' +
+            '    <linearGradient id="ig1" x1="60" y1="40" x2="340" y2="200" gradientUnits="userSpaceOnUse">' +
+            '      <stop offset="0%" stop-color="#ebd4a7"/>' +
+            '      <stop offset="100%" stop-color="#a88346"/>' +
+            '    </linearGradient>' +
+            '  </defs>' +
+            '  <rect x="44" y="34" width="312" height="172" rx="12" stroke="rgba(223,194,141,0.22)"/>' +
+            '  <path d="M58 148H118L142 84L172 174L202 62L232 162L258 112L280 148H342" stroke="url(#ig1)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '  <circle cx="202" cy="62" r="5" fill="#ebd4a7"/>' +
+            '  <rect x="92" y="88" width="14" height="64" rx="3" fill="rgba(223,194,141,0.16)" stroke="rgba(223,194,141,0.45)"/>' +
+            '  <rect x="294" y="88" width="14" height="64" rx="3" fill="rgba(223,194,141,0.16)" stroke="rgba(223,194,141,0.45)"/>' +
+            '  <text x="200" y="192" text-anchor="middle" fill="#dfc28d" font-family="Inter, sans-serif" font-size="9" letter-spacing="4">IRON PULSE • PERFORMANCE</text>' +
+            '</svg>'
         },
         {
           id: 'maison-aurum',
           title: 'Maison Aurum',
-          category: 'Bespoke Jewelry & Editorial Lookbook',
-          tagline: 'Minimalist Luxury Grid',
-          stack: 'Editorial Serif • Asymmetric Showcase • Concierge',
-          summary:
-            'An editorial fine-jewelry lookbook balancing generous negative space, Cormorant Garamond typography, and sculpted metallic SVG showcases for private heirloom commissions.',
-          architecture: 'Asymmetric Gallery Lookbook with Specular Lighting',
-          conversion: 'Private Viewing & Custom Sizing Request via WhatsApp',
-          speed: '60 FPS GPU-accelerated card parallax on touch & mouse',
-          artType: 'aurum'
+          subtitle: 'Bespoke Jewelry & Editorial Lookbook',
+          category: 'Fine Jewelry • Editorial Atelier',
+          liveUrl: 'https://wa.me/918744863871?text=Hi%20Rehan%2C%20I%20want%20to%20see%20the%20Maison%20Aurum%20Jewelry%20demo%20website.',
+          whatsappText: 'Hi Rehan, I want to request a bespoke jewelry website similar to Maison Aurum.',
+          description: 'An editorial fine-jewelry lookbook built around deep emerald obsidian surfaces that make gold and heirloom gemstones command attention.',
+          challenge: 'Create an intimate private-salon atmosphere online where collectors can explore pieces and request private viewings.',
+          architecture: 'Faceted diamond vector architecture, Cormorant Garamond editorial captions, and direct private-appointment links.',
+          deliverables: [
+            'Editorial Lookbook Grid',
+            'Interactive Piece Detail Views',
+            'Private Salon WhatsApp Concierge',
+            'Bespoke Gold & Emerald Palette'
+          ],
+          svg:
+            '<svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+            '  <defs>' +
+            '    <linearGradient id="mg1" x1="120" y1="30" x2="280" y2="210" gradientUnits="userSpaceOnUse">' +
+            '      <stop offset="0%" stop-color="#f2ddb4"/>' +
+            '      <stop offset="100%" stop-color="#b48f4f"/>' +
+            '    </linearGradient>' +
+            '  </defs>' +
+            '  <circle cx="200" cy="120" r="82" stroke="rgba(223,194,141,0.22)"/>' +
+            '  <circle cx="200" cy="120" r="64" stroke="rgba(223,194,141,0.4)" stroke-dasharray="2 4"/>' +
+            '  <polygon points="164,74 236,74 260,104 200,174 140,104" fill="rgba(223,194,141,0.09)" stroke="url(#mg1)" stroke-width="1.8"/>' +
+            '  <polyline points="140,104 260,104" stroke="url(#mg1)" stroke-width="1.2"/>' +
+            '  <polyline points="164,74 182,104 200,174 218,104 236,74" stroke="rgba(223,194,141,0.65)" stroke-width="1.1"/>' +
+            '  <line x1="200" y1="74" x2="200" y2="174" stroke="rgba(223,194,141,0.45)" stroke-width="1"/>' +
+            '  <text x="200" y="206" text-anchor="middle" fill="#dfc28d" font-family="Cormorant Garamond, serif" font-size="13" letter-spacing="4">MAISON AURUM</text>' +
+            '</svg>'
         },
         {
-          id: 'brew-ember',
+          id: 'brew-and-ember',
           title: 'Brew & Ember',
-          category: 'Artisan Cafe & Digital Menu Experience',
-          tagline: 'Mobile-First Ordering',
-          stack: 'QR Table Menu • Live Cart • Fast Ordering',
-          summary:
-            'A warm, atmospheric digital menu built for specialty coffee roasteries and artisanal bakeries—allowing guests to browse single-origin pours and place table or pickup orders effortlessly.',
-          architecture: 'Thumb-Friendly Category Tabs & Tasting Cards',
-          conversion: 'Direct Table / Pickup WhatsApp Ticket Builder',
-          speed: 'Featherlight single-file payload for instant QR loads',
-          artType: 'brew'
+          subtitle: 'Artisan Cafe & Digital Menu Experience',
+          category: 'Specialty Hospitality • Digital Menu',
+          liveUrl: 'https://wa.me/918744863871?text=Hi%20Rehan%2C%20I%20want%20to%20see%20the%20Brew%20%26%20Ember%20Cafe%20demo%20website.',
+          whatsappText: 'Hi Rehan, I want to request an artisan cafe & digital menu website like Brew & Ember.',
+          description: 'A warm, atmospheric digital menu and table-reservation experience crafted for specialty coffee roasters and artisanal dining.',
+          challenge: 'Replace PDF menus with an instant-loading, mobile-first menu showcase that elevates average order value and table bookings.',
+          architecture: 'Minimalist vessel line art, curated tasting-note layouts, and one-tap WhatsApp table or takeaway ordering.',
+          deliverables: [
+            'Mobile-First Interactive Menu',
+            'Origin & Roast Storytelling',
+            'One-Tap Table Reservation',
+            'Ultra-Lightweight SVG Visuals'
+          ],
+          svg:
+            '<svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+            '  <defs>' +
+            '    <linearGradient id="bg1" x1="130" y1="40" x2="270" y2="200" gradientUnits="userSpaceOnUse">' +
+            '      <stop offset="0%" stop-color="#ebd4a7"/>' +
+            '      <stop offset="100%" stop-color="#9b7840"/>' +
+            '    </linearGradient>' +
+            '  </defs>' +
+            '  <path d="M174 44C168 56 180 66 174 78" stroke="rgba(223,194,141,0.55)" stroke-width="1.5" stroke-linecap="round"/>' +
+            '  <path d="M200 36C194 50 206 62 200 76" stroke="url(#bg1)" stroke-width="1.6" stroke-linecap="round"/>' +
+            '  <path d="M226 44C220 56 232 66 226 78" stroke="rgba(223,194,141,0.55)" stroke-width="1.5" stroke-linecap="round"/>' +
+            '  <path d="M140 94H260V136C260 165.823 233.137 190 200 190C166.863 190 140 165.823 140 136V94Z" fill="rgba(13,48,39,0.75)" stroke="url(#bg1)" stroke-width="1.8"/>' +
+            '  <path d="M260 106H276C287.046 106 296 114.954 296 126C296 137.046 287.046 146 276 146H259" stroke="url(#bg1)" stroke-width="1.8"/>' +
+            '  <line x1="116" y1="198" x2="284" y2="198" stroke="rgba(223,194,141,0.5)" stroke-width="1.5" stroke-linecap="round"/>' +
+            '  <text x="200" y="142" text-anchor="middle" fill="#ebd4a7" font-family="Cormorant Garamond, serif" font-size="14" letter-spacing="3">BREW &amp; EMBER</text>' +
+            '</svg>'
         }
       ];
 
-      const PACKAGES = [
-        {
-          name: 'Signature Landing Page',
-          badge: 'Tier 01 • Essential Flagship',
-          price: '₹2,999',
-          popular: false,
-          features: [
-            'Single-page luxury editorial design',
-            '100% mobile responsive layout',
-            'Direct WhatsApp lead integration',
-            '48-hour rapid turnaround delivery'
-          ]
-        },
-        {
-          name: 'Brand Flagship Website',
-          badge: 'Tier 02 • Most Requested',
-          price: '₹5,999',
-          popular: true,
-          features: [
-            'Multi-page bespoke brand experience',
-            'Interactive product / portfolio showcase',
-            'Custom 60 FPS GPU animations',
-            'Clean semantic SEO-ready structure'
-          ]
-        },
-        {
-          name: '3D Interactive Atelier',
-          badge: 'Tier 03 • Full Custom Build',
-          price: '₹9,999',
-          popular: false,
-          features: [
-            'Custom 3D tilt visuals & SVG artwork',
-            'Working shopping bag / catalog system',
-            'Multi-view detail & concierge routing',
-            'Priority post-launch concierge support'
-          ]
-        }
-      ];
+      var worksGrid = document.getElementById('worksGrid');
+      var detailContainer = document.getElementById('detailContainer');
+      var mobileDrawer = document.getElementById('mobileDrawer');
+      var navToggle = document.getElementById('navToggle');
+      var pageViews = document.querySelectorAll('.page-view');
+      var navButtons = document.querySelectorAll('[data-route]');
 
-      let activeProjectId = PROJECTS[0].id;
-
-      /* -------------------------------------------------
-         CUSTOM INLINE SVG ARCHITECTURAL ARTWORK
-      ------------------------------------------------- */
-      function renderProjectSVG(type, prefix) {
-        const uid = prefix + '-' + type;
-
-        if (type === 'veloura') {
-          return `
-            <svg viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Véloura Parfums 3D Vaults Preview">
-              <defs>
-                <linearGradient id="vg-${uid}" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#14332a" />
-                  <stop offset="100%" stop-color="#040d0b" />
-                </linearGradient>
-                <linearGradient id="vgold-${uid}" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#f3dbb0" />
-                  <stop offset="100%" stop-color="#9e7a3b" />
-                </linearGradient>
-              </defs>
-              <rect x="12" y="10" width="316" height="170" rx="8" fill="#040d0b" stroke="rgba(223,194,141,0.3)" />
-              <path d="M52,164 L52,66 A34,34 0 0,1 120,66 L120,164 Z" fill="url(#vg-${uid})" stroke="rgba(223,194,141,0.45)" />
-              <path d="M136,164 L136,52 A34,34 0 0,1 204,52 L204,164 Z" fill="url(#vg-${uid})" stroke="#dfc28d" stroke-width="1.3" />
-              <path d="M220,164 L220,66 A34,34 0 0,1 288,66 L288,164 Z" fill="url(#vg-${uid})" stroke="rgba(223,194,141,0.45)" />
-              <rect x="162" y="72" width="16" height="14" rx="2" fill="url(#vgold-${uid})" />
-              <rect x="152" y="88" width="36" height="52" rx="4" fill="rgba(223,194,141,0.22)" stroke="#dfc28d" />
-              <rect x="158" y="104" width="24" height="18" fill="#040d0b" stroke="#dfc28d" stroke-width="0.7" />
-              <circle cx="86" cy="118" r="18" fill="rgba(223,194,141,0.14)" stroke="rgba(223,194,141,0.65)" />
-              <rect x="79" y="90" width="14" height="10" rx="2" fill="url(#vgold-${uid})" />
-              <rect x="240" y="98" width="28" height="42" rx="3" fill="rgba(143,163,157,0.16)" stroke="rgba(223,194,141,0.65)" />
-              <rect x="247" y="86" width="14" height="10" rx="2" fill="url(#vgold-${uid})" />
-            </svg>
-          `;
-        }
-
-        if (type === 'iron') {
-          return `
-            <svg viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Iron Pulse Athletics UI Preview">
-              <defs>
-                <linearGradient id="ig-${uid}" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#dfc28d" />
-                  <stop offset="100%" stop-color="#6ee7b7" />
-                </linearGradient>
-              </defs>
-              <rect x="12" y="10" width="316" height="170" rx="8" fill="#050e0c" stroke="rgba(223,194,141,0.3)" />
-              <line x1="28" y1="42" x2="312" y2="42" stroke="rgba(223,194,141,0.18)" />
-              <rect x="28" y="22" width="68" height="10" rx="2" fill="#dfc28d" />
-              <rect x="252" y="22" width="60" height="10" rx="2" fill="rgba(143,163,157,0.3)" />
-              <polyline points="34,132 76,132 96,76 116,148 136,62 158,132 204,132" fill="none" stroke="url(#ig-${uid})" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-              <rect x="220" y="58" width="90" height="32" rx="4" fill="#091c17" stroke="rgba(223,194,141,0.45)" />
-              <rect x="230" y="68" width="46" height="5" rx="2" fill="#dfc28d" />
-              <rect x="230" y="78" width="66" height="4" rx="2" fill="#8fa39d" />
-              <rect x="220" y="100" width="90" height="32" rx="4" fill="#091c17" stroke="rgba(223,194,141,0.28)" />
-              <rect x="230" y="110" width="54" height="5" rx="2" fill="#f5f2eb" />
-              <rect x="230" y="120" width="40" height="4" rx="2" fill="#8fa39d" />
-              <rect x="28" y="150" width="284" height="14" rx="3" fill="rgba(223,194,141,0.1)" />
-            </svg>
-          `;
-        }
-
-        if (type === 'aurum') {
-          return `
-            <svg viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maison Aurum Jewelry Preview">
-              <defs>
-                <linearGradient id="ag-${uid}" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#f7e4bc" />
-                  <stop offset="50%" stop-color="#dfc28d" />
-                  <stop offset="100%" stop-color="#7c5e2b" />
-                </linearGradient>
-              </defs>
-              <rect x="12" y="10" width="316" height="170" rx="8" fill="#050e0c" stroke="rgba(223,194,141,0.3)" />
-              <polygon points="170,28 214,68 170,126 126,68" fill="rgba(223,194,141,0.1)" stroke="url(#ag-${uid})" stroke-width="1.5" />
-              <polygon points="170,42 198,68 170,108 142,68" fill="rgba(223,194,141,0.16)" stroke="#f5f2eb" stroke-opacity="0.55" stroke-width="0.9" />
-              <circle cx="170" cy="118" r="34" fill="none" stroke="url(#ag-${uid})" stroke-width="4" />
-              <circle cx="170" cy="118" r="28" fill="none" stroke="rgba(245,242,235,0.28)" stroke-width="0.8" />
-              <rect x="34" y="42" width="58" height="104" rx="3" fill="rgba(7,23,19,0.9)" stroke="rgba(223,194,141,0.24)" />
-              <rect x="248" y="42" width="58" height="104" rx="3" fill="rgba(7,23,19,0.9)" stroke="rgba(223,194,141,0.24)" />
-              <line x1="44" y1="62" x2="82" y2="62" stroke="#dfc28d" stroke-width="1.4" />
-              <line x1="44" y1="74" x2="76" y2="74" stroke="#8fa39d" stroke-width="1" />
-              <line x1="258" y1="62" x2="296" y2="62" stroke="#dfc28d" stroke-width="1.4" />
-              <line x1="258" y1="74" x2="288" y2="74" stroke="#8fa39d" stroke-width="1" />
-            </svg>
-          `;
-        }
-
-        return `
-          <svg viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Brew and Ember Mobile Menu Preview">
-            <rect x="12" y="10" width="316" height="170" rx="8" fill="#050e0c" stroke="rgba(223,194,141,0.3)" />
-            <rect x="122" y="20" width="96" height="150" rx="12" fill="#081a15" stroke="#dfc28d" stroke-width="1.4" />
-            <rect x="154" y="26" width="32" height="4" rx="2" fill="rgba(223,194,141,0.45)" />
-            <path d="M150,58 L190,58 L185,84 C184,90 156,90 155,84 Z" fill="rgba(223,194,141,0.28)" stroke="#dfc28d" stroke-width="1.2" />
-            <path d="M190,63 C197,63 197,76 188,76" fill="none" stroke="#dfc28d" stroke-width="1.2" />
-            <path d="M163,44 C160,48 166,51 163,54 M176,42 C173,46 179,50 176,54" fill="none" stroke="#dfc28d" stroke-opacity="0.7" stroke-width="1.1" stroke-linecap="round" />
-            <rect x="134" y="100" width="72" height="18" rx="3" fill="rgba(4,13,11,0.9)" stroke="rgba(223,194,141,0.3)" />
-            <rect x="134" y="124" width="72" height="18" rx="3" fill="rgba(4,13,11,0.9)" stroke="rgba(223,194,141,0.3)" />
-            <rect x="134" y="148" width="72" height="14" rx="3" fill="#dfc28d" />
-            <line x1="36" y1="76" x2="96" y2="76" stroke="rgba(223,194,141,0.25)" />
-            <line x1="36" y1="94" x2="84" y2="94" stroke="rgba(143,163,157,0.25)" />
-            <line x1="244" y1="76" x2="304" y2="76" stroke="rgba(223,194,141,0.25)" />
-            <line x1="256" y1="94" x2="304" y2="94" stroke="rgba(143,163,157,0.25)" />
-          </svg>
-        `;
-      }
-
-      /* -------------------------------------------------
-         SHARED 60 FPS GPU 3D TILT ENGINE (MOUSE + TOUCH)
-      ------------------------------------------------- */
-      function attach3DTilt(el, maxTilt, scaleVal) {
-        if (!el) return;
-        let rafId = null;
-        let rect = null;
-        let px = 0;
-        let py = 0;
-
-        function update() {
-          rafId = null;
-          if (!rect) rect = el.getBoundingClientRect();
-          if (!rect.width || !rect.height) return;
-
-          const nx = Math.max(-0.5, Math.min(0.5, (px - rect.left) / rect.width - 0.5));
-          const ny = Math.max(-0.5, Math.min(0.5, (py - rect.top) / rect.height - 0.5));
-          const rotX = (-ny * maxTilt * 2).toFixed(2);
-          const rotY = (nx * maxTilt * 2).toFixed(2);
-
-          el.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translate3d(0, -4px, 0) scale3d(${scaleVal}, ${scaleVal}, 1)`;
-        }
-
-        function schedule(x, y) {
-          px = x;
-          py = y;
-          if (!rafId) {
-            rafId = requestAnimationFrame(update);
-          }
-        }
-
-        function begin(x, y) {
-          rect = el.getBoundingClientRect();
-          el.classList.add('is-tilting');
-          schedule(x, y);
-        }
-
-        function end() {
-          if (rafId) {
-            cancelAnimationFrame(rafId);
-            rafId = null;
-          }
-          rect = null;
-          el.classList.remove('is-tilting');
-          el.style.transform = 'perspective(1000px) translate3d(0, 0, 0)';
-        }
-
-        el.addEventListener('mouseenter', (e) => begin(e.clientX, e.clientY));
-        el.addEventListener('mousemove', (e) => schedule(e.clientX, e.clientY), { passive: true });
-        el.addEventListener('mouseleave', end);
-
-        el.addEventListener('touchstart', (e) => {
-          if (e.touches && e.touches[0]) begin(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: true });
-
-        el.addEventListener('touchmove', (e) => {
-          if (e.touches && e.touches[0]) schedule(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: true });
-
-        el.addEventListener('touchend', end, { passive: true });
-        el.addEventListener('touchcancel', end, { passive: true });
-      }
-
-      /* -------------------------------------------------
-         RENDER WORKS & WORK DETAIL
-      ------------------------------------------------- */
       function renderWorks() {
-        const grid = document.getElementById('works-grid');
-        grid.innerHTML = PROJECTS.map((proj) => `
-          <article class="work-card" data-project-id="${proj.id}" tabindex="0" role="button" aria-label="View ${proj.title} case study">
-            <div class="work-art">
-              ${renderProjectSVG(proj.artType, 'grid')}
-            </div>
-            <div class="work-body">
-              <span class="work-tag">${proj.category}</span>
-              <h3 class="work-title">${proj.title}</h3>
-              <p class="work-desc">${proj.tagline} — ${proj.summary}</p>
-              <div class="work-footer">
-                <span class="work-stack">${proj.stack}</span>
-                <span class="work-link">Inspect Build &#8594;</span>
-              </div>
-            </div>
-          </article>
-        `).join('');
+        var html = '';
+        for (var i = 0; i < projects.length; i++) {
+          var p = projects[i];
+          html +=
+            '<article class="tilt-card" data-tilt>' +
+            '  <div class="work-visual">' +
+            '    <span class="work-badge">0' + (i + 1) + '</span>' +
+                 p.svg +
+            '  </div>' +
+            '  <div class="work-body">' +
+            '    <div class="work-cat">' + p.category + '</div>' +
+            '    <h3 class="work-title">' + p.title + '</h3>' +
+            '    <p class="work-desc">' + p.subtitle + ' — ' + p.description + '</p>' +
+            '    <div class="work-actions">' +
+            '      <a href="' + p.liveUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">Visit Live Site ↗</a>' +
+            '      <button type="button" class="btn btn-outline btn-sm" data-project-id="' + p.id + '">View Details</button>' +
+            '    </div>' +
+            '  </div>' +
+            '</article>';
+        }
+        worksGrid.innerHTML = html;
+      }
 
-        grid.querySelectorAll('.work-card').forEach((card) => {
-          attach3DTilt(card, 7, 1.02);
+      function renderDetail(projectId) {
+        var project = null;
+        for (var i = 0; i < projects.length; i++) {
+          if (projects[i].id === projectId) {
+            project = projects[i];
+            break;
+          }
+        }
+        if (!project) return;
 
-          const open = () => {
-            activeProjectId = card.dataset.projectId;
-            renderWorkDetail();
-            navigateTo('work-detail');
-          };
+        var whatsappUrl = 'https://wa.me/918744863871?text=' + encodeURIComponent(project.whatsappText);
+        var deliverablesHtml = '';
+        for (var j = 0; j < project.deliverables.length; j++) {
+          deliverablesHtml += '<li>' + project.deliverables[j] + '</li>';
+        }
 
-          card.addEventListener('click', open);
-          card.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              open();
+        detailContainer.innerHTML =
+          '<div class="detail-hero">' +
+          '  <div class="detail-visual">' + project.svg + '</div>' +
+          '  <div class="detail-intro">' +
+          '    <div class="work-cat">' + project.category + '</div>' +
+          '    <h2 class="section-title">' + project.title + '</h2>' +
+          '    <p class="lead-copy" style="margin-bottom: 26px;">' + project.subtitle + '. ' + project.description + '</p>' +
+          '    <div class="btn-row">' +
+          '      <a href="' + project.liveUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Visit Live Website ↗</a>' +
+          '      <a href="' + whatsappUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Request Similar Website</a>' +
+          '    </div>' +
+          '  </div>' +
+          '</div>' +
+          '<div class="detail-grid">' +
+          '  <div class="detail-block">' +
+          '    <h3>The Brief</h3>' +
+          '    <p>' + project.challenge + '</p>' +
+          '  </div>' +
+          '  <div class="detail-block">' +
+          '    <h3>Visual Architecture</h3>' +
+          '    <p>' + project.architecture + '</p>' +
+          '  </div>' +
+          '  <div class="detail-block">' +
+          '    <h3>Key Deliverables</h3>' +
+          '    <ul>' + deliverablesHtml + '</ul>' +
+          '  </div>' +
+          '</div>';
+      }
+
+      function switchPage(route) {
+        var validRoutes = ['home', 'works', 'services', 'process', 'contact', 'detail'];
+        if (validRoutes.indexOf(route) === -1) {
+          route = 'home';
+        }
+
+        for (var i = 0; i < pageViews.length; i++) {
+          var isMatch = pageViews[i].id === 'page-' + route;
+          if (isMatch) {
+            pageViews[i].classList.add('active');
+          } else {
+            pageViews[i].classList.remove('active');
+          }
+        }
+
+        var highlightRoute = route === 'detail' ? 'works' : route;
+        for (var j = 0; j < navButtons.length; j++) {
+          var btnRoute = navButtons[j].getAttribute('data-route');
+          if (navButtons[j].classList.contains('nav-link') || navButtons[j].classList.contains('mobile-nav-btn')) {
+            if (btnRoute === highlightRoute) {
+              navButtons[j].classList.add('active');
+            } else {
+              navButtons[j].classList.remove('active');
             }
-          });
-        });
-      }
-
-      function renderWorkDetail() {
-        const proj = PROJECTS.find((p) => p.id === activeProjectId) || PROJECTS[0];
-        const container = document.getElementById('work-detail-container');
-        const waText = encodeURIComponent(
-          `Hi Rehan, I viewed "${proj.title}" on REHAN STUDIO and want to request a similar bespoke website for my brand.`
-        );
-
-        container.innerHTML = `
-          <div class="detail-grid">
-            <div class="detail-stage" id="detail-3d-stage">
-              ${renderProjectSVG(proj.artType, 'detail')}
-            </div>
-
-            <div class="detail-panel">
-              <span class="eyebrow">${proj.category}</span>
-              <h1 class="detail-title">${proj.title}</h1>
-              <p class="detail-lead">${proj.summary}</p>
-
-              <div class="detail-specs">
-                <div class="spec-item"><strong>Architecture:</strong> ${proj.architecture}</div>
-                <div class="spec-item"><strong>Conversion Flow:</strong> ${proj.conversion}</div>
-                <div class="spec-item"><strong>Performance:</strong> ${proj.speed}</div>
-              </div>
-
-              <div class="detail-cta-row">
-                <a class="btn-gold" href="https://wa.me/${WA_NUMBER}?text=${waText}" target="_blank" rel="noopener noreferrer">
-                  Request Similar Website
-                </a>
-                <button type="button" class="btn-outline" id="detail-to-services">View Pricing Tiers</button>
-              </div>
-            </div>
-          </div>
-        `;
-
-        attach3DTilt(document.getElementById('detail-3d-stage'), 9, 1.03);
-        document.getElementById('detail-to-services').addEventListener('click', () => navigateTo('services'));
-      }
-
-      /* -------------------------------------------------
-         RENDER SERVICES & PRICING
-      ------------------------------------------------- */
-      function renderPricing() {
-        const grid = document.getElementById('pricing-grid');
-        grid.innerHTML = PACKAGES.map((pkg) => {
-          const msg = encodeURIComponent(
-            `Hi Rehan, I visited REHAN STUDIO and would like to book the "${pkg.name}" (${pkg.price}) package.`
-          );
-          return `
-            <article class="price-card ${pkg.popular ? 'is-popular' : ''}">
-              <span class="tier-badge">${pkg.badge}</span>
-              <h3 class="tier-name">${pkg.name}</h3>
-              <div class="tier-price">${pkg.price}</div>
-              <ul class="tier-features">
-                ${pkg.features.map((f) => `<li>${f}</li>`).join('')}
-              </ul>
-              <a class="${pkg.popular ? 'btn-gold' : 'btn-outline'}" href="https://wa.me/${WA_NUMBER}?text=${msg}" target="_blank" rel="noopener noreferrer">
-                Book This Package
-              </a>
-            </article>
-          `;
-        }).join('');
-
-        grid.querySelectorAll('.price-card').forEach((card) => {
-          attach3DTilt(card, 7, 1.025);
-        });
-      }
-
-      /* -------------------------------------------------
-         NAVIGATION (Instant Visibility, Zero Reveal Delay)
-      ------------------------------------------------- */
-      function navigateTo(route) {
-        if (route === 'work-detail') renderWorkDetail();
-
-        document.querySelectorAll('.nav-btn').forEach((btn) => {
-          const highlightRoute = route === 'work-detail' ? 'works' : route;
-          btn.classList.toggle('is-active', btn.dataset.route === highlightRoute);
-        });
-
-        document.querySelectorAll('.view').forEach((sec) => {
-          sec.classList.remove('is-active');
-        });
-
-        const target = document.getElementById(`view-${route}`);
-        if (target) {
-          target.classList.add('is-active');
+          }
         }
 
-        window.scrollTo(0, 0);
+        mobileDrawer.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
-      document.querySelectorAll('[data-route]').forEach((el) => {
-        el.addEventListener('click', () => navigateTo(el.dataset.route));
+      /* Bind Navigation & Detail Clicks */
+      document.addEventListener('click', function (e) {
+        var detailBtn = e.target.closest('[data-project-id]');
+        if (detailBtn) {
+          var pid = detailBtn.getAttribute('data-project-id');
+          renderDetail(pid);
+          switchPage('detail');
+          return;
+        }
+
+        var routeBtn = e.target.closest('[data-route]');
+        if (routeBtn) {
+          e.preventDefault();
+          var targetRoute = routeBtn.getAttribute('data-route');
+          switchPage(targetRoute);
+        }
       });
 
-      /* -------------------------------------------------
-         CONTACT QUICK BRIEF FORM -> WHATSAPP
-      ------------------------------------------------- */
-      document.getElementById('quick-brief-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const brand = document.getElementById('brief-brand').value.trim();
-        const pkg = document.getElementById('brief-pkg').value;
-        const msg = encodeURIComponent(
-          `Hi Rehan, I'm ${brand}. I visited REHAN STUDIO and want to start a project under the ${pkg} package.`
-        );
-        window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
+      navToggle.addEventListener('click', function () {
+        var isOpen = mobileDrawer.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       });
 
-      /* -------------------------------------------------
-         LIGHTWEIGHT 20-DOT CHAMPAGNE GOLD DUST CANVAS
-      ------------------------------------------------- */
-      function initAtelierDust() {
-        const canvas = document.getElementById('atelier-canvas');
-        if (!canvas) return;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      /* 60 FPS Hardware-Accelerated 3D Card Tilt with requestAnimationFrame */
+      function initTiltEffects() {
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var isTouch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+        if (prefersReduced || isTouch) return;
 
-        const ctx = canvas.getContext('2d', { alpha: true });
-        if (!ctx) return;
-
-        const COUNT = 20;
-        let width = window.innerWidth;
-        let height = window.innerHeight;
-        let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        let rafId = null;
-
-        function resize() {
-          width = window.innerWidth;
-          height = window.innerHeight;
-          dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-          canvas.width = Math.floor(width * dpr);
-          canvas.height = Math.floor(height * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var cards = document.querySelectorAll('[data-tilt], .tilt-surface');
+        for (var i = 0; i < cards.length; i++) {
+          attachTilt(cards[i]);
         }
-        resize();
-        window.addEventListener('resize', resize, { passive: true });
-
-        const dots = Array.from({ length: COUNT }, () => ({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          r: 0.9 + Math.random() * 1.2,
-          vx: (Math.random() - 0.5) * 0.16,
-          vy: -(0.12 + Math.random() * 0.22),
-          a: 0.2 + Math.random() * 0.4
-        }));
-
-        function frame() {
-          ctx.clearRect(0, 0, width, height);
-          ctx.fillStyle = '#dfc28d';
-
-          for (let i = 0; i < dots.length; i++) {
-            const d = dots[i];
-            d.x += d.vx;
-            d.y += d.vy;
-            if (d.y < -4) d.y = height + 4;
-            if (d.x < -4) d.x = width + 4;
-            if (d.x > width + 4) d.x = -4;
-
-            ctx.globalAlpha = d.a;
-            ctx.beginPath();
-            ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          rafId = requestAnimationFrame(frame);
-        }
-
-        document.addEventListener('visibilitychange', () => {
-          if (document.hidden && rafId) {
-            cancelAnimationFrame(rafId);
-            rafId = null;
-          } else if (!document.hidden && !rafId) {
-            rafId = requestAnimationFrame(frame);
-          }
-        });
-
-        rafId = requestAnimationFrame(frame);
       }
 
-      /* -------------------------------------------------
-         INIT
-      ------------------------------------------------- */
-      attach3DTilt(document.getElementById('hero-preview-card'), 5, 1.015);
+      function attachTilt(card) {
+        var rafId = null;
+        var targetX = 0;
+        var targetY = 0;
+        var mouseX = 50;
+        var mouseY = 50;
+
+        function applyTransform() {
+          card.style.transform =
+            'perspective(1100px) translate3d(0, 0, 0) rotateX(' + targetX.toFixed(2) + 'deg) rotateY(' + targetY.toFixed(2) + 'deg)';
+          card.style.setProperty('--mx', mouseX.toFixed(1) + '%');
+          card.style.setProperty('--my', mouseY.toFixed(1) + '%');
+          rafId = null;
+        }
+
+        card.addEventListener('mousemove', function (e) {
+          var rect = card.getBoundingClientRect();
+          var px = (e.clientX - rect.left) / rect.width;
+          var py = (e.clientY - rect.top) / rect.height;
+
+          mouseX = px * 100;
+          mouseY = py * 100;
+          targetY = (px - 0.5) * 9;
+          targetX = (0.5 - py) * 9;
+
+          if (!rafId) {
+            rafId = window.requestAnimationFrame(applyTransform);
+          }
+        }, { passive: true });
+
+        card.addEventListener('mouseleave', function () {
+          targetX = 0;
+          targetY = 0;
+          mouseX = 50;
+          mouseY = 50;
+          if (!rafId) {
+            rafId = window.requestAnimationFrame(applyTransform);
+          }
+        }, { passive: true });
+      }
+
       renderWorks();
-      renderPricing();
-      initAtelierDust();
+      initTiltEffects();
     })();
   </script>
 </body>
 </html>
-```
