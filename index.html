@@ -1,1758 +1,1869 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#141517" />
+  <title>Rehan Web Studio — Free Website &amp; Google Checkup | New Delhi</title>
 
-  <!-- Strict Content Security Policy (CSP) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.tailwindcss.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://cdn.tailwindcss.com https://unpkg.com; frame-src 'none'; object-src 'none'; base-uri 'self';">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-
-  <!-- Primary SEO & WhatsApp / Social Share Open Graph Meta Tags -->
-  <title>Rehan Web Studio — Creative Web &amp; AI Developer</title>
-  <meta name="description" content="Official portfolio of Rehan Web Studio. Building high-converting business websites, interactive 3D portfolios, and custom AI web apps.">
-  <meta name="author" content="Rehan — Rehan Web Studio">
-  <meta name="theme-color" content="#050505">
-
-  <meta property="og:title" content="Rehan Web Studio — Creative Web & AI Developer">
-  <meta property="og:description" content="Turning complex ideas into fast, interactive websites & AI web applications. Tap to explore projects or start your website.">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="en_IN">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop"> <!-- REPLACE WITH YOUR DEPLOYED STUDIO BANNER IMAGE URL (1200x630px) -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Rehan Web Studio — Creative Web & AI Developer">
-  <meta name="twitter:description" content="Turning complex ideas into fast, interactive websites & AI web applications. Tap to explore projects or start your website.">
-
-  <!-- Google Fonts: Archivo Black & Space Grotesk -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- GSAP + ScrollTrigger CDN -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-
-  <!-- Matter.js CDN -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js" defer></script>
-
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <!-- Google Fonts: Fraunces, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg-light: #F2F2F2;
-      --bg-light-alt: #F5F5F5;
-      --bg-dark: #08080A;
-      --ink-dark: #0A0A0A;
-      --ink-light: #F5F5F5;
-      --font-display: 'Archivo Black', sans-serif;
-      --font-ui: 'Space Grotesk', sans-serif;
+      --canvas: #F7F5F0;
+      --white: #FFFFFF;
+      --obsidian: #141517;
+      --slate: #1F2226;
+      --brass: #B47B44;
+      --brass-hover: #966334;
+      --brass-soft: rgba(180, 123, 68, 0.12);
+      --border-metal: #E5DFD5;
+      --border-strong: #D2C9BA;
+      --ink: #141517;
+      --ink-soft: #4F545C;
+      --ink-muted: #767B84;
+      --wa-green: #1E7E48;
+      --wa-green-hover: #17663A;
+      --font-serif: "Fraunces", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg-light);
-      color: var(--ink-dark);
-      font-family: var(--font-ui);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
     }
 
-    body.is-locked {
-      overflow: hidden;
-      height: 100vh;
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    .font-display {
-      font-family: var(--font-display);
-      letter-spacing: -0.04em;
-      line-height: 0.88;
+    button, input, select {
+      font-family: inherit;
     }
 
-    .font-ui {
-      font-family: var(--font-ui);
-    }
-
-    /* Custom Hardware-Accelerated Cursor (Desktop Fine Pointer Only) */
-    #custom-cursor {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 20px;
-      height: 20px;
-      border-radius: 9999px;
-      background: #ffffff;
-      mix-blend-mode: difference;
-      pointer-events: none;
-      z-index: 9998;
-      transform: translate3d(-100px, -100px, 0) scale(1);
-      will-change: transform;
-      display: none;
-    }
-
-    @media (pointer: fine) {
-      #custom-cursor {
-        display: block;
-      }
-      body.cursor-active * {
-        cursor: none !important;
-      }
-    }
-
-    /* Section 1: Kinetic Shutter & Monogram Reveal Preloader */
-    #preloader {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      pointer-events: auto;
-      overflow: hidden;
-    }
-
-    .shutter-panel {
-      height: 100%;
+    .container {
       width: 100%;
-      background: #050505;
-      border-right: 1px solid rgba(255, 255, 255, 0.06);
-      transform: translate3d(0, 0, 0);
-      will-change: transform;
-      transition: transform 0.75s cubic-bezier(0.83, 0, 0.17, 1);
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
 
-    .shutter-panel:last-child {
-      border-right: none;
+    /* =========================================================
+       1. TOP MINIMAL BAR & STICKY NAVBAR
+       ========================================================= */
+    .top-strip {
+      background-color: var(--obsidian);
+      color: #E8E3DA;
+      font-size: 0.78rem;
+      padding: 8px 16px;
+      text-align: center;
+      border-bottom: 1px solid rgba(180, 123, 68, 0.25);
     }
 
-    .shutter-panel:nth-child(1) { transition-delay: 0ms; }
-    .shutter-panel:nth-child(2) { transition-delay: 65ms; }
-    .shutter-panel:nth-child(3) { transition-delay: 130ms; }
-    .shutter-panel:nth-child(4) { transition-delay: 195ms; }
-    .shutter-panel:nth-child(5) { transition-delay: 260ms; }
-
-    #preloader.is-opening .shutter-panel {
-      transform: translate3d(0, -105%, 0);
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(247, 245, 240, 0.96);
+      border-bottom: 1px solid var(--border-metal);
     }
 
-    #preloader-hud {
-      position: absolute;
-      inset: 0;
-      z-index: 10;
+    .nav-inner {
+      height: 66px;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      will-change: transform, opacity;
-      transform: translate3d(0, 0, 0);
-      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    #preloader.is-opening #preloader-hud {
-      opacity: 0;
-      transform: translate3d(0, -24px, 0) scale(0.96);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
     }
 
-    .monogram-badge {
-      filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.35));
-      will-change: transform;
-      animation: badgeFloat 2.4s ease-in-out infinite;
-    }
-
-    @keyframes badgeFloat {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(0, -5px, 0); }
-    }
-
-    #preloader-bar-fill {
-      transform-origin: left center;
-      transform: scaleX(0);
-      will-change: transform;
-    }
-
-    /* Section 2: Hero Architectural Grid & Glitch Card */
-    .hero-visual-card {
-      position: relative;
-      overflow: hidden;
-      background: #0D0D10;
-      box-shadow: 0 32px 72px -20px rgba(0, 0, 0, 0.28);
-      will-change: transform;
-    }
-
-    .hero-visual-layer {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: grayscale(100%) contrast(125%) brightness(0.92);
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-      will-change: transform;
-    }
-
-    .hero-wireframe-overlay {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-      background-size: 28px 28px;
-      pointer-events: none;
-      opacity: 0.45;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-      will-change: transform, opacity;
-    }
-
-    .hero-slice-1 {
-      clip-path: inset(0 0 66% 0);
-      transform: translate3d(0, 0, 0);
-    }
-
-    .hero-slice-2 {
-      clip-path: inset(33% 0 33% 0);
-      transform: translate3d(0, 0, 0);
-    }
-
-    .hero-slice-3 {
-      clip-path: inset(66% 0 0 0);
-      transform: translate3d(0, 0, 0);
-    }
-
-    .hero-visual-card:hover .hero-slice-1,
-    .hero-visual-card.is-glitching .hero-slice-1 {
-      transform: translate3d(-14px, -3px, 0) scale(1.04);
-    }
-
-    .hero-visual-card:hover .hero-slice-2,
-    .hero-visual-card.is-glitching .hero-slice-2 {
-      transform: translate3d(16px, 0, 0) scale(1.04);
-    }
-
-    .hero-visual-card:hover .hero-slice-3,
-    .hero-visual-card.is-glitching .hero-slice-3 {
-      transform: translate3d(-10px, 3px, 0) scale(1.04);
-    }
-
-    .hero-visual-card:hover .hero-wireframe-overlay,
-    .hero-visual-card.is-glitching .hero-wireframe-overlay {
-      opacity: 0.9;
-      transform: translate3d(0, 0, 0) scale(1.03);
-    }
-
-    /* Giant Edge-to-Edge Hero Title */
-    .hero-giant-text {
-      font-size: clamp(4.75rem, 23vw, 24rem);
-      line-height: 0.82;
-      letter-spacing: -0.055em;
-      user-select: none;
-    }
-
-    /* Section 3: Wireframe Orbit Rings */
-    @keyframes spinSlow {
-      from { transform: translate3d(-50%, -50%, 0) rotateX(68deg) rotateZ(0deg); }
-      to   { transform: translate3d(-50%, -50%, 0) rotateX(68deg) rotateZ(360deg); }
-    }
-
-    @keyframes spinReverse {
-      from { transform: translate3d(-50%, -50%, 0) rotateY(64deg) rotateZ(360deg); }
-      to   { transform: translate3d(-50%, -50%, 0) rotateY(64deg) rotateZ(0deg); }
-    }
-
-    .wire-ring-1 {
-      animation: spinSlow 18s linear infinite;
-      will-change: transform;
-    }
-
-    .wire-ring-2 {
-      animation: spinReverse 24s linear infinite;
-      will-change: transform;
-    }
-
-    /* Section 4: 3D Curved Showcase Ribbon */
-    .ribbon-perspective {
-      perspective: 1400px;
-    }
-
-    .ribbon-stage {
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .ribbon-card {
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
-    }
-
-    @media (min-width: 1024px) {
-      .ribbon-card[data-tilt="0"] {
-        transform: translate3d(0, 14px, -25px) rotateY(14deg);
-      }
-      .ribbon-card[data-tilt="1"] {
-        transform: translate3d(0, -10px, 24px) rotateY(5deg);
-      }
-      .ribbon-card[data-tilt="2"] {
-        transform: translate3d(0, -10px, 24px) rotateY(-5deg);
-      }
-      .ribbon-card[data-tilt="3"] {
-        transform: translate3d(0, 14px, -25px) rotateY(-14deg);
-      }
-      .ribbon-card:hover {
-        transform: translate3d(0, -18px, 60px) rotateY(0deg) scale(1.03) !important;
-        z-index: 20;
-      }
-    }
-
-    /* Section 5: Physics Sandbox */
-    #physics-sandbox {
-      position: relative;
-      overflow: hidden;
-      background-image: radial-gradient(rgba(10, 10, 10, 0.14) 1px, transparent 1px);
-      background-size: 24px 24px;
-      touch-action: pan-y;
-    }
-
-    .physics-pill {
-      position: absolute;
-      top: 0;
-      left: 0;
-      user-select: none;
-      touch-action: none;
-      will-change: transform;
-      transform: translate3d(-500px, -500px, 0);
-      cursor: grab;
-      z-index: 5;
-    }
-
-    .physics-pill:active {
-      cursor: grabbing;
-    }
-
-    /* Section 6: Kinetic Marquee Rows */
-    .kinetic-row {
-      will-change: transform;
-      transform: translate3d(0, 0, 0);
-    }
-
-    .kinetic-thumb {
+    .brand-monogram {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background-color: var(--obsidian);
+      color: #F7F5F0;
+      border: 1px solid var(--brass);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 0.82em;
-      width: 1.75em;
-      border-radius: 999px;
-      vertical-align: middle;
-      margin: 0 0.14em;
-      overflow: hidden;
-      border: 2px solid #0A0A0A;
-      background: #0A0A0A;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 #8E5F33;
     }
 
-    /* Section 7: Horizontal Scroll Services */
-    .services-track {
+    .brand-copy {
       display: flex;
-      gap: 1.5rem;
-      will-change: transform;
-      transform: translate3d(0, 0, 0);
+      flex-direction: column;
+      min-width: 0;
     }
 
-    /* Section 8: Footer Expand Card */
-    .footer-studio-card {
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
-      will-change: transform;
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--obsidian);
+      line-height: 1.2;
+      white-space: nowrap;
     }
 
-    .footer-studio-card:hover {
-      transform: translate3d(0, -6px, 0) scale(1.06);
-      box-shadow: 0 32px 64px -15px rgba(0, 0, 0, 0.35);
+    .brand-loc {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
     }
 
-    /* Modal Animation */
-    #inquiry-modal {
-      opacity: 0;
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--brass);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .btn:active {
+      transform: translate3d(0, 1px, 0);
+    }
+
+    .btn-brass {
+      background-color: var(--brass);
+      color: var(--white);
+      box-shadow: 0 3px 0 #7E5128;
+    }
+
+    .btn-brass:hover {
+      background-color: var(--brass-hover);
+    }
+
+    .btn-wa {
+      background-color: var(--wa-green);
+      color: var(--white);
+    }
+
+    .btn-wa:hover {
+      background-color: var(--wa-green-hover);
+    }
+
+    .btn-outline {
+      background-color: var(--white);
+      color: var(--obsidian);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--obsidian);
+    }
+
+    .nav-wa-btn {
+      padding: 8px 14px;
+      font-size: 0.82rem;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--white);
+      color: var(--obsidian);
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 20px 18px;
+      background-color: var(--white);
+      border-top: 1px solid var(--border-metal);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a.m-link {
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border-metal);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    @media (min-width: 900px) {
+      .nav-links {
+        display: flex;
+      }
+      .menu-toggle, .mobile-drawer {
+        display: none !important;
+      }
+    }
+
+    /* =========================================================
+       2. HERO SECTION WITH 3D ISOMETRIC BACKGROUND & LAYERED MOCKUP
+       ========================================================= */
+    .hero {
+      position: relative;
+      padding: 46px 0 60px;
+      border-bottom: 1px solid var(--border-metal);
+      overflow: hidden;
+    }
+
+    @media (min-width: 960px) {
+      .hero {
+        padding: 64px 0 76px;
+      }
+    }
+
+    /* Subtle CSS 3D Isometric Wireframe Background Cards */
+    .hero-iso-bg {
+      position: absolute;
+      inset: 0;
       pointer-events: none;
-      transition: opacity 0.28s ease;
+      overflow: hidden;
+      z-index: 0;
     }
 
-    #inquiry-modal.is-open {
-      opacity: 1;
-      pointer-events: auto;
+    .iso-plane {
+      position: absolute;
+      border: 1px solid rgba(180, 123, 68, 0.16);
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.48), rgba(247, 245, 240, 0.15));
+      transform: perspective(1000px) rotateX(52deg) rotateZ(-28deg);
     }
 
-    #inquiry-modal .modal-panel {
-      transform: translate3d(0, 28px, 0) scale(0.97);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    .iso-1 {
+      width: 340px;
+      height: 220px;
+      top: 8%;
+      right: -40px;
+    }
+
+    .iso-2 {
+      width: 260px;
+      height: 170px;
+      bottom: 6%;
+      right: 12%;
+      border-color: rgba(20, 21, 23, 0.08);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 48px;
+      }
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brass);
+      background-color: var(--white);
+      border: 1px solid var(--border-metal);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.7vw, 3.05rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--obsidian);
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      max-width: 540px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .hero-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-metal);
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+
+    .hero-fact {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .brass-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--brass);
+    }
+
+    /* Interactive 3D Layered Storefront-to-Website Mockup */
+    .mockup-stage {
+      perspective: 1000px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sample-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sample-tab {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border-metal);
+      background-color: var(--white);
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sample-tab.active {
+      background-color: var(--obsidian);
+      color: var(--white);
+      border-color: var(--obsidian);
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
       will-change: transform;
     }
 
-    #inquiry-modal.is-open .modal-panel {
-      transform: translate3d(0, 0, 0) scale(1);
+    .mockup-wrapper {
+      position: relative;
+      padding-bottom: 22px;
+      padding-right: 12px;
     }
 
-    /* Reduced Motion Safety */
-    @media (prefers-reduced-motion: reduce) {
-      .monogram-badge, .wire-ring-1, .wire-ring-2 {
-        animation: none !important;
+    /* Desktop Browser Frame */
+    .browser-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(20, 21, 23, 0.08), 0 4px 0 var(--border-metal);
+    }
+
+    .browser-top {
+      background-color: #EFECE5;
+      border-bottom: 1px solid var(--border-metal);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .browser-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #C7BEB0;
+    }
+
+    .browser-url {
+      flex: 1;
+      max-width: 240px;
+      background-color: var(--white);
+      border: 1px solid var(--border-metal);
+      border-radius: 5px;
+      padding: 3px 9px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .browser-body {
+      padding: 18px 18px 26px;
+    }
+
+    .mock-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: var(--brass);
+      background-color: var(--brass-soft);
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .mock-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--obsidian);
+      line-height: 1.25;
+      margin-bottom: 6px;
+      max-width: 280px;
+    }
+
+    .mock-sub {
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      max-width: 270px;
+      margin-bottom: 14px;
+    }
+
+    .mock-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      max-width: 280px;
+    }
+
+    .mock-stat {
+      background-color: var(--canvas);
+      border: 1px solid var(--border-metal);
+      border-radius: 7px;
+      padding: 8px 10px;
+    }
+
+    .mock-stat strong {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--obsidian);
+    }
+
+    .mock-stat span {
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+    }
+
+    /* Elevated Mobile Preview Card layered in 3D Z-space */
+    .mobile-float-card {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 152px;
+      background-color: var(--obsidian);
+      color: var(--white);
+      border: 1px solid var(--brass);
+      border-radius: 16px;
+      padding: 12px 11px;
+      box-shadow: 0 18px 34px rgba(20, 21, 23, 0.24);
+      transform: translateZ(28px);
+    }
+
+    @media (max-width: 480px) {
+      .mobile-float-card {
+        width: 132px;
+        padding: 10px 9px;
+      }
+    }
+
+    .mob-notch {
+      width: 34px;
+      height: 4px;
+      border-radius: 99px;
+      background-color: #363A42;
+      margin: 0 auto 9px;
+    }
+
+    .mob-biz {
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #F7F5F0;
+      margin-bottom: 4px;
+      line-height: 1.25;
+    }
+
+    .mob-loc {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: #B47B44;
+      margin-bottom: 10px;
+    }
+
+    .mob-btn {
+      display: block;
+      text-align: center;
+      background-color: var(--wa-green);
+      color: #FFFFFF;
+      font-size: 0.64rem;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 6px;
+    }
+
+    /* =========================================================
+       3. TWO PRACTICAL ACTION CARDS (AUDIT + IST CALL)
+       ========================================================= */
+    .actions-section {
+      padding: 64px 0;
+    }
+
+    .section-intro {
+      max-width: 640px;
+      margin-bottom: 36px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 8px;
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--obsidian);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      font-size: 0.96rem;
+      color: var(--ink-soft);
+    }
+
+    .two-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+      perspective: 1200px;
+    }
+
+    @media (min-width: 940px) {
+      .two-cards-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 28px;
+      }
+    }
+
+    .action-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 26px 22px;
+      box-shadow: 0 12px 28px rgba(20, 21, 23, 0.05), 0 4px 0 var(--border-metal);
+    }
+
+    @media (min-width: 600px) {
+      .action-card {
+        padding: 30px 28px;
+      }
+    }
+
+    .card-header {
+      border-bottom: 1px solid var(--border-metal);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      font-weight: 600;
+      color: var(--obsidian);
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+
+    /* 3D Depth-Layered Step Progress Indicator */
+    .step-track-3d {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 22px;
+      perspective: 800px;
+    }
+
+    .step-pill-3d {
+      border: 1px solid var(--border-metal);
+      background-color: var(--canvas);
+      border-radius: 9px;
+      padding: 8px 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 2px 0 var(--border-metal);
+    }
+
+    .step-pill-3d.active {
+      background-color: var(--obsidian);
+      color: var(--white);
+      border-color: var(--brass);
+      transform: translate3d(0, -2px, 10px);
+      box-shadow: 0 6px 0 #7E5128, 0 10px 18px rgba(20, 21, 23, 0.16);
+    }
+
+    .step-pill-3d.done {
+      border-color: var(--wa-green);
+      background-color: #F2F9F5;
+    }
+
+    .step-num {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--brass);
+      margin-bottom: 2px;
+    }
+
+    .step-pill-3d.active .step-num {
+      color: #E3B888;
+    }
+
+    .step-name {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .form-step {
+      display: none;
+    }
+
+    .form-step.active {
+      display: block;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--obsidian);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-size: 0.92rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--brass);
+      background-color: var(--white);
+    }
+
+    .status-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .radio-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background-color: var(--canvas);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .radio-card:has(input:checked) {
+      border-color: var(--brass);
+      background-color: #FCF8F2;
+    }
+
+    .radio-card input {
+      margin-top: 4px;
+      accent-color: var(--brass);
+    }
+
+    .radio-title {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--obsidian);
+    }
+
+    .radio-desc {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .step-nav {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .step-nav .btn-next,
+    .step-nav .btn-submit {
+      flex: 1;
+      padding: 12px 16px;
+    }
+
+    .step-error {
+      display: none;
+      font-size: 0.78rem;
+      color: #991B1B;
+      background-color: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: 7px;
+      padding: 8px 11px;
+      margin-bottom: 12px;
+    }
+
+    .step-error.visible {
+      display: block;
+    }
+
+    /* Call Slot Selectors (IST) */
+    .slot-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .slot-label-row span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--obsidian);
+    }
+
+    .ist-pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--brass);
+      background-color: var(--brass-soft);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .date-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .choice-btn {
+      border: 1px solid var(--border-strong);
+      background-color: var(--canvas);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 9px 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn.selected {
+      background-color: var(--obsidian);
+      color: var(--white);
+      border-color: var(--brass);
+      box-shadow: 0 3px 0 #7E5128;
+    }
+
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .confirm-box {
+      display: none;
+      margin-top: 16px;
+      border: 1px solid rgba(30, 126, 72, 0.35);
+      background-color: #F2F9F5;
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .confirm-box.visible {
+      display: block;
+    }
+
+    .confirm-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #14532D;
+      margin-bottom: 4px;
+    }
+
+    .confirm-text {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+      white-space: pre-line;
+    }
+
+    /* =========================================================
+       4. DIRECT CONTACT & HONEST GUARANTEES STRIP
+       ========================================================= */
+    .guarantees-section {
+      padding: 56px 0 64px;
+      background-color: #EFECE5;
+      border-top: 1px solid var(--border-metal);
+      border-bottom: 1px solid var(--border-metal);
+    }
+
+    .guarantees-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      perspective: 1000px;
+    }
+
+    @media (min-width: 820px) {
+      .guarantees-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+
+    .guarantee-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 24px 22px;
+      box-shadow: 0 4px 0 var(--border-metal), 0 12px 24px rgba(20, 21, 23, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .g-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--brass);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .g-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--obsidian);
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .g-desc {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+
+    .g-links {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-metal);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--obsidian);
+    }
+
+    .g-links a:hover {
+      color: var(--brass);
+    }
+
+    /* =========================================================
+       5. CLEAN DARK CHARCOAL FOOTER
+       ========================================================= */
+    .site-footer {
+      background-color: var(--obsidian);
+      color: #E2DDD3;
+      padding: 56px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (min-width: 840px) {
+      .footer-grid {
+        grid-template-columns: 1.35fr 1fr 1fr;
+      }
+    }
+
+    .footer-heading {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+    }
+
+    .footer-text {
+      font-size: 0.88rem;
+      color: #B4B8BF;
+      margin-bottom: 8px;
+      max-width: 380px;
+    }
+
+    .footer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #C7CBD1;
+    }
+
+    .footer-list a:hover {
+      color: #E3B888;
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #828790;
+      text-align: center;
+    }
+
+    @media (min-width: 720px) {
+      .footer-bottom {
+        flex-direction: row;
+        text-align: left;
+      }
+    }
+
+    /* Floating Bottom-Right WhatsApp Button */
+    .floating-wa {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 17px;
+      border-radius: 999px;
+      background-color: var(--wa-green);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(20, 21, 23, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: background-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .floating-wa:hover {
+      background-color: var(--wa-green-hover);
+      transform: translate3d(0, -2px, 0);
+    }
+
+    .floating-wa-label {
+      display: none;
+    }
+
+    @media (min-width: 600px) {
+      .floating-wa-label {
+        display: inline;
       }
     }
   </style>
 </head>
-<body class="is-locked selection:bg-[#0A0A0A] selection:text-[#F2F2F2]">
+<body>
 
-  <!-- Custom Smooth Cursor Follower -->
-  <div id="custom-cursor" aria-hidden="true"></div>
-
-  <!-- =======================================================================
-       1. KINETIC SHUTTER & MONOGRAM REVEAL PRELOADER (5 STAGGERED PANELS)
-       ======================================================================= -->
-  <div id="preloader" role="button" tabindex="0" aria-label="Loading Rehan Web Studio">
-    <div class="shutter-panel" aria-hidden="true"></div>
-    <div class="shutter-panel" aria-hidden="true"></div>
-    <div class="shutter-panel" aria-hidden="true"></div>
-    <div class="shutter-panel" aria-hidden="true"></div>
-    <div class="shutter-panel" aria-hidden="true"></div>
-
-    <div id="preloader-hud">
-      <!-- Glowing Geometric RWS Wireframe Monogram Badge -->
-      <div class="monogram-badge relative mb-6">
-        <svg class="w-28 h-28 sm:w-32 sm:h-32 text-white" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-          <!-- Outer Geometric Octagon Frame -->
-          <polygon points="36,8 84,8 112,36 112,84 84,112 36,112 8,84 8,36" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.35" />
-          <polygon points="40,15 80,15 105,40 105,80 80,105 40,105 15,80 15,40" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.55" />
-          <!-- Inner Architectural Crosshair -->
-          <line x1="60" y1="4" x2="60" y2="18" stroke="currentColor" stroke-width="1.5" />
-          <line x1="60" y1="102" x2="60" y2="116" stroke="currentColor" stroke-width="1.5" />
-          <line x1="4" y1="60" x2="18" y2="60" stroke="currentColor" stroke-width="1.5" />
-          <line x1="102" y1="60" x2="116" y2="60" stroke="currentColor" stroke-width="1.5" />
-          <!-- Wireframe Monogram Text -->
-          <text x="60" y="67" text-anchor="middle" fill="none" stroke="#ffffff" stroke-width="1.4" font-family="Archivo Black, sans-serif" font-size="25" letter-spacing="2">RWS</text>
-        </svg>
-      </div>
-
-      <!-- Monospace Digital Counter -->
-      <div class="font-mono text-3xl sm:text-4xl font-bold tracking-widest text-white mb-3" id="preloader-counter">
-        00%
-      </div>
-
-      <!-- Hardware-Accelerated ScaleX Progress Line -->
-      <div class="w-48 sm:w-64 h-[2px] bg-white/15 overflow-hidden rounded-full mb-4">
-        <div id="preloader-bar-fill" class="w-full h-full bg-white shadow-[0_0_12px_#fff]"></div>
-      </div>
-
-      <p class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.28em] text-white/65 text-center">
-        REHAN WEB STUDIO // LOADING EXPERIENCE
-      </p>
-    </div>
+  <!-- 1. Top Minimal Bar & Sticky Navbar -->
+  <div class="top-strip" id="topStrip">
+    New Delhi Web Studio &bull; Free Demo Website Before You Pay &bull; Mon–Sat: 9 AM – 7 PM IST
   </div>
 
-  <!-- =======================================================================
-       FIXED TOP NAVIGATION BAR (AUTO-INVERTING MIX-BLEND-DIFFERENCE)
-       ======================================================================= -->
-  <header class="fixed top-0 left-0 right-0 z-50 px-5 sm:px-8 py-4 flex items-center justify-between mix-blend-difference text-white pointer-events-none">
-    <a href="#hero" class="pointer-events-auto font-display text-lg sm:text-xl tracking-tight flex items-center gap-2 hover-target" aria-label="Rehan Web Studio Home">
-      <span>RWS</span>
-      <span class="text-[10px] font-ui font-semibold border border-white/50 rounded-full px-2 py-0.5 tracking-widest">®26</span>
-    </a>
+  <header class="sticky-nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-monogram" id="navMonogram">RW</span>
+        <span class="brand-copy">
+          <span class="brand-name" id="navStudioName">Rehan Web Studio</span>
+          <span class="brand-loc" id="navLocation">New Delhi, India</span>
+        </span>
+      </a>
 
-    <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.2em] font-medium pointer-events-auto">
-      <a href="#showcase" class="hover:opacity-60 transition-opacity hover-target">Work</a>
-      <a href="#about" class="hover:opacity-60 transition-opacity hover-target">About</a>
-      <a href="#services" class="hover:opacity-60 transition-opacity hover-target">Services</a>
-      <a href="#contact" class="hover:opacity-60 transition-opacity hover-target">Contact</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#services">Services</a>
+        <a href="#samples">Work Samples</a>
+        <a href="#audit">Free Audit</a>
+        <a href="#book-call">Book a Call</a>
+      </nav>
+
+      <div class="nav-right">
+        <a id="navWaBtn" href="https://wa.me/918744863871" target="_blank" rel="noopener noreferrer" class="btn btn-wa nav-wa-btn">
+          WhatsApp Us
+        </a>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open Menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <a href="#services" class="m-link">Services &amp; Guarantees</a>
+      <a href="#samples" class="m-link">Work Samples</a>
+      <a href="#audit" class="m-link">Free Website Checkup</a>
+      <a href="#book-call" class="m-link">Book a 15-Min Call</a>
     </nav>
-
-    <button type="button" data-open-modal="General Project Inquiry" class="pointer-events-auto inline-flex items-center gap-2 text-[11px] sm:text-xs uppercase tracking-[0.16em] font-semibold border border-white rounded-full px-4 py-2 hover:bg-white hover:text-black transition-colors hover-target">
-      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-      <span>Start Project</span>
-    </button>
   </header>
 
-  <main>
-    <!-- =====================================================================
-         2. EDITORIAL HERO SECTION (OFF-WHITE & MASSIVE TYPOGRAPHY)
-         ===================================================================== -->
-    <section id="hero" class="relative min-h-screen bg-[#F2F2F2] text-[#0A0A0A] flex flex-col justify-between pt-20 sm:pt-24 pb-4 sm:pb-6 px-4 sm:px-8 overflow-hidden">
-      <!-- Top Editorial Meta Row -->
-      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-black/15 pb-4">
-        <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-black/80">
-          REHAN WEB STUDIO — NEW DELHI • SCROLL TO EXPLORE
-        </p>
-        <div class="flex items-center gap-4 text-[11px] uppercase tracking-[0.18em] font-medium text-black/60">
-          <span>WEB &amp; AI DEVELOPER</span>
-          <span class="hidden sm:inline">•</span>
-          <span class="hidden sm:inline" id="delhi-clock">IST LIVE</span>
-        </div>
+  <main id="top">
+    <!-- 2. Hero Section with Subtle CSS 3D Layered Browser Mockup -->
+    <section class="hero">
+      <div class="hero-iso-bg" aria-hidden="true">
+        <div class="iso-plane iso-1"></div>
+        <div class="iso-plane iso-2"></div>
       </div>
 
-      <!-- Centerpiece: Monochrome Dark Coding / 3D Architectural Grid & Terminal Code Visual -->
-      <div class="my-auto py-8 sm:py-10 flex flex-col items-center justify-center relative">
-        <div id="hero-card" class="hero-visual-card w-[280px] sm:w-[350px] md:w-[400px] aspect-[4/5] rounded-2xl border border-black/25 hover-target group">
-          <!-- Fallback Terminal Wireframe Artwork Underneath -->
-          <div class="absolute inset-0 bg-gradient-to-br from-neutral-950 via-neutral-900 to-black flex items-center justify-center p-6">
-            <svg class="w-full h-full text-white/15" viewBox="0 0 240 300" fill="none" aria-hidden="true">
-              <rect x="16" y="16" width="208" height="268" rx="12" stroke="currentColor" stroke-width="1.2" />
-              <line x1="16" y1="48" x2="224" y2="48" stroke="currentColor" stroke-width="1" />
-              <circle cx="34" cy="32" r="4" fill="currentColor" />
-              <circle cx="48" cy="32" r="4" fill="currentColor" />
-              <circle cx="62" cy="32" r="4" fill="currentColor" />
-              <path d="M40 120 L120 75 L200 120 L120 165 Z" stroke="currentColor" stroke-width="1.2" />
-              <path d="M40 175 L120 130 L200 175 L120 220 Z" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" />
-            </svg>
-          </div>
-
-          <!-- Replace src with your own photo anytime -->
-          <img
-            src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=900&auto=format&fit=crop"
-            alt="Creative Developer Terminal Code & 3D Architectural Grid"
-            class="hero-visual-layer opacity-85"
-            loading="eager"
-          >
-          <!-- Glitch / Wireframe Split Layers -->
-          <img
-            src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=900&auto=format&fit=crop"
-            alt=""
-            aria-hidden="true"
-            class="hero-visual-layer hero-slice-1"
-            loading="eager"
-          >
-          <img
-            src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=900&auto=format&fit=crop"
-            alt=""
-            aria-hidden="true"
-            class="hero-visual-layer hero-slice-2"
-            loading="eager"
-          >
-          <img
-            src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=900&auto=format&fit=crop"
-            alt=""
-            aria-hidden="true"
-            class="hero-visual-layer hero-slice-3"
-            loading="eager"
-          >
-
-          <!-- Interactive Architectural Wireframe Grid Overlay -->
-          <div class="hero-wireframe-overlay" aria-hidden="true"></div>
-
-          <!-- Terminal Top HUD Bar -->
-          <div class="absolute inset-x-0 top-0 p-4 flex items-center justify-between bg-gradient-to-b from-black/85 to-transparent text-white">
-            <span class="font-mono text-[10px] tracking-[0.2em] text-emerald-400">● SYS.READY // V2.6</span>
-            <span class="font-mono text-[10px] tracking-[0.18em] text-white/60">3D // AI // WEB</span>
-          </div>
-
-          <!-- Overlay Editorial Stamp -->
-          <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5 bg-gradient-to-t from-black/95 via-black/60 to-transparent text-white flex items-end justify-between">
-            <div>
-              <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-white/70">CREATIVE ARCHITECTURE</p>
-              <p class="font-display text-lg tracking-tight mt-0.5">REHAN // DEV</p>
-            </div>
-            <span class="w-8 h-8 rounded-full border border-white/40 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-colors">
-              <i data-lucide="terminal" class="w-4 h-4"></i>
-            </span>
-          </div>
-        </div>
-
-        <p class="mt-4 text-[11px] uppercase tracking-[0.22em] text-black/55 font-medium">
-          HOVER OR TAP FRAME TO GLITCH WIREFRAME
-        </p>
-      </div>
-
-      <!-- Massive Edge-to-Edge Bold Display Heading -->
-      <div class="w-full flex justify-center overflow-hidden pt-2">
-        <h1 class="font-display hero-giant-text text-center w-[95vw] text-[#0A0A0A] uppercase">
-          REHAN
-        </h1>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         3. DARK PARTICLE & ANATOMY SHOWCASE SECTION
-         ===================================================================== -->
-    <section id="dark-showcase" class="relative min-h-screen bg-[#08080A] text-[#F5F5F5] flex items-center justify-center overflow-hidden px-4 sm:px-8 py-24">
-      <!-- 60FPS HTML5 Canvas Constellation Network -->
-      <canvas id="particle-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
-
-      <!-- Subtle 3D Wireframe Rings (CSS Transform Hardware Accelerated) -->
-      <div class="absolute left-1/2 top-1/2 w-[300px] h-[300px] sm:w-[480px] sm:h-[480px] rounded-full border border-white/15 pointer-events-none wire-ring-1" aria-hidden="true"></div>
-      <div class="absolute left-1/2 top-1/2 w-[260px] h-[260px] sm:w-[420px] sm:h-[420px] rounded-full border border-dashed border-white/20 pointer-events-none wire-ring-2" aria-hidden="true"></div>
-
-      <!-- Center Glowing Studio Statement -->
-      <div class="relative z-10 text-center max-w-5xl mx-auto">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/20 bg-white/5 backdrop-blur-sm text-[11px] uppercase tracking-[0.25em] text-white/80 mb-8">
-          <span class="w-2 h-2 rounded-full bg-white shadow-[0_0_12px_#fff]"></span>
-          <span>DIGITAL ANATOMY &amp; SYSTEMS</span>
-        </div>
-
-        <h2 class="font-display text-4xl sm:text-6xl md:text-8xl tracking-tight leading-[0.9] text-white drop-shadow-[0_0_35px_rgba(255,255,255,0.22)]">
-          REHAN — STUDIO
-        </h2>
-
-        <p class="mt-6 text-xs sm:text-sm md:text-base uppercase tracking-[0.3em] text-white/70 font-medium">
-          CRAFTING HIGH-CONVERTING DIGITAL EXPERIENCES
-        </p>
-
-        <div class="mt-12 grid grid-cols-3 gap-4 sm:gap-8 max-w-xl mx-auto border-t border-white/15 pt-8 text-left">
-          <div>
-            <p class="font-display text-2xl sm:text-3xl text-white">60FPS</p>
-            <p class="text-[10px] sm:text-xs uppercase tracking-widest text-white/50 mt-1">Motion Craft</p>
-          </div>
-          <div>
-            <p class="font-display text-2xl sm:text-3xl text-white">AI+</p>
-            <p class="text-[10px] sm:text-xs uppercase tracking-widest text-white/50 mt-1">Web Tools</p>
-          </div>
-          <div>
-            <p class="font-display text-2xl sm:text-3xl text-white">100%</p>
-            <p class="text-[10px] sm:text-xs uppercase tracking-widest text-white/50 mt-1">Conversion Focus</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         4. 3D CURVED SHOWCASE RIBBON (REAL FEATURED PROJECTS)
-         ===================================================================== -->
-    <section id="showcase" class="relative bg-[#08080A] text-[#F5F5F5] py-24 sm:py-32 px-4 sm:px-8 overflow-hidden border-t border-white/10">
-      <div class="max-w-7xl mx-auto">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 sm:mb-20">
-          <div>
-            <p class="text-[11px] uppercase tracking-[0.26em] text-white/50 mb-3">SELECTED WORK ARCHIVE</p>
-            <h2 class="font-display text-3xl sm:text-5xl md:text-6xl leading-[0.94] max-w-4xl">
-              TURNING IDEAS INTO DIGITAL EXPERIENCES.
-            </h2>
-          </div>
-          <p class="text-xs sm:text-sm text-white/60 max-w-xs leading-relaxed">
-            Move your cursor or scroll across the 3D ribbon to inspect live client systems, AI builds, and brand experiences.
-          </p>
-        </div>
-
-        <!-- Interactive 3D Perspective Ribbon -->
-        <div id="ribbon-container" class="ribbon-perspective">
-          <div id="ribbon-stage" class="ribbon-stage grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-5">
-
-            <!-- Project 1: IRON Pulse Gym -->
-            <article data-tilt="0" class="ribbon-card bg-[#121216] border border-white/15 rounded-2xl p-5 flex flex-col justify-between min-h-[390px] shadow-2xl hover-target">
-              <div>
-                <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-white/50 mb-4">
-                  <span>01 // FITNESS BRAND</span>
-                  <span class="px-2 py-0.5 rounded-full bg-lime-400/15 text-lime-300 border border-lime-400/30">LIVE BUILD</span>
-                </div>
-                <div class="h-40 rounded-xl bg-gradient-to-br from-zinc-900 via-neutral-800 to-lime-950/50 border border-white/10 p-4 flex flex-col justify-between mb-5 relative overflow-hidden">
-                  <div class="flex items-center justify-between">
-                    <span class="font-display text-xs tracking-wider text-lime-400">IRON PULSE</span>
-                    <i data-lucide="dumbbell" class="w-4 h-4 text-lime-400"></i>
-                  </div>
-                  <div>
-                    <div class="h-1.5 w-2/3 bg-lime-400/80 rounded-full mb-2"></div>
-                    <div class="h-1.5 w-1/2 bg-white/25 rounded-full"></div>
-                  </div>
-                  <span class="text-[10px] font-mono text-white/45">High-Energy Gym Web App</span>
-                </div>
-                <h3 class="font-display text-2xl text-white">IRON Pulse Gym</h3>
-                <p class="text-xs sm:text-sm text-white/65 mt-2 leading-relaxed">
-                  High-energy modern fitness &amp; gym web experience engineered with dark brutalist visuals, membership flows, and mobile speed.
-                </p>
-              </div>
-              <button type="button" data-open-modal="Similar to IRON Pulse Gym Website" class="mt-6 w-full py-2.5 px-4 rounded-xl border border-white/20 text-xs uppercase tracking-[0.18em] font-semibold flex items-center justify-between hover:bg-white hover:text-black transition-colors">
-                <span>Build Similar</span>
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-              </button>
-            </article>
-
-            <!-- Project 2: AI Virtual Try-On App -->
-            <article data-tilt="1" class="ribbon-card bg-[#121216] border border-white/15 rounded-2xl p-5 flex flex-col justify-between min-h-[390px] shadow-2xl hover-target">
-              <div>
-                <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-white/50 mb-4">
-                  <span>02 // AI WEB APP</span>
-                  <span class="px-2 py-0.5 rounded-full bg-violet-400/15 text-violet-300 border border-violet-400/30">GEN AI</span>
-                </div>
-                <div class="h-40 rounded-xl bg-gradient-to-br from-zinc-900 via-indigo-950/60 to-violet-950/60 border border-white/10 p-4 flex flex-col justify-between mb-5 relative overflow-hidden">
-                  <div class="flex items-center justify-between">
-                    <span class="font-display text-xs tracking-wider text-violet-300">TRY-ON AI</span>
-                    <i data-lucide="sparkles" class="w-4 h-4 text-violet-300"></i>
-                  </div>
-                  <div class="grid grid-cols-3 gap-2">
-                    <div class="h-12 rounded-lg bg-white/10 border border-white/15"></div>
-                    <div class="h-12 rounded-lg bg-violet-400/20 border border-violet-400/40"></div>
-                    <div class="h-12 rounded-lg bg-white/10 border border-white/15"></div>
-                  </div>
-                  <span class="text-[10px] font-mono text-white/45">Real-Time Outfit Synthesis</span>
-                </div>
-                <h3 class="font-display text-2xl text-white">AI Virtual Try-On App</h3>
-                <p class="text-xs sm:text-sm text-white/65 mt-2 leading-relaxed">
-                  Real-time AI outfit visualization web tool powered by generative AI pipelines for e-commerce apparel try-ons.
-                </p>
-              </div>
-              <button type="button" data-open-modal="Custom AI Web App / Virtual Try-On" class="mt-6 w-full py-2.5 px-4 rounded-xl border border-white/20 text-xs uppercase tracking-[0.18em] font-semibold flex items-center justify-between hover:bg-white hover:text-black transition-colors">
-                <span>Build Similar</span>
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-              </button>
-            </article>
-
-            <!-- Project 3: Imran Stationery & Tours -->
-            <article data-tilt="2" class="ribbon-card bg-[#121216] border border-white/15 rounded-2xl p-5 flex flex-col justify-between min-h-[390px] shadow-2xl hover-target">
-              <div>
-                <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-white/50 mb-4">
-                  <span>03 // LOCAL BUSINESS</span>
-                  <span class="px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">STOREFRONT</span>
-                </div>
-                <div class="h-40 rounded-xl bg-gradient-to-br from-zinc-900 via-neutral-800 to-amber-950/40 border border-white/10 p-4 flex flex-col justify-between mb-5 relative overflow-hidden">
-                  <div class="flex items-center justify-between">
-                    <span class="font-display text-xs tracking-wider text-amber-300">IMRAN TOURS</span>
-                    <i data-lucide="compass" class="w-4 h-4 text-amber-300"></i>
-                  </div>
-                  <div>
-                    <div class="h-1.5 w-3/4 bg-amber-300/75 rounded-full mb-2"></div>
-                    <div class="h-1.5 w-2/5 bg-white/25 rounded-full"></div>
-                  </div>
-                  <span class="text-[10px] font-mono text-white/45">Booking &amp; Catalog Flow</span>
-                </div>
-                <h3 class="font-display text-2xl text-white">Imran Stationery &amp; Tours</h3>
-                <p class="text-xs sm:text-sm text-white/65 mt-2 leading-relaxed">
-                  Custom local business &amp; travel service digital storefront built for instant WhatsApp inquiries and catalog browsing.
-                </p>
-              </div>
-              <button type="button" data-open-modal="Local Business / Travel Storefront" class="mt-6 w-full py-2.5 px-4 rounded-xl border border-white/20 text-xs uppercase tracking-[0.18em] font-semibold flex items-center justify-between hover:bg-white hover:text-black transition-colors">
-                <span>Build Similar</span>
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-              </button>
-            </article>
-
-            <!-- Project 4: Rehan Web Studio -->
-            <article data-tilt="3" class="ribbon-card bg-[#121216] border border-white/15 rounded-2xl p-5 flex flex-col justify-between min-h-[390px] shadow-2xl hover-target">
-              <div>
-                <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-white/50 mb-4">
-                  <span>04 // AGENCY SYSTEM</span>
-                  <span class="px-2 py-0.5 rounded-full bg-sky-400/15 text-sky-300 border border-sky-400/30">FLAGSHIP</span>
-                </div>
-                <div class="h-40 rounded-xl bg-gradient-to-br from-zinc-900 via-neutral-900 to-sky-950/50 border border-white/10 p-4 flex flex-col justify-between mb-5 relative overflow-hidden">
-                  <div class="flex items-center justify-between">
-                    <span class="font-display text-xs tracking-wider text-sky-300">RWS® V2</span>
-                    <i data-lucide="layers" class="w-4 h-4 text-sky-300"></i>
-                  </div>
-                  <div class="flex gap-1.5">
-                    <span class="px-2 py-1 rounded bg-white/10 text-[9px] text-white/80">GSAP</span>
-                    <span class="px-2 py-1 rounded bg-white/10 text-[9px] text-white/80">MATTER</span>
-                    <span class="px-2 py-1 rounded bg-white/10 text-[9px] text-white/80">3D</span>
-                  </div>
-                  <span class="text-[10px] font-mono text-white/45">Interactive Portfolio Engine</span>
-                </div>
-                <h3 class="font-display text-2xl text-white">Rehan Web Studio</h3>
-                <p class="text-xs sm:text-sm text-white/65 mt-2 leading-relaxed">
-                  Interactive agency &amp; creative portfolio architecture combining 2D physics, scroll choreography, and hardened security.
-                </p>
-              </div>
-              <button type="button" data-open-modal="Interactive Portfolio Website" class="mt-6 w-full py-2.5 px-4 rounded-xl border border-white/20 text-xs uppercase tracking-[0.18em] font-semibold flex items-center justify-between hover:bg-white hover:text-black transition-colors">
-                <span>Build Similar</span>
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-              </button>
-            </article>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         5. INTERACTIVE GRAVITY PHYSICS TECH-STACK PILL BOX ("ABOUT ME")
-         ===================================================================== -->
-    <section id="about" class="relative bg-[#F2F2F2] text-[#0A0A0A] py-24 sm:py-32 px-4 sm:px-8 overflow-hidden">
-      <div class="max-w-7xl mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10 sm:mb-12">
-          <div class="lg:col-span-7">
-            <p class="text-[11px] uppercase tracking-[0.25em] text-black/55 font-semibold mb-3">THE BUILDER &amp; STACK</p>
-            <h2 class="font-display text-5xl sm:text-7xl md:text-8xl tracking-tight leading-[0.88]">
-              ABOUT ME
-            </h2>
-          </div>
-          <div class="lg:col-span-5">
-            <p class="text-base sm:text-lg text-black/80 leading-relaxed font-medium">
-              Hi, I'm Rehan — a Creative Web Developer &amp; AI Web App Builder crafting fast, modern websites for brands and local businesses.
-            </p>
-          </div>
-        </div>
-
-        <!-- Matter.js Interactive 2D Gravity Sandbox -->
-        <div class="border-2 border-[#0A0A0A] rounded-3xl bg-white shadow-[8px_8px_0px_#0A0A0A] overflow-hidden">
-          <div class="flex items-center justify-between px-5 py-3 border-b-2 border-[#0A0A0A] bg-[#F5F5F5]">
-            <div class="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] font-bold">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#0A0A0A]"></span>
-              <span>PHYSICS STACK SANDBOX — DRAG &amp; THROW PILLS</span>
-            </div>
-            <button id="redrop-pills" type="button" class="text-[11px] uppercase tracking-[0.18em] font-bold px-3 py-1 rounded-full border border-black hover:bg-black hover:text-white transition-colors hover-target">
-              Re-Drop
-            </button>
-          </div>
-
-          <div id="physics-sandbox" class="w-full h-[360px] sm:h-[420px] relative select-none">
-            <!-- DOM Pills Driven by Matter.js Rigid Bodies -->
-            <div class="physics-pill px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border-2 border-[#0A0A0A] bg-[#FF4D29] text-white font-display text-sm sm:text-lg tracking-wide shadow-sm">HTML5</div>
-            <div class="physics-pill px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border-2 border-[#0A0A0A] bg-[#2B59FF] text-white font-display text-sm sm:text-lg tracking-wide shadow-sm">CSS3</div>
-            <div class="physics-pill px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border-2 border-[#0A0A0A] bg-[#D4FF00] text-[#0A0A0A] font-display text-sm sm:text-lg tracking-wide shadow-sm">JAVASCRIPT</div>
-            <div class="physics-pill px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border-2 border-[#0A0A0A] bg-[#8B5CF6] text-white font-display text-sm sm:text-lg tracking-wide shadow-sm">AI WEB APPS</div>
-            <div class="physics-pill px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border-2 border-[#0A0A0A] bg-[#0A0A0A] text-white font-display text-sm sm:text-lg tracking-wide shadow-sm">UI/UX DESIGN</div>
-            <div class="physics-pill px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border-2 border-[#0A0A0A] bg-[#10B981] text-[#0A0A0A] font-display text-sm sm:text-lg tracking-wide shadow-sm">GSAP</div>
-            <div class="physics-pill px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border-2 border-[#0A0A0A] bg-[#FFFFFF] text-[#0A0A0A] font-display text-sm sm:text-lg tracking-wide shadow-sm">VERCEL</div>
-            <div class="physics-pill px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border-2 border-[#0A0A0A] bg-[#38BDF8] text-[#0A0A0A] font-display text-sm sm:text-lg tracking-wide shadow-sm">TAILWIND</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         6. KINETIC EDITORIAL TYPOGRAPHY STATEMENT
-         ===================================================================== -->
-    <section id="kinetic-statement" class="bg-[#F5F5F5] text-[#0A0A0A] py-20 sm:py-28 border-y border-black/15 overflow-hidden">
-      <div class="space-y-4 sm:space-y-6 select-none">
-        <!-- Row 1 (Scrolls Left) -->
-        <div class="kinetic-row whitespace-nowrap flex items-center" data-direction="-1">
-          <p class="font-display text-4xl sm:text-6xl md:text-8xl uppercase tracking-tight">
-            BUILD AND SHIP DIGITAL PRODUCTS
-            <span class="kinetic-thumb" aria-hidden="true">
-              <span class="w-3 h-3 rounded-full bg-lime-400 animate-ping"></span>
-            </span>
-            FROM WEB EXPERIENCES TO AI APPLICATIONS —
-          </p>
-        </div>
-
-        <!-- Row 2 (Scrolls Right) -->
-        <div class="kinetic-row whitespace-nowrap flex items-center" data-direction="1">
-          <p class="font-display text-4xl sm:text-6xl md:text-8xl uppercase tracking-tight text-transparent" style="-webkit-text-stroke: 1.5px #0A0A0A;">
-            TURNING COMPLEX IDEAS
-            <span class="kinetic-thumb bg-white" aria-hidden="true">
-              <span class="w-full h-1 bg-[#0A0A0A] rotate-12"></span>
-            </span>
-            INTO SCALABLE WEBSITES • BUILD AND SHIP DIGITAL PRODUCTS
-          </p>
-        </div>
-
-        <!-- Row 3 (Scrolls Left) -->
-        <div class="kinetic-row whitespace-nowrap flex items-center" data-direction="-1">
-          <p class="font-display text-4xl sm:text-6xl md:text-8xl uppercase tracking-tight">
-            FROM WEB EXPERIENCES TO AI APPLICATIONS —
-            <span class="kinetic-thumb bg-[#2B59FF]" aria-hidden="true">
-              <span class="w-3.5 h-3.5 border-2 border-white rotate-45"></span>
-            </span>
-            TURNING COMPLEX IDEAS INTO SCALABLE WEBSITES.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         7. HORIZONTAL-SCROLL "SERVICES" CARDS SECTION
-         ===================================================================== -->
-    <section id="services" class="bg-[#F2F2F2] text-[#0A0A0A] py-20 sm:py-24 overflow-hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-8 mb-10 sm:mb-14 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="container hero-grid">
         <div>
-          <p class="text-[11px] uppercase tracking-[0.25em] text-black/55 font-semibold mb-2">WHAT WE BUILD</p>
-          <h2 class="font-display text-5xl sm:text-7xl md:text-8xl tracking-tight leading-[0.88]">
-            SERVICES
-          </h2>
+          <span class="hero-kicker">3-Day Fast Delivery &bull; New Delhi &amp; NCR</span>
+          <h1 class="hero-title">
+            Get a Fast, Trustworthy Website That Brings Daily Calls &amp; WhatsApp Leads
+          </h1>
+          <p class="hero-sub">
+            We build clean, mobile-first websites for Indian coaching centers, clinics, PGs, and local businesses in 3 days—with zero agency fluff and a free working demo before you pay.
+          </p>
+
+          <div class="hero-actions">
+            <a id="heroWaBtn" href="https://wa.me/918744863871" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+              Chat on WhatsApp (+91 87448 63871)
+            </a>
+            <a id="heroCallBtn" href="tel:+918744863871" class="btn btn-outline">
+              Call Directly
+            </a>
+          </div>
+
+          <div class="hero-facts">
+            <span class="hero-fact"><span class="brass-dot"></span> See Free Demo First</span>
+            <span class="hero-fact"><span class="brass-dot"></span> Opens Fast on Budget Phones</span>
+            <span class="hero-fact"><span class="brass-dot"></span> Direct Google Maps &amp; WhatsApp Setup</span>
+          </div>
         </div>
-        <p class="text-xs sm:text-sm uppercase tracking-[0.18em] font-semibold text-black/60">
-          SCROLL TO SLIDE CARDS →
-        </p>
+
+        <!-- Right: Interactive 3D Layered Local Website Preview -->
+        <div id="samples" class="mockup-stage">
+          <div class="sample-switcher" role="tablist" aria-label="Sample Business Previews">
+            <button type="button" class="sample-tab active" data-sample="coaching">Coaching Centre</button>
+            <button type="button" class="sample-tab" data-sample="clinic">Dental Clinic</button>
+            <button type="button" class="sample-tab" data-sample="pg">Boys / Girls PG</button>
+          </div>
+
+          <div class="mockup-wrapper tilt-card" data-tilt>
+            <div class="browser-card">
+              <div class="browser-top">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <div id="mockUrl" class="browser-url">vidyamarg-delhi.in</div>
+              </div>
+              <div class="browser-body">
+                <span id="mockTag" class="mock-badge">MUKHERJEE NAGAR, DELHI</span>
+                <h2 id="mockTitle" class="mock-title">Focused Classroom Coaching for SSC &amp; State Exams</h2>
+                <p id="mockDesc" class="mock-sub">Daily batch timetable, printed Hindi/English notes, and 1-click WhatsApp demo registration.</p>
+                <div class="mock-metrics">
+                  <div class="mock-stat">
+                    <strong id="mockStat1Val">0.8s Load</strong>
+                    <span id="mockStat1Lbl">4G Mobile Speed</span>
+                  </div>
+                  <div class="mock-stat">
+                    <strong id="mockStat2Val">3 Days</strong>
+                    <span id="mockStat2Lbl">Launch Time</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Layered Mobile View Card -->
+            <div class="mobile-float-card">
+              <div class="mob-notch"></div>
+              <div id="mobBizName" class="mob-biz">Vidya Marg Academy</div>
+              <div id="mobBizArea" class="mob-loc">GTB Nagar Metro</div>
+              <span id="mobCta" class="mob-btn">Book Free Demo</span>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div id="services-viewport" class="px-4 sm:px-8">
-        <div id="services-track" class="services-track">
+    <!-- 3. Two Practical Action Cards (Side-by-Side on Desktop) -->
+    <section class="actions-section">
+      <div class="container">
+        <div class="section-intro">
+          <div class="section-kicker">Start Without Pressure</div>
+          <h2 class="section-heading">Request a Free Checkup or Book a Call</h2>
+          <p class="section-desc">
+            Tell us a little about your business for a free website &amp; Google Maps checkup, or pick an IST time slot for a quick 15-minute phone call.
+          </p>
+        </div>
 
-          <!-- Service 1 -->
-          <div class="flex-shrink-0 w-[84vw] sm:w-[420px] md:w-[460px] bg-white border-2 border-[#0A0A0A] rounded-3xl p-7 sm:p-9 shadow-[6px_6px_0px_#0A0A0A] flex flex-col justify-between min-h-[340px]">
-            <div>
-              <div class="flex items-center justify-between mb-8">
-                <span class="font-display text-3xl text-black/25">01</span>
-                <span class="w-12 h-12 rounded-2xl bg-[#F2F2F2] border border-black/15 flex items-center justify-center">
-                  <i data-lucide="globe" class="w-5 h-5"></i>
-                </span>
-              </div>
-              <h3 class="font-display text-2xl sm:text-3xl leading-tight">Business &amp; Gym Websites</h3>
-              <p class="text-sm sm:text-base text-black/70 mt-3 leading-relaxed">
-                Modern, mobile-first sites that load instantly, showcase authority, and bring real customers directly to your business.
-              </p>
+        <div class="two-cards-grid">
+          <!-- CARD 1: Free 3-Step Website & Google Checkup -->
+          <article id="audit" class="action-card tilt-card" data-tilt>
+            <div class="card-header">
+              <h3 class="card-title">Get a Free Website &amp; Google Checkup</h3>
+              <p class="card-sub">3 quick steps. We review your local visibility and share honest fixes on WhatsApp.</p>
             </div>
-            <button type="button" data-open-modal="Business & Gym Websites" class="mt-8 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-bold hover:underline hover-target">
-              <span>Request Quote</span>
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
-          </div>
 
-          <!-- Service 2 -->
-          <div class="flex-shrink-0 w-[84vw] sm:w-[420px] md:w-[460px] bg-white border-2 border-[#0A0A0A] rounded-3xl p-7 sm:p-9 shadow-[6px_6px_0px_#0A0A0A] flex flex-col justify-between min-h-[340px]">
-            <div>
-              <div class="flex items-center justify-between mb-8">
-                <span class="font-display text-3xl text-black/25">02</span>
-                <span class="w-12 h-12 rounded-2xl bg-[#F2F2F2] border border-black/15 flex items-center justify-center">
-                  <i data-lucide="cpu" class="w-5 h-5"></i>
-                </span>
-              </div>
-              <h3 class="font-display text-2xl sm:text-3xl leading-tight">AI Web Apps &amp; Virtual Tools</h3>
-              <p class="text-sm sm:text-base text-black/70 mt-3 leading-relaxed">
-                Custom AI-integrated web applications—from virtual try-on utilities to automated smart client workflows.
-              </p>
+            <!-- 3D Depth-Layered Step Progress Indicator -->
+            <div class="step-track-3d" role="tablist" aria-label="Audit Form Steps">
+              <button type="button" class="step-pill-3d active" data-step-pill="1">
+                <span class="step-num">STEP 01</span>
+                <span class="step-name">Business</span>
+              </button>
+              <button type="button" class="step-pill-3d" data-step-pill="2">
+                <span class="step-num">STEP 02</span>
+                <span class="step-name">Online Status</span>
+              </button>
+              <button type="button" class="step-pill-3d" data-step-pill="3">
+                <span class="step-num">STEP 03</span>
+                <span class="step-name">Contact</span>
+              </button>
             </div>
-            <button type="button" data-open-modal="AI Web Apps & Virtual Tools" class="mt-8 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-bold hover:underline hover-target">
-              <span>Request Quote</span>
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
-          </div>
 
-          <!-- Service 3 -->
-          <div class="flex-shrink-0 w-[84vw] sm:w-[420px] md:w-[460px] bg-white border-2 border-[#0A0A0A] rounded-3xl p-7 sm:p-9 shadow-[6px_6px_0px_#0A0A0A] flex flex-col justify-between min-h-[340px]">
-            <div>
-              <div class="flex items-center justify-between mb-8">
-                <span class="font-display text-3xl text-black/25">03</span>
-                <span class="w-12 h-12 rounded-2xl bg-[#F2F2F2] border border-black/15 flex items-center justify-center">
-                  <i data-lucide="wand-2" class="w-5 h-5"></i>
-                </span>
+            <form id="auditForm" novalidate>
+              <div id="auditError" class="step-error"></div>
+
+              <!-- Step 1 -->
+              <div class="form-step active" data-step="1">
+                <div class="field">
+                  <label for="bizName">Business / Institute Name</label>
+                  <input id="bizName" type="text" placeholder="e.g., Sankalp Coaching Centre" required />
+                </div>
+                <div class="field">
+                  <label for="bizArea">Area / Locality</label>
+                  <input id="bizArea" type="text" list="delhiAreas" placeholder="e.g., Mukherjee Nagar, Rohini, Laxmi Nagar" required />
+                  <datalist id="delhiAreas">
+                    <option value="Mukherjee Nagar, Delhi"></option>
+                    <option value="Rohini, Delhi"></option>
+                    <option value="Laxmi Nagar, Delhi"></option>
+                    <option value="Janakpuri, Delhi"></option>
+                    <option value="Pitampura, Delhi"></option>
+                    <option value="Karol Bagh, Delhi"></option>
+                    <option value="Rajinder Nagar, Delhi"></option>
+                    <option value="Noida / Gurugram"></option>
+                  </datalist>
+                </div>
+                <div class="field">
+                  <label for="bizCategory">Business Category</label>
+                  <select id="bizCategory" required>
+                    <option value="Coaching Institute">Coaching Institute / Tuition</option>
+                    <option value="PG / Hostel">PG / Student Hostel</option>
+                    <option value="Clinic / Healthcare">Clinic / Dental / Diagnostic</option>
+                    <option value="Gym / Salon">Gym / Fitness / Salon</option>
+                    <option value="Local Shop / Service">Local Shop / Showrooms / Service</option>
+                  </select>
+                </div>
+                <div class="step-nav">
+                  <button type="button" class="btn btn-brass btn-next" data-next="2">Next: Online Status &rarr;</button>
+                </div>
               </div>
-              <h3 class="font-display text-2xl sm:text-3xl leading-tight">UI/UX &amp; Website Redesign</h3>
-              <p class="text-sm sm:text-base text-black/70 mt-3 leading-relaxed">
-                High-converting visual &amp; speed upgrades that transform outdated pages into sharp, trustworthy digital flagship brands.
-              </p>
-            </div>
-            <button type="button" data-open-modal="UI/UX & Website Redesign" class="mt-8 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-bold hover:underline hover-target">
-              <span>Request Quote</span>
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
-          </div>
 
-          <!-- Service 4 -->
-          <div class="flex-shrink-0 w-[84vw] sm:w-[420px] md:w-[460px] bg-white border-2 border-[#0A0A0A] rounded-3xl p-7 sm:p-9 shadow-[6px_6px_0px_#0A0A0A] flex flex-col justify-between min-h-[340px]">
-            <div>
-              <div class="flex items-center justify-between mb-8">
-                <span class="font-display text-3xl text-black/25">04</span>
-                <span class="w-12 h-12 rounded-2xl bg-[#F2F2F2] border border-black/15 flex items-center justify-center">
-                  <i data-lucide="sparkles" class="w-5 h-5"></i>
-                </span>
+              <!-- Step 2 -->
+              <div class="form-step" data-step="2">
+                <div class="field">
+                  <label>What is your current online setup?</label>
+                </div>
+                <div class="status-options">
+                  <label class="radio-card">
+                    <input type="radio" name="onlineStatus" value="No Website Yet" checked />
+                    <span>
+                      <span class="radio-title">No Website Yet</span>
+                      <span class="radio-desc">Starting fresh and need a clean site + Google listing setup.</span>
+                    </span>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="onlineStatus" value="Only Instagram or Google Maps" />
+                    <span>
+                      <span class="radio-title">Only Instagram or Google Maps</span>
+                      <span class="radio-desc">Want a proper website where people can check fees, photos &amp; enquire.</span>
+                    </span>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="onlineStatus" value="Old Slow Website" />
+                    <span>
+                      <span class="radio-title">Old Slow Website</span>
+                      <span class="radio-desc">Current site looks outdated on phones or doesn&rsquo;t bring enquiries.</span>
+                    </span>
+                  </label>
+                </div>
+                <div class="step-nav">
+                  <button type="button" class="btn btn-outline" data-prev="1">&larr; Back</button>
+                  <button type="button" class="btn btn-brass btn-next" data-next="3">Next: Your Contact &rarr;</button>
+                </div>
               </div>
-              <h3 class="font-display text-2xl sm:text-3xl leading-tight">Interactive Portfolios &amp; Landing Pages</h3>
-              <p class="text-sm sm:text-base text-black/70 mt-3 leading-relaxed">
-                Custom 3D &amp; GSAP animated sites crafted to make founders, creators, and agencies unforgettable.
-              </p>
-            </div>
-            <button type="button" data-open-modal="Interactive Portfolios & Landing Pages" class="mt-8 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-bold hover:underline hover-target">
-              <span>Request Quote</span>
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
-          </div>
 
+              <!-- Step 3 -->
+              <div class="form-step" data-step="3">
+                <div class="field">
+                  <label for="ownerName">Your Name</label>
+                  <input id="ownerName" type="text" placeholder="Enter your full name" required />
+                </div>
+                <div class="field">
+                  <label for="ownerWa">WhatsApp Number</label>
+                  <input id="ownerWa" type="tel" placeholder="10-digit WhatsApp number" required />
+                </div>
+                <div class="step-nav">
+                  <button type="button" class="btn btn-outline" data-prev="2">&larr; Back</button>
+                  <button type="submit" class="btn btn-wa btn-submit">Send Checkup on WhatsApp &rarr;</button>
+                </div>
+              </div>
+            </form>
+
+            <div id="auditConfirm" class="confirm-box">
+              <div class="confirm-title">Checkup Request Ready</div>
+              <div id="auditSummary" class="confirm-text"></div>
+              <a id="auditFallbackLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa" style="width: 100%;">
+                Open WhatsApp Message Now
+              </a>
+            </div>
+          </article>
+
+          <!-- CARD 2: Book a 15-Min Strategy Call (IST Only) -->
+          <article id="book-call" class="action-card tilt-card" data-tilt>
+            <div class="card-header">
+              <h3 class="card-title">Book a 15-Minute Call</h3>
+              <p class="card-sub">Speak directly with Rehan in New Delhi about layout, pricing, and 3-day delivery.</p>
+            </div>
+
+            <form id="callForm">
+              <div id="callError" class="step-error"></div>
+
+              <div class="slot-label-row">
+                <span>1. Choose Day</span>
+                <span class="ist-pill">IST (India Time)</span>
+              </div>
+              <div id="dateGrid" class="date-grid"></div>
+
+              <div class="slot-label-row">
+                <span>2. Choose Time Slot</span>
+                <span class="ist-pill">15-Min Phone Call</span>
+              </div>
+              <div id="timeGrid" class="time-grid"></div>
+
+              <div class="field">
+                <label for="callName">Your Name</label>
+                <input id="callName" type="text" placeholder="e.g., Rakesh Sharma" required />
+              </div>
+
+              <div class="field">
+                <label for="callBiz">Business Name</label>
+                <input id="callBiz" type="text" placeholder="e.g., Sharma Dental Clinic" required />
+              </div>
+
+              <div class="field">
+                <label for="callPhone">Phone / WhatsApp Number</label>
+                <input id="callPhone" type="tel" placeholder="10-digit mobile number" required />
+              </div>
+
+              <button type="submit" class="btn btn-brass" style="width: 100%; padding: 12px 18px;">
+                Confirm 15-Minute Call Slot
+              </button>
+            </form>
+
+            <div id="callConfirm" class="confirm-box">
+              <div class="confirm-title">Call Slot Confirmed (IST)</div>
+              <div id="callSummary" class="confirm-text"></div>
+              <a id="callWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa" style="width: 100%;">
+                Send Booking to WhatsApp (+91 87448 63871)
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Direct Contact & Honest Guarantees Strip -->
+    <section id="services" class="guarantees-section">
+      <div class="container">
+        <div class="section-intro">
+          <div class="section-kicker">How We Work</div>
+          <h2 class="section-heading">Simple Process. Honest Terms.</h2>
+        </div>
+
+        <div class="guarantees-grid">
+          <article class="guarantee-card tilt-card" data-tilt>
+            <div>
+              <div class="g-tag">Direct Line</div>
+              <h3 class="g-title">Direct Phone, WhatsApp &amp; Email</h3>
+              <p class="g-desc">No ticket portals or automated bots. You talk directly with the developer building your website.</p>
+            </div>
+            <div class="g-links">
+              <a id="stripPhoneLink" href="tel:+918744863871">Call: +91 87448 63871</a>
+              <a id="stripWaLink" href="https://wa.me/918744863871" target="_blank" rel="noopener noreferrer">WhatsApp: +91 87448 63871</a>
+              <a id="stripEmailLink" href="mailto:rehan100191@gmail.com">rehan100191@gmail.com</a>
+            </div>
+          </article>
+
+          <article class="guarantee-card tilt-card" data-tilt>
+            <div>
+              <div class="g-tag">3-Day Fast Delivery</div>
+              <h3 class="g-title">New Delhi Local Support</h3>
+              <p class="g-desc">Built specifically for Indian local searches—connecting your Google Maps listing, fee/service details, and WhatsApp enquiry button cleanly in 3 days.</p>
+            </div>
+            <div class="g-links">
+              <span>Serving Delhi NCR &amp; Pan-India</span>
+            </div>
+          </article>
+
+          <article class="guarantee-card tilt-card" data-tilt>
+            <div>
+              <div class="g-tag">Zero Risk</div>
+              <h3 class="g-title">See Your Free Demo First &mdash; Pay Only When You Like It</h3>
+              <p class="g-desc">We prepare a working preview link for your business so you can test it on your own phone first. Pay only once you are satisfied.</p>
+            </div>
+            <div class="g-links">
+              <a href="#audit" style="color: var(--brass);">Request Your Free Demo &rarr;</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- =======================================================================
-       8. INTERACTIVE SPLIT FOOTER ("LET'S COOK") & DIRECT CONTACT SYSTEM
-       ======================================================================= -->
-  <footer id="contact" class="bg-[#F2F2F2] text-[#0A0A0A] border-t border-black/15 pt-20 pb-8 px-4 sm:px-8 overflow-hidden">
-    <div class="max-w-7xl mx-auto">
-      <div class="flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-10 py-10 sm:py-16">
-        <span class="font-display text-6xl sm:text-8xl xl:text-[9.5rem] tracking-tight leading-none select-none">
-          LET'S
-        </span>
+  <!-- 5. Clean Dark Charcoal Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-heading" id="footerStudioName">Rehan Web Studio</h3>
+          <p class="footer-text">
+            Independent web design &amp; development studio in New Delhi building fast, practical, mobile-first websites for Indian coaching centres, clinics, PGs, and local businesses.
+          </p>
+          <p class="footer-text" id="footerTimings" style="color: #E3B888;">Mon–Sat: 9 AM – 7 PM IST</p>
+        </div>
 
-        <!-- Central Interactive Dark Laptop / Workspace Card -->
-        <button
-          type="button"
-          data-open-modal="Start a New Project"
-          class="footer-studio-card group relative w-64 sm:w-72 aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#0A0A0A] bg-[#0A0A0A] text-white shadow-2xl hover-target focus:outline-none focus:ring-4 focus:ring-black/20"
-          aria-label="Open Project Inquiry Modal"
-        >
-          <img
-            src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=900&auto=format&fit=crop"
-            alt="Rehan Web Studio Developer Workspace"
-            class="absolute inset-0 w-full h-full object-cover grayscale contrast-125 opacity-75 group-hover:scale-105 transition-transform duration-500"
-            loading="lazy"
-          >
-          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent p-5 flex flex-col justify-between text-left">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] uppercase tracking-[0.22em] text-white/75">NEW DELHI, IN</span>
-              <span class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center group-hover:rotate-45 transition-transform">
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-              </span>
-            </div>
-            <div>
-              <p class="text-[11px] uppercase tracking-[0.2em] text-emerald-400 font-semibold mb-1">OPEN FOR PROJECTS</p>
-              <p class="font-display text-xl leading-tight">START A PROJECT</p>
-              <p class="text-xs text-white/75 mt-1">Tap to message Rehan directly</p>
-            </div>
-          </div>
-        </button>
+        <div>
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-list">
+            <li><a href="#services">Services &amp; Guarantees</a></li>
+            <li><a href="#samples">Work Samples</a></li>
+            <li><a href="#audit">Free Website &amp; Google Checkup</a></li>
+            <li><a href="#book-call">Book a 15-Minute Call</a></li>
+          </ul>
+        </div>
 
-        <span class="font-display text-6xl sm:text-8xl xl:text-[9.5rem] tracking-tight leading-none select-none">
-          COOK
-        </span>
+        <div>
+          <h3 class="footer-heading">Contact Directly</h3>
+          <ul class="footer-list">
+            <li>Location: <span id="footerLoc">New Delhi, India</span></li>
+            <li>Phone / WhatsApp: <a id="footerPhone" href="tel:+918744863871">+91 87448 63871</a></li>
+            <li>Email: <a id="footerEmail" href="mailto:rehan100191@gmail.com">rehan100191@gmail.com</a></li>
+            <li><a id="footerWa" href="https://wa.me/918744863871" target="_blank" rel="noopener noreferrer" style="color: #6EE7B7;">Chat on WhatsApp &rarr;</a></li>
+          </ul>
+        </div>
       </div>
 
-      <!-- Direct 1-Click Contact Strip (Obfuscated Handlers — Zero Plaintext Scraping) -->
-      <div class="mt-8 pt-8 border-t border-black/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs uppercase tracking-[0.16em] font-semibold">
-        <p class="text-black/60 text-center sm:text-left">
-          © 2026 REHAN WEB STUDIO — NEW DELHI, INDIA
-        </p>
-
-        <div class="flex flex-wrap items-center justify-center gap-3">
-          <button type="button" data-action="direct-wa" class="px-4 py-2 rounded-full bg-[#0A0A0A] text-white hover:bg-neutral-800 transition-colors inline-flex items-center gap-2 hover-target">
-            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-            <span>WhatsApp</span>
-          </button>
-          <button type="button" data-action="direct-email" class="px-4 py-2 rounded-full border border-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors inline-flex items-center gap-2 hover-target">
-            <i data-lucide="mail" class="w-3.5 h-3.5"></i>
-            <span>Email</span>
-          </button>
-          <button type="button" data-action="copy-email" class="px-4 py-2 rounded-full border border-black/25 hover:border-black transition-colors inline-flex items-center gap-2 hover-target">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            <span data-copy-label>Copy Email</span>
-          </button>
-        </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Rehan Web Studio &bull; New Delhi, India</span>
+        <span>3-Day Fast Delivery &bull; Free Demo Before You Pay</span>
       </div>
     </div>
   </footer>
 
-  <!-- =======================================================================
-       XSS-HARDENED INQUIRY MODAL & 1-CLICK CONTACT SYSTEM
-       ======================================================================= -->
-  <div id="inquiry-modal" class="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-panel bg-[#F5F5F5] text-[#0A0A0A] w-full max-w-lg rounded-3xl border-2 border-[#0A0A0A] shadow-2xl overflow-hidden">
-      <!-- Modal Header -->
-      <div class="px-6 py-5 border-b border-black/15 flex items-center justify-between bg-white">
-        <div>
-          <p class="text-[10px] uppercase tracking-[0.24em] text-black/55 font-semibold">REHAN WEB STUDIO • NEW DELHI</p>
-          <h3 id="modal-title" class="font-display text-xl sm:text-2xl mt-0.5">START A PROJECT</h3>
-        </div>
-        <button id="close-modal-btn" type="button" class="w-10 h-10 rounded-full border border-black/20 flex items-center justify-center hover:bg-black hover:text-white transition-colors" aria-label="Close Modal">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
+  <!-- Floating Bottom-Right WhatsApp Button -->
+  <a id="floatingWaBtn" class="floating-wa" href="https://wa.me/918744863871" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.38-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.33.02.53-.1.2-.15.33-.29.5-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+    </svg>
+    <span class="floating-wa-label">WhatsApp</span>
+  </a>
 
-      <!-- Modal Form Body -->
-      <form id="inquiry-form" class="p-6 space-y-4" novalidate>
-        <!-- Honeypot Anti-Spam Field (Hidden from Real Users) -->
-        <div class="absolute -left-[9999px] opacity-0 pointer-events-none" aria-hidden="true">
-          <label for="hp-website">Company Website</label>
-          <input type="text" id="hp-website" name="company_website" tabindex="-1" autocomplete="off">
-        </div>
-
-        <div>
-          <label for="client-name" class="block text-[11px] uppercase tracking-[0.2em] font-bold mb-1.5">Your Name *</label>
-          <input
-            type="text"
-            id="client-name"
-            name="client_name"
-            maxlength="60"
-            required
-            placeholder="e.g. Aarav Sharma"
-            class="w-full px-4 py-3 rounded-xl bg-white border border-black/20 focus:border-black focus:outline-none text-sm font-medium"
-          >
-        </div>
-
-        <div>
-          <label for="project-type" class="block text-[11px] uppercase tracking-[0.2em] font-bold mb-1.5">Project Type</label>
-          <select
-            id="project-type"
-            name="project_type"
-            class="w-full px-4 py-3 rounded-xl bg-white border border-black/20 focus:border-black focus:outline-none text-sm font-medium"
-          >
-            <option value="Business & Gym Websites">Business &amp; Gym Websites</option>
-            <option value="AI Web Apps & Virtual Tools">AI Web Apps &amp; Virtual Tools</option>
-            <option value="UI/UX & Website Redesign">UI/UX &amp; Website Redesign</option>
-            <option value="Interactive Portfolios & Landing Pages">Interactive Portfolios &amp; Landing Pages</option>
-            <option value="Other Custom Build">Other Custom Build</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="client-message" class="block text-[11px] uppercase tracking-[0.2em] font-bold mb-1.5">Project Details *</label>
-          <textarea
-            id="client-message"
-            name="client_message"
-            rows="3"
-            maxlength="500"
-            required
-            placeholder="Briefly describe your business, goals, or timeline..."
-            class="w-full px-4 py-3 rounded-xl bg-white border border-black/20 focus:border-black focus:outline-none text-sm font-medium resize-none"
-          ></textarea>
-        </div>
-
-        <!-- Status Message (Updated strictly via textContent) -->
-        <p id="form-status" class="text-xs font-semibold min-h-[1rem] text-red-600" role="status" aria-live="polite"></p>
-
-        <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-[#0A0A0A] text-white font-display text-sm uppercase tracking-wider hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2">
-          <i data-lucide="send" class="w-4 h-4"></i>
-          <span>Send via WhatsApp</span>
-        </button>
-
-        <!-- Direct 1-Click Fallback Buttons -->
-        <div class="pt-3 border-t border-black/15">
-          <p class="text-[10px] uppercase tracking-[0.2em] text-black/50 font-semibold text-center mb-3">OR REACH REHAN IN 1 CLICK</p>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" data-action="direct-wa" class="py-2.5 px-2 rounded-xl bg-emerald-600 text-white text-[11px] font-bold uppercase tracking-wider hover:bg-emerald-700 transition-colors flex items-center justify-center gap-1.5">
-              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-              <span>WhatsApp</span>
-            </button>
-            <button type="button" data-action="direct-email" class="py-2.5 px-2 rounded-xl bg-white border border-black/20 text-[11px] font-bold uppercase tracking-wider hover:border-black transition-colors flex items-center justify-center gap-1.5">
-              <i data-lucide="mail" class="w-3.5 h-3.5"></i>
-              <span>Email</span>
-            </button>
-            <button type="button" data-action="copy-email" class="py-2.5 px-2 rounded-xl bg-white border border-black/20 text-[11px] font-bold uppercase tracking-wider hover:border-black transition-colors flex items-center justify-center gap-1.5">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-              <span data-copy-label>Copy Email</span>
-            </button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- =======================================================================
-       DEFENSIVE, HARDWARE-ACCELERATED APPLICATION SCRIPT
-       ======================================================================= -->
   <script>
-    'use strict';
+    (function () {
+      "use strict";
 
-    document.addEventListener('DOMContentLoaded', function () {
-      /* -------------------------------------------------------------------
-         0. SECURITY UTILITIES: CHARCODE OBFUSCATION & INPUT SANITIZATION
-         ------------------------------------------------------------------- */
-      const _W = [57, 49, 56, 55, 52, 52, 56, 54, 51, 56, 55, 49];
-      const _E = [114, 101, 104, 97, 110, 46, 49, 48, 48, 49, 57, 49, 64, 103, 109, 97, 105, 108, 46, 99, 111, 109];
+      /* =====================================================================
+         CLEAN STUDIO CONFIG OBJECT — EDIT ALL DETAILS HERE
+         ===================================================================== */
+      const STUDIO_CONFIG = {
+        studioName: "Rehan Web Studio",
+        monogram: "RW",
+        location: "New Delhi, India",
+        whatsappNumber: "918744863871",
+        displayPhone: "+91 87448 63871",
+        email: "rehan100191@gmail.com",
+        timings: "Mon–Sat: 9 AM – 7 PM IST",
+        topBarText: "New Delhi Web Studio • Free Demo Website Before You Pay • Mon–Sat: 9 AM – 7 PM IST",
+        istSlots: ["11:00 AM IST", "2:00 PM IST", "5:00 PM IST", "7:00 PM IST"],
+        samples: {
+          coaching: {
+            url: "vidyamarg-delhi.in",
+            tag: "MUKHERJEE NAGAR, DELHI",
+            title: "Focused Classroom Coaching for SSC & State Exams",
+            desc: "Daily batch timetable, printed Hindi/English notes, and 1-click WhatsApp demo registration.",
+            stat1Val: "0.8s Load",
+            stat1Lbl: "4G Mobile Speed",
+            stat2Val: "3 Days",
+            stat2Lbl: "Launch Time",
+            mobName: "Vidya Marg Academy",
+            mobArea: "GTB Nagar Metro",
+            mobCta: "Book Free Demo"
+          },
+          clinic: {
+            url: "sharmadental-rohini.in",
+            tag: "ROHINI SECTOR 7, DELHI",
+            title: "Modern Family Dental Care & Pain-Free Implants",
+            desc: "Doctor profile, transparent treatment guide, Google Maps directions, and instant slot booking.",
+            stat1Val: "Direct Call",
+            stat1Lbl: "Tap-to-Book",
+            stat2Val: "3 Days",
+            stat2Lbl: "Launch Time",
+            mobName: "Sharma Dental Care",
+            mobArea: "Rohini Sector 7",
+            mobCta: "Book Appointment"
+          },
+          pg: {
+            url: "aashiyanapg-laxminagar.in",
+            tag: "LAXMI NAGAR, DELHI",
+            title: "Safe Student PG with Home-Style Meals & High-Speed Wi-Fi",
+            desc: "AC/Non-AC room photos, monthly rent table, metro distance, and direct parent call link.",
+            stat1Val: "2× Leads",
+            stat1Lbl: "Direct Enquiries",
+            stat2Val: "3 Days",
+            stat2Lbl: "Launch Time",
+            mobName: "Aashiyana PG",
+            mobArea: "Laxmi Nagar Metro",
+            mobCta: "Check Room Rent"
+          }
+        }
+      };
 
-      function decodeChars(arr) {
-        return String.fromCharCode.apply(null, arr);
+      const $ = (id) => document.getElementById(id);
+
+      function buildWaUrl(msg) {
+        const base = "https://wa.me/" + STUDIO_CONFIG.whatsappNumber;
+        return msg ? base + "?text=" + encodeURIComponent(msg) : base;
       }
 
-      function sanitizeInput(raw, maxLen) {
-        if (typeof raw !== 'string') return '';
-        let cleaned = raw
-          .replace(/<[^>]*>?/gm, '')
-          .replace(/javascript:/gi, '')
-          .replace(/data:/gi, '')
-          .replace(/vbscript:/gi, '')
-          .replace(/[<>{}`$]/g, '')
-          .replace(/[\u0000-\u001F\u007F]/g, ' ')
-          .trim();
-        if (cleaned.length > maxLen) {
-          cleaned = cleaned.slice(0, maxLen);
-        }
-        return cleaned;
+      /* =====================================================================
+         HYDRATE STUDIO CONFIG DETAILS
+         ===================================================================== */
+      const telUrl = "tel:+" + STUDIO_CONFIG.whatsappNumber;
+      const mailUrl = "mailto:" + STUDIO_CONFIG.email;
+      const directWaUrl = buildWaUrl("Hi Rehan, I would like to discuss a website for my business.");
+
+      $("topStrip").textContent = STUDIO_CONFIG.topBarText;
+      $("navMonogram").textContent = STUDIO_CONFIG.monogram;
+      $("navStudioName").textContent = STUDIO_CONFIG.studioName;
+      $("navLocation").textContent = STUDIO_CONFIG.location;
+      $("navWaBtn").href = buildWaUrl("");
+      $("heroWaBtn").href = directWaUrl;
+      $("heroCallBtn").href = telUrl;
+      $("stripPhoneLink").href = telUrl;
+      $("stripPhoneLink").textContent = "Call: " + STUDIO_CONFIG.displayPhone;
+      $("stripWaLink").href = directWaUrl;
+      $("stripWaLink").textContent = "WhatsApp: " + STUDIO_CONFIG.displayPhone;
+      $("stripEmailLink").href = mailUrl;
+      $("stripEmailLink").textContent = STUDIO_CONFIG.email;
+
+      $("footerStudioName").textContent = STUDIO_CONFIG.studioName;
+      $("footerTimings").textContent = STUDIO_CONFIG.timings;
+      $("footerLoc").textContent = STUDIO_CONFIG.location;
+      $("footerPhone").href = telUrl;
+      $("footerPhone").textContent = STUDIO_CONFIG.displayPhone;
+      $("footerEmail").href = mailUrl;
+      $("footerEmail").textContent = STUDIO_CONFIG.email;
+      $("footerWa").href = directWaUrl;
+      $("floatingWaBtn").href = directWaUrl;
+
+      /* =====================================================================
+         MOBILE MENU TOGGLE
+         ===================================================================== */
+      const menuToggle = $("menuToggle");
+      const mobileDrawer = $("mobileDrawer");
+      menuToggle.addEventListener("click", () => {
+        const open = mobileDrawer.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(open));
+      });
+      mobileDrawer.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => {
+          mobileDrawer.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      /* =====================================================================
+         HERO 3D MOCKUP SAMPLE SWITCHER
+         ===================================================================== */
+      document.querySelectorAll(".sample-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const key = tab.getAttribute("data-sample");
+          const s = STUDIO_CONFIG.samples[key];
+          if (!s) return;
+          document.querySelectorAll(".sample-tab").forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+
+          $("mockUrl").textContent = s.url;
+          $("mockTag").textContent = s.tag;
+          $("mockTitle").textContent = s.title;
+          $("mockDesc").textContent = s.desc;
+          $("mockStat1Val").textContent = s.stat1Val;
+          $("mockStat1Lbl").textContent = s.stat1Lbl;
+          $("mockStat2Val").textContent = s.stat2Val;
+          $("mockStat2Lbl").textContent = s.stat2Lbl;
+          $("mobBizName").textContent = s.mobName;
+          $("mobBizArea").textContent = s.mobArea;
+          $("mobCta").textContent = s.mobCta;
+        });
+      });
+
+      /* =====================================================================
+         SUBTLE 3D PERSPECTIVE TILT ON DESKTOP HOVER (ZERO LAG)
+         ===================================================================== */
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        document.querySelectorAll("[data-tilt]").forEach((card) => {
+          card.addEventListener("mousemove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            const rotX = (-y * 4.2).toFixed(2);
+            const rotY = (x * 4.2).toFixed(2);
+            card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+          });
+          card.addEventListener("mouseleave", () => {
+            card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+          });
+        });
       }
 
-      /* -------------------------------------------------------------------
-         1. LUCIDE ICONS INITIALIZATION
-         ------------------------------------------------------------------- */
-      try {
-        if (window.lucide && typeof window.lucide.createIcons === 'function') {
-          window.lucide.createIcons();
+      /* =====================================================================
+         CARD 1: 3-STEP FREE WEBSITE & GOOGLE CHECKUP
+         ===================================================================== */
+      let currentStep = 1;
+      const auditError = $("auditError");
+      const stepPanels = document.querySelectorAll("#auditForm .form-step");
+      const stepPills = document.querySelectorAll(".step-pill-3d");
+
+      function showAuditError(msg) {
+        if (!msg) {
+          auditError.textContent = "";
+          auditError.classList.remove("visible");
+          return;
         }
-      } catch (e) { /* Fail gracefully */ }
-
-      /* -------------------------------------------------------------------
-         2. NEW DELHI IST LIVE CLOCK
-         ------------------------------------------------------------------- */
-      try {
-        const clockEl = document.getElementById('delhi-clock');
-        if (clockEl) {
-          const updateClock = () => {
-            const now = new Date();
-            const ist = now.toLocaleTimeString('en-IN', {
-              timeZone: 'Asia/Kolkata',
-              hour: '2-digit',
-              minute: '2-digit',
-              hour12: true
-            });
-            clockEl.textContent = 'DEL ' + ist.toUpperCase();
-          };
-          updateClock();
-          setInterval(updateClock, 30000);
-        }
-      } catch (e) { /* Fail gracefully */ }
-
-      /* -------------------------------------------------------------------
-         3. HARDWARE-ACCELERATED CUSTOM CURSOR (ONLY TRANSLATE3D + SCALE)
-         ------------------------------------------------------------------- */
-      try {
-        const cursor = document.getElementById('custom-cursor');
-        const isFine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
-        if (cursor && isFine) {
-          document.body.classList.add('cursor-active');
-          let cx = -100, cy = -100, tx = -100, ty = -100;
-          let currentScale = 1, targetScale = 1;
-          let rafCursor = null;
-
-          const renderCursor = () => {
-            cx += (tx - cx) * 0.22;
-            cy += (ty - cy) * 0.22;
-            currentScale += (targetScale - currentScale) * 0.2;
-            cursor.style.transform =
-              'translate3d(' + (cx - 10).toFixed(1) + 'px, ' + (cy - 10).toFixed(1) + 'px, 0) scale(' + currentScale.toFixed(2) + ')';
-            if (Math.abs(tx - cx) > 0.2 || Math.abs(ty - cy) > 0.2 || Math.abs(targetScale - currentScale) > 0.02) {
-              rafCursor = requestAnimationFrame(renderCursor);
-            } else {
-              rafCursor = null;
-            }
-          };
-
-          window.addEventListener('pointermove', (e) => {
-            tx = e.clientX;
-            ty = e.clientY;
-            if (!rafCursor) rafCursor = requestAnimationFrame(renderCursor);
-          }, { passive: true });
-
-          document.querySelectorAll('.hover-target, button, a').forEach((el) => {
-            el.addEventListener('mouseenter', () => {
-              targetScale = 2.4;
-              if (!rafCursor) rafCursor = requestAnimationFrame(renderCursor);
-            });
-            el.addEventListener('mouseleave', () => {
-              targetScale = 1;
-              if (!rafCursor) rafCursor = requestAnimationFrame(renderCursor);
-            });
-          });
-        }
-      } catch (e) { /* Fail gracefully */ }
-
-      /* -------------------------------------------------------------------
-         4. SECTION 1: KINETIC SHUTTER & RWS MONOGRAM PRELOADER
-         ------------------------------------------------------------------- */
-      try {
-        const preloader = document.getElementById('preloader');
-        const counterEl = document.getElementById('preloader-counter');
-        const barFillEl = document.getElementById('preloader-bar-fill');
-        let preloaderOpened = false;
-
-        const openShutters = () => {
-          if (preloaderOpened || !preloader) return;
-          preloaderOpened = true;
-          if (counterEl) counterEl.textContent = '100%';
-          if (barFillEl) barFillEl.style.transform = 'scaleX(1)';
-          preloader.classList.add('is-opening');
-          document.body.classList.remove('is-locked');
-
-          setTimeout(() => {
-            preloader.style.display = 'none';
-            if (window.ScrollTrigger) window.ScrollTrigger.refresh();
-          }, 1050);
-        };
-
-        if (preloader) {
-          const duration = 1550;
-          const startTime = performance.now();
-
-          const tickLoader = (now) => {
-            if (preloaderOpened) return;
-            const elapsed = now - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            // Smooth easeOutQuart progression
-            const eased = 1 - Math.pow(1 - progress, 4);
-            const pct = Math.floor(eased * 100);
-
-            if (counterEl) counterEl.textContent = String(pct).padStart(2, '0') + '%';
-            if (barFillEl) barFillEl.style.transform = 'scaleX(' + eased.toFixed(4) + ')';
-
-            if (progress < 1) {
-              requestAnimationFrame(tickLoader);
-            } else {
-              setTimeout(openShutters, 120);
-            }
-          };
-
-          requestAnimationFrame(tickLoader);
-
-          preloader.addEventListener('click', openShutters);
-          preloader.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') openShutters();
-          });
-        } else {
-          document.body.classList.remove('is-locked');
-        }
-      } catch (e) {
-        document.body.classList.remove('is-locked');
+        auditError.textContent = msg;
+        auditError.classList.add("visible");
       }
 
-      /* -------------------------------------------------------------------
-         5. SECTION 2: HERO CARD TAP GLITCH FOR MOBILE
-         ------------------------------------------------------------------- */
-      try {
-        const heroCard = document.getElementById('hero-card');
-        if (heroCard) {
-          heroCard.addEventListener('click', () => {
-            heroCard.classList.add('is-glitching');
-            setTimeout(() => heroCard.classList.remove('is-glitching'), 450);
-          });
-        }
-      } catch (e) { /* Fail gracefully */ }
-
-      /* -------------------------------------------------------------------
-         6. SECTION 3: 60FPS PARTICLE CONSTELLATION (INTERSECTION-PAUSED)
-         ------------------------------------------------------------------- */
-      try {
-        const darkSection = document.getElementById('dark-showcase');
-        const canvas = document.getElementById('particle-canvas');
-        if (darkSection && canvas && canvas.getContext) {
-          const ctx = canvas.getContext('2d');
-          let particles = [];
-          let width = 0, height = 0;
-          let rafId = null;
-          let isVisible = false;
-          const mouse = { x: -9999, y: -9999 };
-
-          const setupParticles = () => {
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            const rect = darkSection.getBoundingClientRect();
-            width = rect.width;
-            height = rect.height;
-            canvas.width = Math.floor(width * dpr);
-            canvas.height = Math.floor(height * dpr);
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-            const count = width < 640 ? 34 : 64;
-            particles = [];
-            for (let i = 0; i < count; i++) {
-              particles.push({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                vx: (Math.random() - 0.5) * 0.55,
-                vy: (Math.random() - 0.5) * 0.55,
-                r: Math.random() * 1.6 + 0.8
-              });
-            }
-          };
-
-          const drawParticles = () => {
-            if (!isVisible) {
-              rafId = null;
-              return;
-            }
-            ctx.clearRect(0, 0, width, height);
-            const maxDist = width < 640 ? 105 : 135;
-
-            for (let i = 0; i < particles.length; i++) {
-              const p = particles[i];
-              p.x += p.vx;
-              p.y += p.vy;
-
-              if (p.x < 0 || p.x > width) p.vx *= -1;
-              if (p.y < 0 || p.y > height) p.vy *= -1;
-
-              const dxm = p.x - mouse.x;
-              const dym = p.y - mouse.y;
-              const distM = Math.sqrt(dxm * dxm + dym * dym);
-              if (distM < 120 && distM > 1) {
-                p.x += (dxm / distM) * 1.1;
-                p.y += (dym / distM) * 1.1;
-              }
-
-              ctx.beginPath();
-              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-              ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
-              ctx.fill();
-
-              for (let j = i + 1; j < particles.length; j++) {
-                const q = particles[j];
-                const dx = p.x - q.x;
-                const dy = p.y - q.y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < maxDist) {
-                  ctx.beginPath();
-                  ctx.moveTo(p.x, p.y);
-                  ctx.lineTo(q.x, q.y);
-                  ctx.strokeStyle = 'rgba(255, 255, 255, ' + (0.18 * (1 - dist / maxDist)).toFixed(3) + ')';
-                  ctx.lineWidth = 0.8;
-                  ctx.stroke();
-                }
-              }
-            }
-
-            rafId = requestAnimationFrame(drawParticles);
-          };
-
-          darkSection.addEventListener('pointermove', (e) => {
-            const rect = darkSection.getBoundingClientRect();
-            mouse.x = e.clientX - rect.left;
-            mouse.y = e.clientY - rect.top;
-          }, { passive: true });
-
-          darkSection.addEventListener('pointerleave', () => {
-            mouse.x = -9999;
-            mouse.y = -9999;
-          });
-
-          setupParticles();
-          window.addEventListener('resize', setupParticles, { passive: true });
-
-          if ('IntersectionObserver' in window) {
-            const observer = new IntersectionObserver((entries) => {
-              entries.forEach((entry) => {
-                isVisible = entry.isIntersecting;
-                if (isVisible && !rafId) {
-                  rafId = requestAnimationFrame(drawParticles);
-                }
-              });
-            }, { threshold: 0.05 });
-            observer.observe(darkSection);
-          } else {
-            isVisible = true;
-            rafId = requestAnimationFrame(drawParticles);
-          }
-        }
-      } catch (e) { /* Fail gracefully */ }
-
-      /* -------------------------------------------------------------------
-         7. SECTION 4: 3D CURVED SHOWCASE RIBBON POINTER TILT
-         ------------------------------------------------------------------- */
-      try {
-        const ribbonContainer = document.getElementById('ribbon-container');
-        const ribbonStage = document.getElementById('ribbon-stage');
-        if (ribbonContainer && ribbonStage && window.matchMedia('(pointer: fine)').matches) {
-          ribbonContainer.addEventListener('pointermove', (e) => {
-            const rect = ribbonContainer.getBoundingClientRect();
-            const nx = (e.clientX - rect.left) / rect.width - 0.5;
-            const ny = (e.clientY - rect.top) / rect.height - 0.5;
-            ribbonStage.style.transform = 'rotateX(' + (-ny * 6).toFixed(2) + 'deg) rotateY(' + (nx * 8).toFixed(2) + 'deg)';
-          }, { passive: true });
-
-          ribbonContainer.addEventListener('pointerleave', () => {
-            ribbonStage.style.transform = 'rotateX(0deg) rotateY(0deg)';
-          });
-        }
-      } catch (e) { /* Fail gracefully */ }
-
-      /* -------------------------------------------------------------------
-         8. SECTION 5: MATTER.JS GRAVITY PHYSICS PILL SANDBOX
-         ------------------------------------------------------------------- */
-      try {
-        const sandbox = document.getElementById('physics-sandbox');
-        const pillEls = Array.from(document.querySelectorAll('.physics-pill'));
-        const redropBtn = document.getElementById('redrop-pills');
-
-        if (sandbox && pillEls.length && window.Matter) {
-          const { Engine, Runner, Bodies, Composite, Mouse, MouseConstraint, Events, Body } = window.Matter;
-          const engine = Engine.create({ gravity: { x: 0, y: 1 } });
-          const runner = Runner.create();
-          let walls = [];
-          let pillBodies = [];
-          let hasDropped = false;
-          let isSandboxVisible = false;
-
-          const createWalls = () => {
-            if (walls.length) Composite.remove(engine.world, walls);
-            const w = sandbox.clientWidth;
-            const h = sandbox.clientHeight;
-            const t = 80;
-            walls = [
-              Bodies.rectangle(w / 2, h + t / 2, w + 200, t, { isStatic: true, restitution: 0.45 }),
-              Bodies.rectangle(w / 2, -t * 2, w + 200, t, { isStatic: true }),
-              Bodies.rectangle(-t / 2, h / 2, t, h * 3, { isStatic: true }),
-              Bodies.rectangle(w + t / 2, h / 2, t, h * 3, { isStatic: true })
-            ];
-            Composite.add(engine.world, walls);
-          };
-
-          const spawnPills = () => {
-            if (pillBodies.length) {
-              Composite.remove(engine.world, pillBodies);
-              pillBodies = [];
-            }
-            const w = sandbox.clientWidth;
-            pillEls.forEach((el, idx) => {
-              const rect = el.getBoundingClientRect();
-              const pw = Math.max(rect.width, 90);
-              const ph = Math.max(rect.height, 42);
-              const x = Math.min(Math.max(pw / 2 + 12, ((idx + 0.5) / pillEls.length) * (w - 40) + 20), w - pw / 2 - 12);
-              const y = -60 - (idx % 4) * 55;
-              const body = Bodies.rectangle(x, y, pw, ph, {
-                chamfer: { radius: ph / 2 },
-                restitution: 0.55,
-                friction: 0.2,
-                frictionAir: 0.012,
-                angle: (Math.random() - 0.5) * 0.4
-              });
-              body._el = el;
-              body._w = pw;
-              body._h = ph;
-              pillBodies.push(body);
-            });
-            Composite.add(engine.world, pillBodies);
-          };
-
-          createWalls();
-
-          Events.on(engine, 'afterUpdate', () => {
-            const w = sandbox.clientWidth;
-            const h = sandbox.clientHeight;
-            for (let i = 0; i < pillBodies.length; i++) {
-              const b = pillBodies[i];
-              if (b.position.y > h + 100) {
-                Body.setPosition(b, { x: Math.min(Math.max(60, b.position.x), w - 60), y: h - 40 });
-                Body.setVelocity(b, { x: 0, y: 0 });
-              }
-              const tx = b.position.x - b._w / 2;
-              const ty = b.position.y - b._h / 2;
-              b._el.style.transform = 'translate3d(' + tx.toFixed(1) + 'px, ' + ty.toFixed(1) + 'px, 0) rotate(' + b.angle.toFixed(3) + 'rad)';
-            }
-          });
-
-          // Allow vertical page scroll on touch unless user directly grabs a pill
-          sandbox.addEventListener('touchstart', (e) => {
-            if (!e.target.closest('.physics-pill')) {
-              e.stopImmediatePropagation();
-            }
-          }, { capture: true, passive: true });
-
-          const mouse = Mouse.create(sandbox);
-          mouse.element.removeEventListener('mousewheel', mouse.mousewheel);
-          mouse.element.removeEventListener('DOMMouseScroll', mouse.mousewheel);
-
-          const mouseConstraint = MouseConstraint.create(engine, {
-            mouse: mouse,
-            constraint: { stiffness: 0.2, render: { visible: false } }
-          });
-          Composite.add(engine.world, mouseConstraint);
-
-          if (redropBtn) {
-            redropBtn.addEventListener('click', spawnPills);
-          }
-
-          window.addEventListener('resize', createWalls, { passive: true });
-
-          if ('IntersectionObserver' in window) {
-            const obs = new IntersectionObserver((entries) => {
-              entries.forEach((entry) => {
-                isSandboxVisible = entry.isIntersecting;
-                if (isSandboxVisible) {
-                  if (!hasDropped) {
-                    hasDropped = true;
-                    spawnPills();
-                  }
-                  Runner.run(runner, engine);
-                } else {
-                  Runner.stop(runner);
-                }
-              });
-            }, { threshold: 0.15 });
-            obs.observe(sandbox);
-          } else {
-            spawnPills();
-            Runner.run(runner, engine);
-          }
-        }
-      } catch (e) { /* Fail gracefully */ }
-
-      /* -------------------------------------------------------------------
-         9. GSAP & SCROLLTRIGGER KINETIC TYPOGRAPHY + HORIZONTAL SERVICES
-         ------------------------------------------------------------------- */
-      try {
-        if (window.gsap && window.ScrollTrigger) {
-          window.gsap.registerPlugin(window.ScrollTrigger);
-
-          // Section 6: Kinetic Editorial Typography Rows
-          const kineticRows = document.querySelectorAll('.kinetic-row');
-          kineticRows.forEach((row) => {
-            const dir = Number(row.getAttribute('data-direction')) || -1;
-            window.gsap.fromTo(
-              row,
-              { xPercent: dir === -1 ? 4 : -18 },
-              {
-                xPercent: dir === -1 ? -18 : 4,
-                ease: 'none',
-                scrollTrigger: {
-                  trigger: '#kinetic-statement',
-                  start: 'top bottom',
-                  end: 'bottom top',
-                  scrub: 0.8
-                }
-              }
-            );
-          });
-
-          // Section 7: Horizontal Scroll Services Cards
-          const servicesSection = document.getElementById('services');
-          const servicesTrack = document.getElementById('services-track');
-          if (servicesSection && servicesTrack) {
-            const getScrollAmount = () => {
-              const distance = servicesTrack.scrollWidth - window.innerWidth + 64;
-              return distance > 0 ? -distance : 0;
-            };
-
-            window.gsap.to(servicesTrack, {
-              x: getScrollAmount,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: servicesSection,
-                start: 'top 10%',
-                end: () => '+=' + Math.max(servicesTrack.scrollWidth - window.innerWidth + 240, 400),
-                pin: true,
-                scrub: 1,
-                invalidateOnRefresh: true,
-                anticipatePin: 1
-              }
-            });
-          }
-
-          if (document.fonts && document.fonts.ready) {
-            document.fonts.ready.then(() => {
-              window.ScrollTrigger.refresh();
-            });
-          }
-        }
-      } catch (e) { /* Fail gracefully */ }
-
-      /* -------------------------------------------------------------------
-         10. XSS-HARDENED INQUIRY MODAL & 1-CLICK CONTACT HANDLERS
-         ------------------------------------------------------------------- */
-      try {
-        const modal = document.getElementById('inquiry-modal');
-        const closeBtn = document.getElementById('close-modal-btn');
-        const form = document.getElementById('inquiry-form');
-        const projectSelect = document.getElementById('project-type');
-        const nameInput = document.getElementById('client-name');
-        const msgInput = document.getElementById('client-message');
-        const honeypot = document.getElementById('hp-website');
-        const statusEl = document.getElementById('form-status');
-        let lastSubmitTime = 0;
-
-        const openModal = (presetType) => {
-          if (!modal) return;
-          if (presetType && projectSelect) {
-            const matched = Array.from(projectSelect.options).find((opt) =>
-              presetType.toLowerCase().includes(opt.value.toLowerCase().slice(0, 8))
-            );
-            if (matched) projectSelect.value = matched.value;
-          }
-          if (statusEl) statusEl.textContent = '';
-          modal.classList.add('is-open');
-          if (nameInput) setTimeout(() => nameInput.focus(), 120);
-        };
-
-        const closeModal = () => {
-          if (!modal) return;
-          modal.classList.remove('is-open');
-        };
-
-        document.querySelectorAll('[data-open-modal]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            openModal(btn.getAttribute('data-open-modal') || '');
-          });
+      function goToStep(stepNum) {
+        showAuditError("");
+        currentStep = stepNum;
+        stepPanels.forEach((p) => {
+          p.classList.toggle("active", Number(p.getAttribute("data-step")) === stepNum);
         });
+        stepPills.forEach((pill) => {
+          const n = Number(pill.getAttribute("data-step-pill"));
+          pill.classList.toggle("active", n === stepNum);
+          pill.classList.toggle("done", n < stepNum);
+        });
+      }
 
-        if (closeBtn) closeBtn.addEventListener('click', closeModal);
-        if (modal) {
-          modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeModal();
-          });
+      function validateStep(stepNum) {
+        if (stepNum === 1) {
+          if (!$("bizName").value.trim()) {
+            showAuditError("Please enter your business or institute name.");
+            $("bizName").focus();
+            return false;
+          }
+          if (!$("bizArea").value.trim()) {
+            showAuditError("Please enter your area or locality.");
+            $("bizArea").focus();
+            return false;
+          }
         }
-        window.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && modal && modal.classList.contains('is-open')) {
-            closeModal();
+        if (stepNum === 3) {
+          if (!$("ownerName").value.trim()) {
+            showAuditError("Please enter your name.");
+            $("ownerName").focus();
+            return false;
+          }
+          const digits = $("ownerWa").value.replace(/\D/g, "");
+          if (digits.length < 10) {
+            showAuditError("Please enter a valid 10-digit WhatsApp number.");
+            $("ownerWa").focus();
+            return false;
+          }
+        }
+        return true;
+      }
+
+      document.querySelectorAll("[data-next]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = Number(btn.getAttribute("data-next"));
+          if (validateStep(currentStep)) goToStep(target);
+        });
+      });
+
+      document.querySelectorAll("[data-prev]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          goToStep(Number(btn.getAttribute("data-prev")));
+        });
+      });
+
+      stepPills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const target = Number(pill.getAttribute("data-step-pill"));
+          if (target <= currentStep || validateStep(currentStep)) {
+            goToStep(target);
           }
         });
+      });
 
-        // Direct 1-Click Obfuscated Action Buttons
-        document.querySelectorAll('[data-action]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const action = btn.getAttribute('data-action');
-            if (action === 'direct-wa') {
-              const waUrl = 'https://wa.me/' + decodeChars(_W);
-              window.open(waUrl, '_blank', 'noopener,noreferrer');
-            } else if (action === 'direct-email') {
-              const mailUrl = 'mailto:' + decodeChars(_E) + '?subject=' + encodeURIComponent('Project Inquiry — Rehan Web Studio');
-              window.location.href = mailUrl;
-            } else if (action === 'copy-email') {
-              const email = decodeChars(_E);
-              const label = btn.querySelector('[data-copy-label]');
-              if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(email).then(() => {
-                  if (label) {
-                    const prev = label.textContent;
-                    label.textContent = 'Copied!';
-                    setTimeout(() => { label.textContent = prev; }, 2000);
-                  }
-                }).catch(() => {
-                  if (label) label.textContent = email;
-                });
-              } else if (label) {
-                label.textContent = email;
-              }
-            }
-          });
+      $("auditForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!validateStep(1) || !validateStep(3)) return;
+
+        const biz = $("bizName").value.trim();
+        const area = $("bizArea").value.trim();
+        const cat = $("bizCategory").value;
+        const status = document.querySelector('input[name="onlineStatus"]:checked').value;
+        const name = $("ownerName").value.trim();
+        const phone = $("ownerWa").value.trim();
+
+        const waMsg =
+          "Hi Rehan Web Studio, I want a Free Website & Google Checkup.\n" +
+          "Business: " + biz + "\n" +
+          "Area: " + area + "\n" +
+          "Category: " + cat + "\n" +
+          "Current Status: " + status + "\n" +
+          "Name: " + name + "\n" +
+          "WhatsApp: " + phone;
+
+        const url = buildWaUrl(waMsg);
+        $("auditSummary").textContent =
+          biz + " (" + area + ") — " + status + "\nContact: " + name + " (" + phone + ")";
+        $("auditFallbackLink").href = url;
+        $("auditConfirm").classList.add("visible");
+
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+
+      /* =====================================================================
+         CARD 2: BOOK A 15-MIN STRATEGY CALL (IST ONLY)
+         ===================================================================== */
+      const dateGrid = $("dateGrid");
+      const timeGrid = $("timeGrid");
+      const callError = $("callError");
+
+      function getIstDayLabel(offsetDays, prefix) {
+        const d = new Date(Date.now() + offsetDays * 86400000);
+        const formatted = d.toLocaleDateString("en-IN", {
+          day: "numeric",
+          month: "short",
+          timeZone: "Asia/Kolkata"
         });
+        return prefix + " (" + formatted + ")";
+      }
 
-        // Hardened Form Submission -> WhatsApp Pre-filled Link
-        if (form) {
-          form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            if (statusEl) statusEl.textContent = '';
+      const dayOptions = [
+        getIstDayLabel(0, "Today"),
+        getIstDayLabel(1, "Tomorrow"),
+        getIstDayLabel(2, "Day After")
+      ];
 
-            // 1. Honeypot Bot Trap
-            if (honeypot && honeypot.value.trim() !== '') {
-              return;
-            }
+      let selectedDay = dayOptions[0];
+      let selectedSlot = STUDIO_CONFIG.istSlots[0];
 
-            // 2. Client-Side Rate Limit (8 Seconds Cooldown)
-            const now = Date.now();
-            if (now - lastSubmitTime < 8000) {
-              if (statusEl) statusEl.textContent = 'Please wait a few seconds before sending again.';
-              return;
-            }
+      dayOptions.forEach((label, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "choice-btn" + (idx === 0 ? " selected" : "");
+        b.textContent = label;
+        b.addEventListener("click", () => {
+          dateGrid.querySelectorAll(".choice-btn").forEach((el) => el.classList.remove("selected"));
+          b.classList.add("selected");
+          selectedDay = label;
+        });
+        dateGrid.appendChild(b);
+      });
 
-            // 3. Strict Input Sanitization
-            const cleanName = sanitizeInput(nameInput ? nameInput.value : '', 60);
-            const cleanType = sanitizeInput(projectSelect ? projectSelect.value : 'Website Project', 80);
-            const cleanMsg = sanitizeInput(msgInput ? msgInput.value : '', 500);
+      STUDIO_CONFIG.istSlots.forEach((slot, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "choice-btn" + (idx === 0 ? " selected" : "");
+        b.textContent = slot;
+        b.addEventListener("click", () => {
+          timeGrid.querySelectorAll(".choice-btn").forEach((el) => el.classList.remove("selected"));
+          b.classList.add("selected");
+          selectedSlot = slot;
+        });
+        timeGrid.appendChild(b);
+      });
 
-            if (cleanName.length < 2) {
-              if (statusEl) statusEl.textContent = 'Please enter your name (at least 2 characters).';
-              if (nameInput) nameInput.focus();
-              return;
-            }
+      $("callForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        callError.classList.remove("visible");
 
-            if (cleanMsg.length < 5) {
-              if (statusEl) statusEl.textContent = 'Please add a short description of your project.';
-              if (msgInput) msgInput.focus();
-              return;
-            }
+        const name = $("callName").value.trim();
+        const biz = $("callBiz").value.trim();
+        const phone = $("callPhone").value.trim();
+        const digits = phone.replace(/\D/g, "");
 
-            lastSubmitTime = now;
-
-            const composed =
-              'Hi Rehan! New Inquiry via Rehan Web Studio:\n' +
-              'Name: ' + cleanName + '\n' +
-              'Project Type: ' + cleanType + '\n' +
-              'Details: ' + cleanMsg;
-
-            const waTarget = 'https://wa.me/' + decodeChars(_W) + '?text=' + encodeURIComponent(composed);
-            window.open(waTarget, '_blank', 'noopener,noreferrer');
-
-            if (statusEl) {
-              statusEl.classList.remove('text-red-600');
-              statusEl.classList.add('text-emerald-700');
-              statusEl.textContent = 'Opening WhatsApp with your sanitized project brief...';
-            }
-
-            setTimeout(() => {
-              form.reset();
-              closeModal();
-              if (statusEl) {
-                statusEl.classList.remove('text-emerald-700');
-                statusEl.classList.add('text-red-600');
-                statusEl.textContent = '';
-              }
-            }, 900);
-          });
+        if (!name || !biz || digits.length < 10) {
+          callError.textContent = "Please fill in your name, business name, and a valid 10-digit mobile number.";
+          callError.classList.add("visible");
+          return;
         }
-      } catch (e) { /* Fail gracefully */ }
-    });
+
+        const msg =
+          "Hi Rehan Web Studio, I would like to book a 15-Minute Strategy Call.\n" +
+          "Day: " + selectedDay + "\n" +
+          "Time: " + selectedSlot + "\n" +
+          "Name: " + name + "\n" +
+          "Business: " + biz + "\n" +
+          "Phone: " + phone;
+
+        $("callSummary").textContent =
+          "Slot: " + selectedDay + " at " + selectedSlot + "\n" +
+          "Caller: " + name + " (" + biz + ") • " + phone;
+        $("callWaBtn").href = buildWaUrl(msg);
+        $("callConfirm").classList.add("visible");
+      });
+    })();
   </script>
 </body>
 </html>
